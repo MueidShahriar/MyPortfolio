@@ -39,7 +39,9 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite. **Use the Vite development server, not VS Code Live Server:** the source HTML loads React modules that Live Server cannot transform.
+`npm run dev` opens <http://127.0.0.1:5173/> automatically. You can also run the **Portfolio: Start development server** task from VS Code.
+
+> **Do not use VS Code Go Live / port 5500 for the source folder.** This is a React/Vite project, so a basic Live Server cannot transform the JSX modules and will show a blank page.
 
 | Command | Purpose |
 | --- | --- |

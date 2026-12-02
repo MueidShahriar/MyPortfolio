@@ -159,12 +159,6 @@ body { margin: 0; min-width: 320px; overflow-x: hidden; font-family: Inter, ui-s
 .linkedin-role-period,.linkedin-role-location { margin: .18rem 0 0; color: #aaa4b2; font-size: .65rem; line-height: 1.5; }
 .linkedin-role-location { color: #817b89; }
 .linkedin-role-description { max-width: 58rem; margin: .55rem 0 0; overflow-wrap: anywhere; color: #b6b0bd; font-size: .7rem; line-height: 1.75; }
-.linkedin-featured { display: inline-flex; align-items: center; gap: .65rem; max-width: 100%; margin-top: .65rem; border: 1px solid rgba(255,255,255,.09); border-radius: .7rem; padding: .55rem .7rem .55rem .55rem; color: #aaa4b2; background: rgba(255,255,255,.02); }
-.linkedin-featured-art { display: grid; width: 2rem; height: 2rem; flex: 0 0 auto; place-items: center; border: 1px solid color-mix(in srgb,var(--org-accent) 28%,transparent); border-radius: .52rem; color: var(--org-accent); background: color-mix(in srgb,var(--org-accent) 10%,transparent); }
-.linkedin-featured > span:nth-child(2) { display: grid; min-width: 0; gap: .13rem; }
-.linkedin-featured small { color: #837b8d; font-size: .47rem; font-weight: 700; letter-spacing: .13em; }
-.linkedin-featured strong { overflow-wrap: anywhere; color: #d7d2dc; font-size: .61rem; font-weight: 550; }
-.linkedin-featured > svg { flex: 0 0 auto; color: #817b89; }
 .linkedin-media-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),14rem)); gap: .6rem; margin-top: .7rem; }
 .linkedin-media-card { display: block; min-width: 0; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: .72rem; color: #d5d0dc; background: rgba(255,255,255,.025); transition: border-color .2s ease,transform .2s ease,background .2s ease; }
 .linkedin-media-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--org-accent,#a78bfa) 48%,transparent); background: rgba(255,255,255,.04); }
@@ -657,7 +651,6 @@ kbd { border: 1px solid rgba(255,255,255,.13); border-radius: .35rem; padding: .
   .linkedin-org-summary .linkedin-org-location { font-size: .6rem; }
   .linkedin-role-content h5 { font-size: .79rem; }
   .linkedin-role-description { font-size: .66rem; }
-  .linkedin-featured { width: min(100%,26rem); }
   .linkedin-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .linkedin-media-card > strong { font-size: .56rem; }
   .linkedin-role-skills { font-size: .59rem; }

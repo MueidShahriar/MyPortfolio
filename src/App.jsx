@@ -711,7 +711,6 @@ function App() {
                   {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
                   {role.description && <p className="linkedin-role-description">{role.description}</p>}
                   {role.media?.length > 0 && <div className="linkedin-media-grid">{role.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={media.image} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}
-                  {role.featured && (Array.isArray(role.featured) ? role.featured : [role.featured]).map((media) => <div className="linkedin-featured" key={media}><span className="linkedin-featured-art" aria-hidden="true"><Sparkles size={17}/></span><span><small>MEDIA</small><strong>{media}</strong></span></div>)}
                   {role.skills?.length > 0 && <p className="linkedin-role-skills"><Sparkles size={14} aria-hidden="true"/><span>{role.skills.join(", ")}</span></p>}
                 </div>
                 {roleIndex < organization.roles.length - 1 && <span className="linkedin-role-rail" aria-hidden="true"/>}
