@@ -4,7 +4,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET BLOOD DONATION CLUB",
     initials: "BDC",
-    logo: "/logos/bauet-bdc.png",
+    logo: "/logos/bauet-bdc-compact.webp",
     engagement: "Full-time · 9 mos",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
     accent: "#f16b83",
@@ -28,7 +28,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET Automation and Robotics Club (BARC)",
     initials: "BARC",
-    logo: "/logos/barc-logo.png",
+    logo: "/logos/barc-logo-compact.webp",
     logoClass: "logo-close-barc",
     engagement: "Part-time · 9 mos",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
@@ -45,7 +45,7 @@ export const leadershipOrganizations = [
   {
     name: "HULT PRIZE at BAUET",
     initials: "HP",
-    logo: "/logos/hult-prize-bauet.png",
+    logo: "/logos/hult-prize-bauet-compact.webp",
     engagement: "Part-time · 2 yrs",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
     accent: "#f05aa6",
@@ -69,7 +69,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET ICT CLUB",
     initials: "ICT",
-    logo: "/logos/ict-club-logo.png",
+    logo: "/logos/ict-club-logo-compact.webp",
     logoClass: "logo-close-ict",
     engagement: "Part-time · 1 yr 3 mos",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
@@ -94,7 +94,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET Welfare Club",
     initials: "BWC",
-    logo: "/logos/bwc-logo.png",
+    logo: "/logos/bwc-logo-compact.webp",
     engagement: "Part-time · 1 yr 8 mos",
     location: "Natore District, Rajshahi, Bangladesh",
     accent: "#49bd8a",
@@ -131,7 +131,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET Photography and Media Club",
     initials: "BPMC",
-    logo: "/logos/bpmc-logo.png",
+    logo: "/logos/bpmc-logo-compact.webp",
     engagement: "Part-time",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
     accent: "#a78bfa",
@@ -147,7 +147,7 @@ export const leadershipOrganizations = [
   {
     name: "BAUET Mechanical Innovation Club",
     initials: "BMIC",
-    logo: "/logos/bmic-logo.png",
+    logo: "/logos/bmic-logo-compact.webp",
     engagement: "Part-time · 1 yr 3 mos",
     location: "Natore District, Rajshahi, Bangladesh",
     accent: "#e4aa54",
@@ -169,7 +169,7 @@ export const leadershipOrganizations = [
   {
     name: "IEEE BAUET Student Branch",
     initials: "IEEE",
-    logo: "/logos/ieee-bauet-logo.png",
+    logo: "/logos/ieee-bauet-logo-compact.webp",
     engagement: "Part-time · 6 mos",
     location: "Natore District, Rajshahi, Bangladesh · On-site",
     accent: "#f2a45b",
@@ -186,7 +186,7 @@ export const leadershipOrganizations = [
   {
     name: "Ontek Horizon",
     initials: "OH",
-    logo: "/logos/ontek-horizon.png",
+    logo: "/logos/ontek-horizon-compact.webp",
     engagement: "Full-time · 2 mos",
     location: "Hi-Tech Park, Rajshahi · On-site",
     accent: "#50c4c8",

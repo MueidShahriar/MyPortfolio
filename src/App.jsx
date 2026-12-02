@@ -57,7 +57,8 @@ function Navbar({ page, onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
   useEffect(() => {
@@ -434,12 +435,22 @@ function App() {
   }, []);
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    let animationFrame = 0;
+    let pointerX = -1000;
+    let pointerY = -1000;
     const moveLight = (event) => {
-      document.documentElement.style.setProperty("--pointer-x", `${event.clientX}px`);
-      document.documentElement.style.setProperty("--pointer-y", `${event.clientY}px`);
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (animationFrame) return;
+      animationFrame = window.requestAnimationFrame(() => {
+        document.documentElement.style.setProperty("--pointer-x", `${pointerX}px`);
+        document.documentElement.style.setProperty("--pointer-y", `${pointerY}px`);
+        animationFrame = 0;
+      });
     };
     window.addEventListener("pointermove", moveLight, { passive: true });
     return () => {
+      window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("pointermove", moveLight);
       document.documentElement.style.removeProperty("--pointer-x");
       document.documentElement.style.removeProperty("--pointer-y");
@@ -507,7 +518,7 @@ function App() {
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl">
               <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Software Developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
-              <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
+              <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
               <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Products</span><span><Palette size={15}/> UI/UX</span></div>
               <div className="profile-card-note"><CheckCircle2 size={16}/><span>Building accessible interfaces and practical software for real users.</span></div>
             </div>
@@ -532,7 +543,7 @@ function App() {
             <div className="home-featured-preview" aria-hidden="true">
               <div className="featured-preview-bar"><span><i/><i/><i/></span><small>blood-donation-community.vercel.app</small></div>
               <div className="featured-preview-body">
-                <div className="featured-preview-nav"><img src="/logos/bauet-bdc.png" alt=""/><span>BAUET BDC</span><i/></div>
+                <div className="featured-preview-nav"><img src="/logos/bauet-bdc-compact.webp" alt="" loading="lazy" decoding="async"/><span>BAUET BDC</span><i/></div>
                 <div className="featured-preview-heading"><div><small>COMMUNITY DASHBOARD</small><strong>Donor activity</strong></div><span>LIVE</span></div>
                 <div className="featured-preview-stats"><span><strong>200+</strong><small>Donations</small></span><span><strong>24/7</strong><small>Access</small></span><span><strong>Live</strong><small>Firebase data</small></span></div>
                 <div className="featured-preview-chart"><i/><i/><i/><i/><i/><i/><i/></div>
@@ -685,7 +696,7 @@ function App() {
           {leadershipOrganizations.map((organization, organizationIndex) => <article className="linkedin-org" key={organization.name} style={{ "--org-accent": organization.accent }}>
             <header className="linkedin-org-header">
               <div className={`linkedin-org-logo ${organization.logo ? "has-logo" : organization.logoSheet ? "has-sheet-logo" : "has-monogram"} ${organization.logoClass || ""}`} aria-hidden="true">
-                {organization.logo ? <img src={organization.logo} alt="" loading="lazy"/> : organization.logoSheet ? <img src={organization.logoSheet} alt="" loading="lazy" style={{ "--sheet-width": organization.logoCrop.width, "--sheet-left": organization.logoCrop.left, "--sheet-top": organization.logoCrop.top }}/> : <span>{organization.initials}</span>}
+                {organization.logo ? <img src={organization.logo} alt="" loading="lazy" decoding="async"/> : organization.logoSheet ? <img src={organization.logoSheet} alt="" loading="lazy" decoding="async" style={{ "--sheet-width": organization.logoCrop.width, "--sheet-left": organization.logoCrop.left, "--sheet-top": organization.logoCrop.top }}/> : <span>{organization.initials}</span>}
               </div>
               <div className="linkedin-org-summary"><h4>{organization.name}</h4><p>{organization.engagement}</p><p className="linkedin-org-location">{organization.location}</p></div>
               <span className="linkedin-org-role-count">{organization.roles.length} {organization.roles.length === 1 ? "role" : "roles"}</span>
