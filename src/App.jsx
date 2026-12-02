@@ -92,7 +92,7 @@ function Navbar({ page, onNavigate }) {
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-all sm:px-4 sm:pt-4 lg:px-6 lg:pt-5 ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-nav mx-auto flex max-w-[88rem] items-center justify-between">
-        <a href="/" onClick={(event) => onNavigate(event, "/")} className="site-brand"><span className="site-brand-mark"><Code2 size={17}/></span><span className="site-brand-copy"><strong>MD. Mueid Shahriar</strong><small>Software Developer</small></span></a>
+        <a href="/" onClick={(event) => onNavigate(event, "/")} className="site-brand"><span className="site-brand-mark"><Code2 size={17}/></span><span className="site-brand-copy"><strong>MD. Mueid Shahriar</strong><small>Frontend Developer</small></span></a>
         <nav aria-label="Main navigation" className="desktop-nav hidden items-center gap-0 xl:flex">
           {desktopNav.map((item) => <a key={item} href={routeFor(item)} onClick={(event) => onNavigate(event, routeFor(item))} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}</a>)}
         </nav>
@@ -458,7 +458,7 @@ function App() {
   }, []);
   useEffect(() => {
     const title = page === "home" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
-    document.title = `${title} | MD. Mueid Shahriar`;
+    document.title = page === "home" ? "MD. Mueid Shahriar | Frontend-Focused Software Developer" : `${title} | MD. Mueid Shahriar`;
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [page]);
   const navigateTo = (path) => {
@@ -500,14 +500,14 @@ function App() {
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-24">
           <div className="order-1 min-w-0 animate-rise">
-            <div className="hero-availability mb-7"><span><i/> Available for internships &amp; collaborations</span><span>Bangladesh · Remote friendly</span></div>
-            <p className="hero-eyebrow">FRONTEND DEVELOPER · PRODUCT-MINDED BUILDER</p>
-            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[5.2rem]">I build digital products that feel <span>clear, useful, and human.</span></h1>
-            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">I’m <strong>MD. Mueid Shahriar</strong>, a frontend-focused software developer and CSE student. I turn real-world problems into responsive web products, reliable systems, and thoughtful user experiences.</p>
+            <div className="hero-availability mb-7"><span><i/> Open to frontend, software &amp; internship opportunities</span><span>Bangladesh · Remote collaboration</span></div>
+            <p className="hero-eyebrow">FRONTEND-FOCUSED SOFTWARE DEVELOPER</p>
+            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[5.2rem]">I turn complex workflows into <span>clear digital products.</span></h1>
+            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">I’m <strong>MD. Mueid Shahriar</strong>, a CSE student and product-minded developer working across React, Firebase, Node.js and interface design to build responsive software grounded in real operational needs.</p>
             <div className="hero-stack" aria-label="Core technology stack"><span>React</span><span>JavaScript</span><span>Firebase</span><span>Node.js</span><span>Tailwind CSS</span></div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> View selected work</a>
-              <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Email me</a>
+              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> Explore case studies</a>
+              <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Discuss a project</a>
             </div>
             <div className="mt-9 flex gap-4">
               <a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hero-social-link"><Github size={17}/><span>GitHub</span></a>
@@ -517,10 +517,10 @@ function App() {
           </div>
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl">
-              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Software Developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
+              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend-focused software developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
-              <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Products</span><span><Palette size={15}/> UI/UX</span></div>
-              <div className="profile-card-note"><CheckCircle2 size={16}/><span>Building accessible interfaces and practical software for real users.</span></div>
+              <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Systems</span><span><Palette size={15}/> UI/UX</span></div>
+              <div className="profile-card-note"><CheckCircle2 size={16}/><span>Combining interface engineering, product thinking and visual design.</span></div>
             </div>
           </div>
         </div>
@@ -530,12 +530,12 @@ function App() {
         <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected projects</span></div>
         <div><strong>200+</strong><span>Community donations</span></div>
         <div><strong>{certificates.length}+</strong><span>Verified credentials</span></div>
-        <div><strong>03</strong><span>Product disciplines</span></div>
+        <div><strong>03</strong><span>Core practices</span></div>
       </section>
 
       <section className="home-overview" aria-labelledby="home-overview-title">
         <div className="home-overview-heading">
-          <div><p className="home-kicker">SELECTED WORK</p><h2 id="home-overview-title">Built to solve real problems.</h2></div>
+          <div><p className="home-kicker">SELECTED CASE STUDIES</p><h2 id="home-overview-title">Software shaped around real workflows.</h2></div>
           <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-about-link">More about me <ArrowUpRight size={15}/></a>
         </div>
         <div className="home-overview-grid">
@@ -549,66 +549,71 @@ function App() {
                 <div className="featured-preview-chart"><i/><i/><i/><i/><i/><i/><i/></div>
               </div>
             </div>
-            <div className="home-featured-content"><span className="home-kicker">FEATURED PROJECT · LIVE</span><h3>{projects[0].title}</h3><p>{projects[0].description}</p><div className="home-featured-footer"><span>Explore the project and live website</span><ArrowUpRight size={16}/></div></div>
+            <div className="home-featured-content"><span className="home-kicker">FEATURED CASE STUDY · LIVE</span><h3>{projects[0].title}</h3><p>{projects[0].description}</p><div className="home-featured-footer"><span>Review the product, scope and technology</span><ArrowUpRight size={16}/></div></div>
           </a>
           <div className="home-side-cards">
             <a href={routeFor("Leadership")} onClick={(event) => handleNavigation(event, routeFor("Leadership"))} className="home-impact-card"><svg className="home-impact-wave" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M8 68h29l15-29 18 59 22-42 17 27h20l13-19 14 4 19-30"/><path d="M15 108h160"/><circle cx="52" cy="39" r="4"/><circle cx="92" cy="56" r="4"/><circle cx="143" cy="64" r="4"/></svg><div><span className="home-kicker">COMMUNITY IMPACT</span><strong>200<span>+</span></strong><p>Blood donations completed through BAUET Blood Donation Club.</p></div><Activity className="home-impact-icon" size={44}/><ArrowUpRight className="home-card-arrow" size={17}/></a>
-            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">TECHNICAL TOOLKIT</span><h3>React · Firebase · Node.js</h3><p>Frontend engineering backed by practical product delivery.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
+            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">TECHNICAL TOOLKIT</span><h3>React · Firebase · Node.js</h3><p>Interface engineering supported by practical backend and delivery skills.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
           </div>
         </div>
       </section>
 
       <section className="home-expertise" aria-labelledby="home-expertise-title">
         <div className="home-expertise-heading">
-          <div><p className="home-kicker">WHAT I BRING</p><h2 id="home-expertise-title">From interface to implementation.</h2></div>
-          <p>I combine engineering discipline, product thinking and visual craft to build experiences that are useful, maintainable and clear.</p>
+          <div><p className="home-kicker">CORE PRACTICE</p><h2 id="home-expertise-title">Engineering, product thinking and visual craft.</h2></div>
+          <p>I connect user needs with practical implementation—from interface architecture and real-time data to the details that make a product easier to use.</p>
         </div>
         <div className="home-expertise-grid">
-          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Engineering</h3><p>Responsive, accessible interfaces built with React, JavaScript and modern CSS workflows.</p><span className="expertise-stack">React · Tailwind CSS · Vite</span></article>
-          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Product Development</h3><p>Practical applications with authentication, real-time data, APIs and reliable user flows.</p><span className="expertise-stack">Firebase · Node.js · REST</span></article>
-          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>Design Collaboration</h3><p>Visual systems and interaction details that make digital products feel coherent and intentional.</p><span className="expertise-stack">UI/UX · Prototyping · Visual design</span></article>
+          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Engineering</h3><p>Responsive interfaces built with semantic structure, reusable components and considered interaction states.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
+          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Product Implementation</h3><p>End-to-end user flows involving authentication, real-time data, APIs and administrative workflows.</p><span className="expertise-stack">Firebase · Node.js · REST APIs</span></article>
+          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>Interface &amp; Visual Design</h3><p>Clear visual systems and interaction details that support comprehension, consistency and trust.</p><span className="expertise-stack">UI/UX · Visual systems · Content design</span></article>
         </div>
       </section>
 
       <section className="home-profile" aria-labelledby="home-profile-title">
         <div className="home-profile-copy">
           <p className="home-kicker">ABOUT THE DEVELOPER</p>
-          <h2 id="home-profile-title">Engineering foundation. Designer’s eye. Community mindset.</h2>
-          <p>I bring together software development, visual design, and hands-on leadership experience. That mix helps me think beyond the screen—about the people using a product, the system behind it, and the outcome it should create.</p>
+          <h2 id="home-profile-title">A developer who thinks beyond the interface.</h2>
+          <p>My work combines software development, visual design and hands-on leadership. That perspective helps me consider the complete product: the people using it, the system supporting it and the outcome it needs to deliver.</p>
           <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-profile-link">Read my full story</a>
         </div>
         <div className="home-process" aria-label="How I approach product work">
-          <article><span>01</span><div><h3>Understand</h3><p>Clarify the user, the problem, and the result before choosing the technology.</p></div></article>
-          <article><span>02</span><div><h3>Build</h3><p>Create responsive interfaces and dependable flows with maintainable code.</p></div></article>
-          <article><span>03</span><div><h3>Refine</h3><p>Test the details, improve usability, and polish the experience across devices.</p></div></article>
+          <article><span>01</span><div><h3>Define</h3><p>Clarify the user, workflow and success criteria before selecting the implementation.</p></div></article>
+          <article><span>02</span><div><h3>Deliver</h3><p>Build responsive interfaces and dependable flows with maintainable structure.</p></div></article>
+          <article><span>03</span><div><h3>Improve</h3><p>Validate the details, resolve friction and refine the experience across devices.</p></div></article>
         </div>
       </section>
       </>}
 
       <section id="about" className={`section-wrap ${page === "about" ? "" : "hidden"}`}>
-        <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Engineering with a product mindset.</h2></SectionHeading>
+        <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Engineering with context, clarity and purpose.</h2></SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I am an undergraduate Computer Science and Engineering student at Bangladesh Army University of Engineering & Technology (BAUET), currently in my 8th semester.</p><p>My technical interests include web development, mobile application development, Java, JavaScript, Firebase and modern web technologies. I have developed practical projects that combine frontend interfaces, backend services, databases, authentication and application functionality.</p><p>Beyond development, I work in graphics design and creative content creation. This combination of technical and visual skills allows me to approach digital products from both an engineering and design perspective.</p><p>I have also taken active leadership roles across several university organizations, gaining practical experience in teamwork, communication, event coordination, project management and organizational leadership.</p></div>
+          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I am a Computer Science and Engineering undergraduate at Bangladesh Army University of Engineering &amp; Technology (BAUET), currently completing my 8th semester.</p><p>My work centers on frontend engineering and practical product implementation. I have built web and mobile projects involving authentication, real-time databases, administrative workflows, analytics, document generation and API-based features.</p><p>A background in graphics and interface design helps me translate requirements into digital experiences that are structured, visually coherent and easier to understand.</p><p>Leadership roles across university and community organizations have strengthened how I communicate, coordinate teams, manage responsibilities and keep work aligned with a shared outcome.</p></div>
           <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-1 hover:bg-white/[0.04]"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","Current CGPA"],["8th","Semester"],["2026","Expected Graduation"],["200+","Blood Donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
       </section>
 
       <section id="projects" className={`section-wrap ${page === "projects" ? "" : "hidden"}`}>
-        <SectionHeading number="02" title="SELECTED WORK"><h2 className="section-title">Products, systems, and real outcomes.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">A selection of web and mobile work spanning community technology, management systems and digital commerce.</p></SectionHeading>
+        <SectionHeading number="02" title="SELECTED WORK"><h2 className="section-title">Case studies in practical product delivery.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Selected web and mobile projects presented with the role, product focus, delivery context and technology behind each build.</p></SectionHeading>
         <div className="space-y-8">
           {projects.map((p) => <article id={`project-${p.number}`} key={p.number} className="project-card overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-6 sm:p-8 lg:order-1 lg:p-10">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="text-xs text-zinc-600">{p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">CASE STUDY {p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
                 <h3 className="mt-7 text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3>
                 <p className="mt-4 text-sm leading-6 text-zinc-400">{p.description}</p>
+                <dl className="project-case-grid">
+                  <div><dt>ROLE</dt><dd>{p.role}</dd></div>
+                  <div><dt>PRODUCT FOCUS</dt><dd>{p.focus}</dd></div>
+                  <div><dt>DELIVERY</dt><dd>{p.delivery}</dd></div>
+                </dl>
                 {p.highlight && <div className="mt-5 rounded-xl border border-violet-300/15 bg-violet-300/5 p-4"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
                 <div className="mt-5 flex flex-wrap gap-2">{p.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-zinc-400">{technology}</span>)}</div>
-                <div className="mt-7 flex flex-wrap gap-5">
-                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs text-zinc-300 transition hover:text-white">GitHub <ExternalLink size={13}/></a>}
-                  {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-xs text-zinc-300 transition hover:text-white">Open live project <ExternalLink size={13}/></a>}
+                <div className="project-actions mt-7 flex flex-wrap gap-3">
+                  {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">View live product <ExternalLink size={13}/></a>}
+                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">Review source code <Github size={14}/></a>}
                 </div>
               </div>
             </div>
@@ -617,7 +622,7 @@ function App() {
       </section>
 
       <section id="creative" className={`section-wrap ${page === "creative" ? "" : "hidden"}`}>
-        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Designing the visual side of technology.</h2><p className="mt-5 max-w-2xl text-zinc-400">A collection of {creativeWorks.length} original posters, identities, event graphics and digital designs.</p></SectionHeading>
+        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Visual communication for products and communities.</h2><p className="mt-5 max-w-2xl text-zinc-400">A collection of {creativeWorks.length} original identities, event graphics, campaign assets and digital designs.</p></SectionHeading>
         <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter creative work">{categories.map(category=><button key={category} onClick={()=>setFilter(category)} aria-pressed={filter===category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${filter===category?"is-active":""}`}>{category}</button>)}</div>
         <div className="creative-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((work,index)=><article key={work.driveId || work.title} className="creative-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]"><a className="creative-preview-link" href={work.source} target="_blank" rel="noreferrer" aria-label={work.driveId ? `Open ${work.title} in Google Drive` : `Open original artwork: ${work.title}`}><div className="creative-preview"><img src={work.image} alt={`${work.title} preview`} loading="lazy" decoding="async"/><span className="creative-format">{work.format}</span></div></a><div className="creative-card-body"><div className="creative-card-meta"><span>{work.category}</span><span>{String(index+1).padStart(2,"0")}</span></div><h3>{work.title}</h3><p>{work.description}</p><a className="creative-original-link" href={work.source} target="_blank" rel="noreferrer">{work.driveId ? "Open original" : work.format.startsWith("PDF") ? "Open full PDF" : "View full artwork"} <ExternalLink size={14}/></a></div></article>)}</div>
       </section>
@@ -625,7 +630,7 @@ function App() {
       <section id="certificates" className={`section-wrap ${page === "certificates" ? "" : "hidden"}`}>
         <SectionHeading number="08" title="CERTIFICATIONS">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><h2 className="section-title">Learning, put into practice.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">A growing collection of credentials in software, data, design and emerging technology.</p></div>
+            <div><h2 className="section-title">Continuous learning, documented.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Verified learning across software development, data, design and emerging technology—organized for quick review.</p></div>
             <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> credentials</span></div>
           </div>
         </SectionHeading>
@@ -664,23 +669,23 @@ function App() {
       </section>
 
       <section id="skills" className={`section-wrap ${page === "skills" ? "" : "hidden"}`}>
-        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2></SectionHeading>
+        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Technology and delivery toolkit.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Tools and disciplines I use across interface development, application logic, cloud services, mobile products and visual communication.</p></SectionHeading>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-white/10 p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">{s}</span>)}</div></div>})}</div>
       </section>
       <section id="experience" className={`section-wrap ${page === "experience" ? "" : "hidden"}`}>
-        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Industry exposure.</h2></SectionHeading>
+        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Applied industry experience.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Professional experience connecting web development and visual communication with digital commerce operations.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
-          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 — JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>Hands-on exposure across e-commerce operations, digital marketing, creative content and web development.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
+          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 — JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>Completed a two-month industrial attachment spanning web development, e-commerce operations, digital marketing and creative content production.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
         </article>
       </section>
 
       <section id="leadership" className={`section-wrap ${page === "leadership" ? "" : "hidden"}`}>
         <SectionHeading number="06" title="LEADERSHIP">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="section-title">Leadership, experience, and service.</h2>
+            <h2 className="section-title">Leadership grounded in service and delivery.</h2>
             <div className="max-w-md">
-              <p className="text-sm leading-6 text-zinc-400">Campus and community roles arranged by organization, with each position in its own timeline—following the structure of my LinkedIn experience.</p>
+              <p className="text-sm leading-6 text-zinc-400">A record of campus and community roles focused on team coordination, digital operations, communication and public service.</p>
               <a className="leadership-profile-link mt-4" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">View LinkedIn experience <ExternalLink size={14}/></a>
             </div>
           </div>
@@ -728,7 +733,7 @@ function App() {
       </section>
 
       <section id="education" className={`section-wrap ${page === "education" ? "" : "hidden"}`}>
-        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Academic foundation.</h2></SectionHeading>
+        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Academic background.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Computer science study supported by a consistent academic foundation in science and technology.</p></SectionHeading>
         <div className="education-timeline space-y-0 border-l border-white/10 pl-6">{[
           ["B.Sc. in Computer Science & Engineering","Bangladesh Army University of Engineering & Technology (BAUET)","CGPA: 3.30 / 4.00 · 8th Semester · Expected Graduation: 31 December 2026"],
           ["Higher Secondary Certificate","Kurigram Government College","Science · Dinajpur Board · GPA: 5.00 · 2020"],
@@ -738,8 +743,8 @@ function App() {
 
       <section className={`section-wrap pt-0 ${page === "skills" ? "" : "hidden"}`}><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>
 
-      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Have an idea worth building?</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">I’m open to software development opportunities, internships, collaborative projects, creative technology initiatives and meaningful digital products.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><Mail size={17} aria-hidden="true"/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
-        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="Subject" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Message" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Open email draft <ArrowUpRight size={16}/></button><p className="text-xs text-zinc-600">Your email app will open with the message ready to send.</p></form>
+      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s discuss your next digital product.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">I’m available for frontend and software development opportunities, internships and collaborations where thoughtful execution can create a useful outcome.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><Mail size={17} aria-hidden="true"/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
+        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Work email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="Project or opportunity" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Share the context, goals and timeline" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Prepare email <Mail size={16}/></button><p className="text-xs text-zinc-600">Your email app will open with the message ready to send.</p></form>
       </div></div></section>
     </main>
     {page === "home" && <PortfolioChatbot />}
@@ -748,13 +753,13 @@ function App() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-cta">
-          <div><span className="site-footer-eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s build something useful.</h2><p>Open to thoughtful projects, internships, and collaborations.</p></div>
-          <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="site-footer-email"><Mail size={18} aria-hidden="true"/> Get in touch</a>
+          <div><span className="site-footer-eyebrow">START A CONVERSATION</span><h2>Let’s build something useful.</h2><p>Available for frontend work, software projects, internships and collaborations.</p></div>
+          <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="site-footer-email"><Mail size={18} aria-hidden="true"/> Discuss an opportunity</a>
         </div>
         <div className="site-footer-main">
           <div className="site-footer-intro">
-            <a href="/" onClick={(event) => handleNavigation(event, "/")} className="site-footer-brand"><span className="site-footer-mark"><Code2 size={19} aria-hidden="true"/></span><span>MD. Mueid Shahriar<small>Software Developer</small></span></a>
-            <p>I build clear interfaces and practical digital products for real people.</p>
+            <a href="/" onClick={(event) => handleNavigation(event, "/")} className="site-footer-brand"><span className="site-footer-mark"><Code2 size={19} aria-hidden="true"/></span><span>MD. Mueid Shahriar<small>Frontend Developer</small></span></a>
+            <p>I turn operational needs into responsive interfaces and practical digital products.</p>
             <span className="site-footer-location"><MapPin size={15} aria-hidden="true"/> Kurigram, Bangladesh</span>
           </div>
           <nav className="site-footer-links" aria-label="Explore portfolio"><h3>Explore</h3>{["About", "Projects", "Skills", "Experience", "Creative", "Leadership", "Education", "Certificates"].map((item) => <a key={item} href={routeFor(item)} onClick={(event) => handleNavigation(event, routeFor(item))}>{item}</a>)}</nav>
