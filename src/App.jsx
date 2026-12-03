@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUp, ArrowUpRight, Menu, X, Github, Mail, Phone, MapPin, Linkedin, MessageCircle,
   Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command,
-  Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2
+  Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2, FileText, Download
 } from "lucide-react";
 import { projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
@@ -11,6 +11,7 @@ import { certificates } from "./data/certificates";
 import { additionalService, leadershipOrganizations } from "./data/leadership";
 import profileImage from "../img/mueid.jpeg";
 
+const cvUrl = `${import.meta.env.BASE_URL}md-mueid-shahriar-cv.pdf`;
 const nav = ["Home","About","Projects","Creative","Skills","Experience","Leadership","Education","Certificates","Contact"];
 const desktopNav = nav.filter((item) => item !== "Contact");
 const sections = nav;
@@ -508,6 +509,9 @@ function App() {
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> Explore case studies</a>
               <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Discuss a project</a>
+              <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+                <FileText size={16} aria-hidden="true"/> View CV (PDF)
+              </a>
             </div>
             <div className="mt-9 flex gap-4">
               <a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hero-social-link"><Github size={17}/><span>GitHub</span></a>
@@ -590,6 +594,14 @@ function App() {
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I am a Computer Science and Engineering undergraduate at Bangladesh Army University of Engineering &amp; Technology (BAUET), currently completing my 8th semester.</p><p>My work centers on frontend engineering and practical product implementation. I have built web and mobile projects involving authentication, real-time databases, administrative workflows, analytics, document generation and API-based features.</p><p>A background in graphics and interface design helps me translate requirements into digital experiences that are structured, visually coherent and easier to understand.</p><p>Leadership roles across university and community organizations have strengthened how I communicate, coordinate teams, manage responsibilities and keep work aligned with a shared outcome.</p></div>
           <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-1 hover:bg-white/[0.04]"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+            <FileText size={16} aria-hidden="true"/> View CV (PDF)
+          </a>
+          <a href={cvUrl} download className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+            <Download size={16} aria-hidden="true"/> Download CV
+          </a>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","Current CGPA"],["8th","Semester"],["2026","Expected Graduation"],["200+","Blood Donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
       </section>
