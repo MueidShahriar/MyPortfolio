@@ -1,8 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowUp, ArrowUpRight, Menu, X, Github, Mail, Phone, MapPin, Linkedin, MessageCircle,
-  Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command,
-  Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2, FileText, Download
+  ArrowUp, ArrowUpRight, Menu, X, Github, Mail, Phone, MapPin, Linkedin, MessageCircle, Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command, Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2, FileText, Download
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
@@ -14,46 +12,16 @@ import profileImage from "../img/mueid.jpeg";
 const cvUrl = `${import.meta.env.BASE_URL}md-mueid-shahriar-cv.pdf`;
 const nav = ["Home","About","Projects","Creative","Skills","Experience","Leadership","Education","Certificates","Contact"];
 const desktopNav = nav.filter((item) => item !== "Contact");
-const sections = nav;
 const certificateCategories = ["All", "AI & Technology", "Development", "Data & Analytics", "Design", "Leadership & Recognition"];
 const skillGroupIcons = [Code2, Layers3, Smartphone, Users, Activity, Palette, Command];
 const routeFor = (label) => label === "Home" ? "/" : `/pages/${label.toLowerCase()}.html`;
+const thumbFor = (path) => /^\/(designs|certificates)\/[^/]+\.(png|jpe?g|webp)$/i.test(path || "") ? path.replace(/^\/(designs|certificates)\/([^/]+)\.\w+$/, "/$1/thumbs/$2.webp") : path;
 const projectAnchor = (project) => `project-${project.number || project.github.split("/").pop().toLowerCase()}`;
 const currentPage = () => {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const pageName = path === "/" ? "home" : path.split("/").pop().replace(/\.html$/, "");
   return nav.find((label) => label.toLowerCase() === pageName)?.toLowerCase() || "home";
 };
-const focusModes = {
-  build: {
-    label: "BUILD",
-    eyebrow: "SOFTWARE · SYSTEMS · PRODUCT",
-    title: "Turning complex ideas into useful software.",
-    description: "I design and develop practical web and mobile products with clear interfaces, reliable data flows and a strong focus on real users.",
-    code: "shipProduct()",
-    metric: "Campus and community software",
-    icon: Code2,
-  },
-  design: {
-    label: "DESIGN",
-    eyebrow: "VISUALS · INTERACTION · IDENTITY",
-    title: "Making technology feel clear and human.",
-    description: "I bring a visual and interaction design perspective to every build, shaping interfaces that are expressive, understandable and memorable.",
-    code: "shapeExperience()",
-    metric: "01 engineer with a design lens",
-    icon: Palette,
-  },
-  impact: {
-    label: "IMPACT",
-    eyebrow: "COMMUNITY · LEADERSHIP · MOMENTUM",
-    title: "Building work that moves people forward.",
-    description: "From blood donation operations to student organizations, I use technology, communication and leadership to turn participation into measurable impact.",
-    code: "createImpact()",
-    metric: "200+ community donations",
-    icon: Activity,
-  },
-};
-
 function Navbar({ page, onNavigate }) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -101,7 +69,7 @@ function Navbar({ page, onNavigate }) {
         <div className="nav-actions hidden items-center gap-2 xl:flex">
           <a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect rounded-full border border-white/15 px-4 py-2 text-xs font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={14}/> Let's talk</a>
         </div>
-        <div className="mobile-header-actions flex items-center gap-2 xl:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile"><Mail size={14}/> Contact</a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
+        <div className="mobile-header-actions flex items-center gap-2 xl:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile" aria-label="Contact"><Mail size={16} aria-hidden="true"/><span className="nav-connect-label">Contact</span></a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </div>
       {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav grid grid-cols-1 gap-2 sm:grid-cols-2 xl:hidden">
         {nav.map((item) => <a key={item} onClick={(event) => { setOpen(false); onNavigate(event, routeFor(item)); }} href={routeFor(item)} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`mobile-nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}<ArrowUpRight size={13}/></a>)}
@@ -138,16 +106,16 @@ function ProjectPreview({ project }) {
   if (!project.live) {
     return <div className="project-unavailable">
       <Smartphone size={22}/>
-      <span className="project-preview-label">NO PUBLIC PREVIEW</span>
-      <p>{project.type === "phone" ? "This Android project has no hosted build or screenshot attached yet." : "A live preview has not been provided for this project."}</p>
-      {project.github && <a href={project.github} target="_blank" rel="noreferrer">View source code <ExternalLink size={14}/></a>}
+      <span className="project-preview-label">NO LIVE PREVIEW</span>
+      <p>{project.type === "phone" ? "This one is an Android app, so there is nothing to preview in the browser yet." : "No live preview for this one yet."}</p>
+      {project.github && <a href={project.github} target="_blank" rel="noreferrer">View the code <ExternalLink size={14}/></a>}
     </div>;
   }
 
   return <div className="project-live-frame">
     <div className="project-live-toolbar">
       <span><i/> LIVE PROJECT</span>
-      <a href={project.live} target="_blank" rel="noreferrer">Open full site <ExternalLink size={13}/></a>
+      <a href={project.live} target="_blank" rel="noreferrer">Open in new tab <ExternalLink size={13}/></a>
     </div>
     <iframe src={project.live} title={`${project.title} live project`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen" />
   </div>;
@@ -168,70 +136,6 @@ function RepositoryGrid({ items }) {
   </div>;
 }
 
-
-function CommandPalette({ open, onClose, onFocusChange, onNavigate }) {
-  const [query, setQuery] = useState("");
-  const [selected, setSelected] = useState(0);
-
-  useEffect(() => {
-    if (!open) return;
-    setQuery("");
-    setSelected(0);
-    const onKeyDown = (event) => {
-      if (event.key === "Escape") onClose();
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [open, onClose]);
-
-  const commands = [
-    ...sections.map((item) => ({ label: `Open ${item} page`, detail: "PAGE", action: () => onNavigate(routeFor(item)) })),
-    ...projects.map((project) => ({ label: `Open ${project.title}`, detail: "PROJECT", action: () => onNavigate("/projects") })),
-    ...Object.entries(focusModes).map(([key, mode]) => ({ label: `Show ${mode.label.toLowerCase()} perspective`, detail: "HERO LENS", action: () => { onFocusChange(key); onNavigate("/"); } })),
-  ];
-  const visibleCommands = commands.filter((item) => `${item.label} ${item.detail}`.toLowerCase().includes(query.toLowerCase()));
-
-  useEffect(() => setSelected(0), [query]);
-  if (!open) return null;
-
-  const runCommand = (command) => {
-    command.action();
-    onClose();
-  };
-
-  return <div className="command-overlay" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <section className="command-palette" role="dialog" aria-modal="true" aria-label="Portfolio quick navigation">
-      <div className="command-search"><Search size={18}/><input autoFocus value={query} onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => {
-        if (event.key === "ArrowDown") { event.preventDefault(); setSelected((value) => Math.min(value + 1, visibleCommands.length - 1)); }
-        if (event.key === "ArrowUp") { event.preventDefault(); setSelected((value) => Math.max(value - 1, 0)); }
-        if (event.key === "Enter" && visibleCommands[selected]) runCommand(visibleCommands[selected]);
-      }} placeholder="Jump to a section, project, or perspective…" aria-label="Search portfolio commands"/><kbd>ESC</kbd><button className="command-close" onClick={onClose} aria-label="Close command palette"><X size={16}/></button></div>
-      <div className="command-results" role="listbox" aria-label="Commands">
-        {visibleCommands.length ? visibleCommands.map((command, index) => <button key={`${command.detail}-${command.label}`} role="option" aria-selected={selected === index} className={`command-option ${selected === index ? "is-selected" : ""}`} onMouseEnter={() => setSelected(index)} onClick={() => runCommand(command)}><span>{command.label}</span><span className="command-detail">{command.detail}</span></button>) : <p className="command-empty">No matching sections or projects.</p>}
-      </div>
-      <div className="command-footer"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span><span className="command-brand"><Command size={13}/> MUEID.SH</span></div>
-    </section>
-  </div>;
-}
-
-function PagePreloader({ page }) {
-  const title = page === "home" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
-  const pageNumber = String(nav.findIndex((item) => item.toLowerCase() === page) + 1).padStart(2, "0");
-  return <div className="page-preloader" role="status" aria-live="polite" aria-label={`Loading ${title} page`}>
-    <div className="preloader-glow preloader-glow-one"/>
-    <div className="preloader-glow preloader-glow-two"/>
-    <div className="preloader-grid" aria-hidden="true"/>
-    <div className="preloader-topline"><span className="preloader-brand"><span className="preloader-brand-mark"><Code2 size={17}/></span>MUEID <b>SHAHRIAR</b></span><span className="preloader-status"><i/> PAGE {pageNumber} / {String(nav.length).padStart(2, "0")}</span></div>
-    <div className="preloader-center">
-      <div className="preloader-emblem" aria-hidden="true"><span className="preloader-orbit preloader-orbit-one"/><span className="preloader-orbit preloader-orbit-two"/><span className="preloader-orbit preloader-orbit-three"/><span className="preloader-emblem-core"><Code2 size={26}/></span><i className="preloader-spark preloader-spark-one"/><i className="preloader-spark preloader-spark-two"/></div>
-      <p className="preloader-eyebrow">A DIGITAL PORTFOLIO</p>
-      <h2>{title}</h2>
-      <p className="preloader-subtitle">A portfolio shaped with purpose</p>
-      <div className="preloader-progress-wrap" aria-hidden="true"><div className="preloader-progress-caption"><span>LOADING EXPERIENCE</span></div><div className="preloader-progress"><span/></div></div>
-    </div>
-    <div className="preloader-footer"><span>DESIGN · DEVELOPMENT · IMPACT</span><span className="preloader-loading"><i/> LOADING</span></div>
-  </div>;
-}
 
 function createPageViewId() {
   return window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
@@ -324,11 +228,14 @@ function PortfolioChatbot() {
   const replyTimer = useRef(null);
   const wordTimer = useRef(null);
   const messagesRef = useRef(null);
-  const pointerGaze = useRef(false);
   const [messages, setMessages] = useState([
-    { from: "bot", text: "Hi! I’m AI Assistant. Ask me about Mueid’s work or schedule a contact." },
+    { from: "bot", text: "Hi! I’m Mueid’s assistant. Ask me about his projects, skills or clubs, or set up a time to talk." },
   ]);
-  const [gaze, setGaze] = useState({ x: 0, y: 0 });
+  const botFace = useRef(null);
+  const setGaze = (x, y) => {
+    botFace.current?.style.setProperty("--gaze-x", `${x}px`);
+    botFace.current?.style.setProperty("--gaze-y", `${y}px`);
+  };
 
   useEffect(() => () => {
     window.clearTimeout(replyTimer.current);
@@ -336,32 +243,34 @@ function PortfolioChatbot() {
   }, []);
 
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      let lookingAway = false;
+      const idleGaze = window.setInterval(() => {
+        lookingAway = !lookingAway;
+        setGaze(lookingAway ? (Math.random() > 0.5 ? 2 : -2) : 0, lookingAway ? (Math.random() > 0.5 ? 1 : -1) : 0);
+      }, 1700);
+      return () => window.clearInterval(idleGaze);
+    }
+    let frame = 0;
     const handlePointerMove = (event) => {
-      const bot = document.querySelector(".portfolio-bot-face");
-      if (!bot) return;
-      pointerGaze.current = true;
-      const rect = bot.getBoundingClientRect();
-      setGaze({
-        x: Math.max(-3, Math.min(3, (event.clientX - (rect.left + rect.width / 2)) / 28)),
-        y: Math.max(-3, Math.min(3, (event.clientY - (rect.top + rect.height / 2)) / 28)),
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        frame = 0;
+        const bot = botFace.current;
+        if (!bot) return;
+        const rect = bot.getBoundingClientRect();
+        setGaze(
+          Math.max(-3, Math.min(3, (event.clientX - (rect.left + rect.width / 2)) / 28)),
+          Math.max(-3, Math.min(3, (event.clientY - (rect.top + rect.height / 2)) / 28)),
+        );
       });
     };
     window.addEventListener("pointermove", handlePointerMove, { passive: true });
-    return () => window.removeEventListener("pointermove", handlePointerMove);
-  }, []);
-
-  useEffect(() => {
-    const mediaQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
-    if (mediaQuery.matches) return;
-    const idleGaze = window.setInterval(() => {
-      if (pointerGaze.current) return;
-      setGaze((current) => ({
-        x: current.x === 0 ? (Math.random() > 0.5 ? 2 : -2) : 0,
-        y: current.y === 0 ? (Math.random() > 0.5 ? 1 : -1) : 0,
-      }));
-    }, 1700);
-    return () => window.clearInterval(idleGaze);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", handlePointerMove);
+    };
   }, []);
 
   useEffect(() => {
@@ -375,14 +284,14 @@ function PortfolioChatbot() {
 
   const replyTo = (question) => {
     const text = question.toLowerCase();
-    if (text.includes("project")) return "Mueid builds practical web and mobile products, including donor coordination and community-focused platforms.";
-    if (text.includes("skill") || text.includes("technology")) return "His toolkit includes JavaScript, React, Firebase, web development, mobile development, UI/UX, and graphics design.";
-    if (text.includes("leadership") || text.includes("club")) return "He currently contributes to BAUET BDC, BARC, Hult Prize, ICT Club, Welfare Club, BPMC, BMIC and IEEE BAUET Student Branch.";
+    if (text.includes("project")) return "Mueid builds web and mobile apps for real problems, like the platform his blood donation club runs on. The Projects page has all of them.";
+    if (text.includes("skill") || text.includes("technology")) return "He mostly works with JavaScript, React, Firebase and Node.js, builds Android apps too, and does UI and graphic design.";
+    if (text.includes("leadership") || text.includes("club")) return "He’s involved with BAUET BDC, BARC, Hult Prize, ICT Club, Welfare Club, BPMC, BMIC and the IEEE BAUET Student Branch.";
     if (text.includes("contact") || text.includes("email") || text.includes("schedule") || text.includes("meeting")) {
       setScheduleOpen(true);
-      return "Sure! Choose a preferred date and time below. I’ll prepare an email request for Mueid.";
+      return "Sure! Pick a date and time below and I’ll write the email for you.";
     }
-    return "I can tell you about Mueid’s projects, skills, leadership experience, or how to contact him.";
+    return "I can tell you about Mueid’s projects, skills, club work, or how to reach him.";
   };
 
   const submit = (event) => {
@@ -421,20 +330,20 @@ function PortfolioChatbot() {
 
   return <aside className={`portfolio-chatbot ${open ? "is-open" : ""}`}>
     {open && <div className="portfolio-chat-panel" role="dialog" aria-label="AI Assistant">
-      <div className="portfolio-chat-heading"><div><span className="portfolio-chat-status"/><strong>AI ASSISTANT</strong><small>CONTACT &amp; PORTFOLIO GUIDE</small></div><button type="button" onClick={() => setOpen(false)} aria-label="Close AI Assistant">×</button></div>
+      <div className="portfolio-chat-heading"><div><span className="portfolio-chat-status"/><strong>AI ASSISTANT</strong><small>ASK ME ANYTHING</small></div><button type="button" onClick={() => setOpen(false)} aria-label="Close AI Assistant">×</button></div>
       <div ref={messagesRef} className="portfolio-chat-messages" aria-live="polite">{messages.map((message, index) => <p className={`portfolio-chat-message is-${message.from}`} key={`${message.from}-${index}`}>{message.text}</p>)}{isTyping && !messages.at(-1)?.text && <p className="portfolio-chat-message is-bot portfolio-chat-typing" aria-label="AI Assistant is typing"><i/><i/><i/></p>}</div>
       {scheduleOpen && <form className="portfolio-schedule-form" onSubmit={scheduleContact}>
-        <strong>Schedule a contact</strong>
+        <strong>Set up a time to talk</strong>
         <input name="name" required placeholder="Your name" aria-label="Your name"/>
         <input name="email" required type="email" placeholder="Your email" aria-label="Your email"/>
         <div className="portfolio-schedule-row"><input name="date" required type="date" aria-label="Preferred date"/><input name="time" required type="time" aria-label="Preferred time"/></div>
-        <input name="topic" required placeholder="What would you like to discuss?" aria-label="Discussion topic"/>
-        <button type="submit">Prepare email request <ArrowUpRight size={13}/></button>
+        <input name="topic" required placeholder="What do you want to talk about?" aria-label="Discussion topic"/>
+        <button type="submit">Write the email <ArrowUpRight size={13}/></button>
       </form>}
       <form className="portfolio-chat-form" onSubmit={submit} onClick={(event) => event.stopPropagation()}><input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask me anything..." aria-label="Ask the AI assistant" disabled={isTyping}/><button type="submit" aria-label="Send message" disabled={isTyping}><Send size={15}/></button></form>
     </div>}
     <button type="button" className="portfolio-bot-launcher" onClick={() => setOpen((value) => !value)} aria-label={open ? "Close AI assistant" : "Open AI assistant"}>
-      <span className="portfolio-bot-face" style={{ "--gaze-x": `${gaze.x}px`, "--gaze-y": `${gaze.y}px` }}><span className="portfolio-bot-antenna"/><span className="portfolio-bot-ear portfolio-bot-ear-left"/><span className="portfolio-bot-ear portfolio-bot-ear-right"/><span className="portfolio-bot-screen"><i/><i/><b/></span></span>
+      <span ref={botFace} className="portfolio-bot-face" style={{ "--gaze-x": "0px", "--gaze-y": "0px" }}><span className="portfolio-bot-antenna"/><span className="portfolio-bot-ear portfolio-bot-ear-left"/><span className="portfolio-bot-ear portfolio-bot-ear-right"/><span className="portfolio-bot-screen"><i/><i/><b/></span></span>
       <span className="portfolio-bot-label">AI ASSISTANT</span>
     </button>
   </aside>;
@@ -450,18 +359,20 @@ function App() {
     window.addEventListener("popstate", syncPage);
     return () => window.removeEventListener("popstate", syncPage);
   }, []);
+  const cursorLight = useRef(null);
   useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    const light = cursorLight.current;
+    if (!light || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let animationFrame = 0;
-    let pointerX = -1000;
-    let pointerY = -1000;
+    let pointerX = 0;
+    let pointerY = 0;
     const moveLight = (event) => {
       pointerX = event.clientX;
       pointerY = event.clientY;
       if (animationFrame) return;
       animationFrame = window.requestAnimationFrame(() => {
-        document.documentElement.style.setProperty("--pointer-x", `${pointerX}px`);
-        document.documentElement.style.setProperty("--pointer-y", `${pointerY}px`);
+        light.style.transform = `translate3d(${pointerX}px, ${pointerY}px, 0) translate(-50%, -50%)`;
+        light.style.opacity = "";
         animationFrame = 0;
       });
     };
@@ -469,8 +380,6 @@ function App() {
     return () => {
       window.cancelAnimationFrame(animationFrame);
       window.removeEventListener("pointermove", moveLight);
-      document.documentElement.style.removeProperty("--pointer-x");
-      document.documentElement.style.removeProperty("--pointer-y");
     };
   }, []);
   useEffect(() => {
@@ -509,7 +418,7 @@ function App() {
   };
 
   return <div className={`site-shell page-${page} min-h-screen bg-[#0b0712] text-zinc-100`}>
-    <div className="cursor-light" aria-hidden="true"/>
+    <div ref={cursorLight} className="cursor-light" aria-hidden="true"/>
     <Navbar page={page} onNavigate={handleNavigation}/>
     <main>
       {page === "home" && <>
@@ -517,15 +426,15 @@ function App() {
         <div className="hero-grid absolute inset-0 -z-10"/>
         <div className="hero-glow absolute inset-0 -z-10"/>
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-24">
+        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-16">
           <div className="order-1 min-w-0 animate-rise">
-            <p className="hero-eyebrow">FRONTEND-FOCUSED SOFTWARE DEVELOPER</p>
-            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[5.2rem]">I turn complex workflows into <span>clear digital products.</span></h1>
-            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">I’m <strong>MD. Mueid Shahriar</strong>, a CSE student and product-minded developer working across React, Firebase, Node.js and interface design to build responsive software grounded in real operational needs.</p>
+            <p className="hero-eyebrow">FRONTEND DEVELOPER · CSE STUDENT</p>
+            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[4.6rem]">I build apps that make <span>everyday work easier.</span></h1>
+            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">Hi, I’m <strong>MD. Mueid Shahriar</strong>. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js, and I care a lot about how things look and feel.</p>
             <div className="hero-stack" aria-label="Core technology stack"><span>React</span><span>JavaScript</span><span>Firebase</span><span>Node.js</span><span>Tailwind CSS</span></div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> Explore case studies</a>
-              <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Discuss a project</a>
+              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> See my work</a>
+              <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Say hello</a>
               <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
                 <FileText size={16} aria-hidden="true"/> View CV
               </a>
@@ -538,10 +447,10 @@ function App() {
           </div>
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl">
-              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend-focused software developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
+              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
               <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Systems</span><span><Palette size={15}/> UI/UX</span></div>
-              <div className="profile-card-note"><CheckCircle2 size={16}/><span>Combining interface engineering, product thinking and visual design.</span></div>
+              <div className="profile-card-note"><CheckCircle2 size={16}/><span>I code, I design, and I like it best when the two meet.</span></div>
             </div>
           </div>
         </div>
@@ -549,14 +458,14 @@ function App() {
 
       <section className="credibility-strip" aria-label="Professional highlights">
         <div><strong>{String(projects.length + additionalProjects.length).padStart(2, "0")}</strong><span>Software projects</span></div>
-        <div><strong>200+</strong><span>Community donations</span></div>
-        <div><strong>{certificates.length}+</strong><span>Verified credentials</span></div>
-        <div><strong>03</strong><span>Core practices</span></div>
+        <div><strong>200+</strong><span>Blood donations</span></div>
+        <div><strong>{certificates.length}+</strong><span>Certificates</span></div>
+        <div><strong>09</strong><span>Clubs &amp; teams</span></div>
       </section>
 
       <section className="home-overview" aria-labelledby="home-overview-title">
         <div className="home-overview-heading">
-          <div><p className="home-kicker">SELECTED CASE STUDIES</p><h2 id="home-overview-title">Software shaped around real workflows.</h2></div>
+          <div><p className="home-kicker">SELECTED WORK</p><h2 id="home-overview-title">Built for real people, solving real problems.</h2></div>
           <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-about-link">More about me <ArrowUpRight size={15}/></a>
         </div>
         <div className="home-overview-grid">
@@ -570,46 +479,46 @@ function App() {
                 <div className="featured-preview-chart"><i/><i/><i/><i/><i/><i/><i/></div>
               </div>
             </div>
-            <div className="home-featured-content"><span className="home-kicker">FEATURED CASE STUDY · LIVE</span><h3>{projects[0].title}</h3><p>{projects[0].description}</p><div className="home-featured-footer"><span>Review the product, scope and technology</span><ArrowUpRight size={16}/></div></div>
+            <div className="home-featured-content"><span className="home-kicker">FEATURED PROJECT · LIVE</span><h3>{projects[0].title}</h3><p>{projects[0].description}</p><div className="home-featured-footer"><span>See how I built it</span><ArrowUpRight size={16}/></div></div>
           </a>
           <div className="home-side-cards">
             <a href={routeFor("Leadership")} onClick={(event) => handleNavigation(event, routeFor("Leadership"))} className="home-impact-card"><svg className="home-impact-wave" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M8 68h29l15-29 18 59 22-42 17 27h20l13-19 14 4 19-30"/><path d="M15 108h160"/><circle cx="52" cy="39" r="4"/><circle cx="92" cy="56" r="4"/><circle cx="143" cy="64" r="4"/></svg><div><span className="home-kicker">COMMUNITY IMPACT</span><strong>200<span>+</span></strong><p>Blood donations completed through BAUET Blood Donation Club.</p></div><Activity className="home-impact-icon" size={44}/><ArrowUpRight className="home-card-arrow" size={17}/></a>
-            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">TECHNICAL TOOLKIT</span><h3>React · Firebase · Node.js</h3><p>Interface engineering supported by practical backend and delivery skills.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
+            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">WHAT I USE</span><h3>React · Firebase · Node.js</h3><p>Mostly frontend, with enough backend to ship the whole thing.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
           </div>
         </div>
       </section>
 
       <section className="home-expertise" aria-labelledby="home-expertise-title">
         <div className="home-expertise-heading">
-          <div><p className="home-kicker">CORE PRACTICE</p><h2 id="home-expertise-title">Engineering, product thinking and visual craft.</h2></div>
-          <p>I connect user needs with practical implementation - from interface architecture and real-time data to the details that make a product easier to use.</p>
+          <div><p className="home-kicker">WHAT I DO</p><h2 id="home-expertise-title">Code, product sense and design.</h2></div>
+          <p>I like being part of the whole journey: figuring out what people need, building it, and then sweating the small details until it feels right.</p>
         </div>
         <div className="home-expertise-grid">
-          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Engineering</h3><p>Responsive interfaces built with semantic structure, reusable components and considered interaction states.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
-          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Product Implementation</h3><p>End-to-end user flows involving authentication, real-time data, APIs and administrative workflows.</p><span className="expertise-stack">Firebase · Node.js · REST APIs</span></article>
-          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>Interface &amp; Visual Design</h3><p>Clear visual systems and interaction details that support comprehension, consistency and trust.</p><span className="expertise-stack">UI/UX · Visual systems · Content design</span></article>
+          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Development</h3><p>Clean, responsive interfaces built from reusable components, where every button and state behaves the way you expect.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
+          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Complete Features</h3><p>Login, real-time data, APIs and admin panels. The parts that make an app actually work.</p><span className="expertise-stack">Firebase · Node.js · REST APIs</span></article>
+          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>UI &amp; Visual Design</h3><p>Layouts and visuals that are easy to read, consistent and nice to use.</p><span className="expertise-stack">UI/UX · Visual systems · Content design</span></article>
         </div>
       </section>
 
       <section className="home-profile" aria-labelledby="home-profile-title">
         <div className="home-profile-copy">
-          <p className="home-kicker">ABOUT THE DEVELOPER</p>
-          <h2 id="home-profile-title">A developer who thinks beyond the interface.</h2>
-          <p>My work combines software development, visual design and hands-on leadership. That perspective helps me consider the complete product: the people using it, the system supporting it and the outcome it needs to deliver.</p>
-          <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-profile-link">Read my full story</a>
+          <p className="home-kicker">A BIT ABOUT ME</p>
+          <h2 id="home-profile-title">I think about more than just the code.</h2>
+          <p>Design work and leading campus clubs taught me to look at the whole picture: who is using the product, what they are trying to get done, and what has to happen behind the scenes. That shapes everything I build.</p>
+          <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-profile-link">Read my story</a>
         </div>
         <div className="home-process" aria-label="How I approach product work">
-          <article><span>01</span><div><h3>Define</h3><p>Clarify the user, workflow and success criteria before selecting the implementation.</p></div></article>
-          <article><span>02</span><div><h3>Deliver</h3><p>Build responsive interfaces and dependable flows with maintainable structure.</p></div></article>
-          <article><span>03</span><div><h3>Improve</h3><p>Validate the details, resolve friction and refine the experience across devices.</p></div></article>
+          <article><span>01</span><div><h3>Understand</h3><p>Figure out who it is for and what problem we are really solving before writing any code.</p></div></article>
+          <article><span>02</span><div><h3>Build</h3><p>Make it responsive, reliable and easy to maintain later.</p></div></article>
+          <article><span>03</span><div><h3>Polish</h3><p>Test it on real devices, smooth out the rough edges and keep improving.</p></div></article>
         </div>
       </section>
       </>}
 
       <section id="about" className={`section-wrap ${page === "about" ? "" : "hidden"}`}>
-        <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Engineering with context, clarity and purpose.</h2></SectionHeading>
+        <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Developer, designer and team player.</h2></SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I am a Computer Science and Engineering undergraduate at Bangladesh Army University of Engineering &amp; Technology (BAUET), currently completing my 8th semester.</p><p>My work centers on frontend engineering and practical product implementation. I have built web and mobile projects involving authentication, real-time databases, administrative workflows, analytics, document generation and API-based features.</p><p>A background in graphics and interface design helps me translate requirements into digital experiences that are structured, visually coherent and easier to understand.</p><p>Leadership roles across university and community organizations have strengthened how I communicate, coordinate teams, manage responsibilities and keep work aligned with a shared outcome.</p></div>
+          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I build something I’m usually thinking about how it should look and feel too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
           <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-1 hover:bg-white/[0.04]"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -620,14 +529,14 @@ function App() {
             <Download size={16} aria-hidden="true"/> Download CV
           </a>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","Current CGPA"],["8th","Semester"],["2026","Expected Graduation"],["200+","Blood Donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
+        <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","CGPA"],["8th","Semester"],["2026","Graduating"],["200+","Blood donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
       </section>
 
       <section id="projects" className={`section-wrap ${page === "projects" ? "" : "hidden"}`}>
-        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Software projects.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Explore web, mobile and desktop work, from campus tools with live demos to open-source work on GitHub.</p></SectionHeading>
+        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Web, mobile and desktop apps I’ve made. Several are live, so you can try them right here on the page.</p></SectionHeading>
         <nav className="mb-8 flex flex-wrap gap-2" aria-label="Project sections">
           <a className="project-action" href="#case-studies">Case studies</a>
-          <a className="project-action" href="#more-projects">More software</a>
+          <a className="project-action" href="#more-projects">More projects</a>
         </nav>
         <h3 id="case-studies" className="mb-5 scroll-mt-28 text-2xl font-semibold tracking-tight">Case studies</h3>
         <div className="space-y-6">
@@ -635,40 +544,40 @@ function App() {
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">CASE STUDY {p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
                 <h4 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h4>
                 <p className="mt-3 text-sm leading-6 text-zinc-400">{p.description}</p>
                 <dl className="project-case-grid">
-                  <div><dt>ROLE</dt><dd>{p.role}</dd></div>
-                  <div><dt>PRODUCT FOCUS</dt><dd>{p.focus}</dd></div>
-                  <div><dt>DELIVERY</dt><dd>{p.delivery}</dd></div>
+                  <div><dt>MY ROLE</dt><dd>{p.role}</dd></div>
+                  <div><dt>FOCUS</dt><dd>{p.focus}</dd></div>
+                  <div><dt>STATUS</dt><dd>{p.delivery}</dd></div>
                 </dl>
                 {p.highlight && <div className="mt-4 rounded-xl border border-violet-300/15 bg-violet-300/5 px-4 py-3"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
                 <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>
                 <div className="project-actions mt-5 flex flex-wrap gap-2.5">
-                  {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">View live product <ExternalLink size={13}/></a>}
-                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">Review source code <Github size={14}/></a>}
+                  {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">Open live site <ExternalLink size={13}/></a>}
+                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">View code <Github size={14}/></a>}
                 </div>
               </div>
             </div>
           </article>)}
         </div>
-        <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More software projects</h3>
+        <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More projects</h3>
         <RepositoryGrid items={additionalProjects}/>
-        <a className="project-action mt-6" href="https://github.com/MueidShahriar/MueidShahriar" target="_blank" rel="noreferrer">GitHub profile README <Github size={14} aria-hidden="true"/></a>
+        <a className="project-action mt-6" href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">More on my GitHub <Github size={14} aria-hidden="true"/></a>
       </section>
 
       <section id="creative" className={`section-wrap ${page === "creative" ? "" : "hidden"}`}>
-        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Visual communication for products and communities.</h2><p className="mt-5 max-w-2xl text-zinc-400">A collection of {creativeWorks.length} original identities, event graphics, campaign assets and digital designs.</p></SectionHeading>
+        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Design work for clubs, events and causes.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">{creativeWorks.length} pieces I’ve designed: logos, event posters, social posts, frames and more. Tap any of them to see the full version.</p></SectionHeading>
         <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter creative work">{categories.map(category=><button key={category} onClick={()=>setFilter(category)} aria-pressed={filter===category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${filter===category?"is-active":""}`}>{category}</button>)}</div>
-        <div className="creative-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((work,index)=><article key={work.driveId || work.title} className="creative-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]"><a className="creative-preview-link" href={work.source} target="_blank" rel="noreferrer" aria-label={work.driveId ? `Open ${work.title} in Google Drive` : `Open original artwork: ${work.title}`}><div className="creative-preview"><img src={work.image} alt={`${work.title} preview`} loading="lazy" decoding="async"/><span className="creative-format">{work.format}</span></div></a><div className="creative-card-body"><div className="creative-card-meta"><span>{work.category}</span><span>{String(index+1).padStart(2,"0")}</span></div><h3>{work.title}</h3><p>{work.description}</p><a className="creative-original-link" href={work.source} target="_blank" rel="noreferrer">{work.driveId ? "Open original" : work.format.startsWith("PDF") ? "Open full PDF" : "View full artwork"} <ExternalLink size={14}/></a></div></article>)}</div>
+        <div className="creative-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((work,index)=><article key={work.driveId || work.title} className="creative-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]"><a className="creative-preview-link" href={work.source} target="_blank" rel="noreferrer" aria-label={work.driveId ? `Open ${work.title} in Google Drive` : `Open original artwork: ${work.title}`}><div className="creative-preview"><img src={thumbFor(work.image)} alt={`${work.title} preview`} loading="lazy" decoding="async"/><span className="creative-format">{work.format}</span></div></a><div className="creative-card-body"><div className="creative-card-meta"><span>{work.category}</span><span>{String(index+1).padStart(2,"0")}</span></div><h3>{work.title}</h3><p>{work.description}</p><a className="creative-original-link" href={work.source} target="_blank" rel="noreferrer">{work.driveId ? "View full" : work.format.startsWith("PDF") ? "Open PDF" : "View full"} <ExternalLink size={14}/></a></div></article>)}</div>
       </section>
 
       <section id="certificates" className={`section-wrap ${page === "certificates" ? "" : "hidden"}`}>
         <SectionHeading number="08" title="CERTIFICATIONS">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><h2 className="section-title">Continuous learning, documented.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Verified learning across software development, data, design and emerging technology - organized for quick review.</p></div>
-            <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> credentials</span></div>
+            <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">What I’ve been learning outside class, from web development and data to design and AI.</p></div>
+            <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> certificates</span></div>
           </div>
         </SectionHeading>
         <div className="certificate-overview" aria-label="Certificate category totals">
@@ -682,58 +591,58 @@ function App() {
           <div className="certificate-filters" aria-label="Filter certificates by category">
             {certificateCategories.map((category) => <button key={category} type="button" onClick={() => setCertificateFilter(category)} aria-pressed={certificateFilter === category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${certificateFilter === category ? "is-active" : ""}`}>{category}</button>)}
           </div>
-          <label className="certificate-search"><Search size={15} aria-hidden="true"/><span className="sr-only">Search certificates</span><input value={certificateQuery} onChange={(event) => setCertificateQuery(event.target.value)} placeholder="Search credentials"/></label>
+          <label className="certificate-search"><Search size={15} aria-hidden="true"/><span className="sr-only">Search certificates</span><input value={certificateQuery} onChange={(event) => setCertificateQuery(event.target.value)} placeholder="Search certificates"/></label>
         </div>
         <div className="certificate-grid">
           {visibleCertificates.map((certificate, index) => {
             const CategoryIcon = certificate.category === "AI & Technology" ? Bot : certificate.category === "Development" ? Code2 : certificate.category === "Design" ? Sparkles : certificate.category === "Leadership & Recognition" ? Award : Database;
             return <article className="certificate-card" key={certificate.credentialId || certificate.title}>
               <div className="certificate-card-top"><span className="certificate-card-icon"><CategoryIcon size={19}/></span><span className="certificate-card-number">{String(index + 1).padStart(2, "0")} / {String(visibleCertificates.length).padStart(2, "0")}</span></div>
-              {certificate.preview ? <a className="certificate-preview" href={certificate.pdfUrl || certificate.preview} target="_blank" rel="noreferrer" aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : `Open the ${certificate.title} image`}><img src={certificate.preview} alt={`${certificate.title} certificate`} loading="lazy" decoding="async"/><span className="certificate-preview-label">{certificate.pdfUrl ? "PDF PREVIEW" : "CERTIFICATE IMAGE"} <ExternalLink size={12}/></span></a> : <a className="certificate-preview certificate-preview-fallback" href={certificate.pdfUrl || certificate.credentialUrl || "#"} target={certificate.pdfUrl || certificate.credentialUrl ? "_blank" : undefined} rel={certificate.pdfUrl || certificate.credentialUrl ? "noreferrer" : undefined} aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : certificate.credentialUrl ? `Open the ${certificate.title} credential` : `${certificate.title} credential details`}><CategoryIcon size={34}/><span>{certificate.pdfUrl ? "CERTIFICATE PDF" : certificate.credentialUrl ? "ONLINE CREDENTIAL" : "CREDENTIAL DETAILS"} <ExternalLink size={12}/></span></a>}
+              {certificate.preview ? <a className="certificate-preview" href={certificate.pdfUrl || certificate.preview} target="_blank" rel="noreferrer" aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : `Open the ${certificate.title} image`}><img src={thumbFor(certificate.preview)} alt={`${certificate.title} certificate`} loading="lazy" decoding="async"/><span className="certificate-preview-label">{certificate.pdfUrl ? "PDF" : "IMAGE"} <ExternalLink size={12}/></span></a> : <a className="certificate-preview certificate-preview-fallback" href={certificate.pdfUrl || certificate.credentialUrl || "#"} target={certificate.pdfUrl || certificate.credentialUrl ? "_blank" : undefined} rel={certificate.pdfUrl || certificate.credentialUrl ? "noreferrer" : undefined} aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : certificate.credentialUrl ? `Open the ${certificate.title} credential` : `${certificate.title} credential details`}><CategoryIcon size={34}/><span>{certificate.pdfUrl ? "CERTIFICATE PDF" : certificate.credentialUrl ? "ONLINE CREDENTIAL" : "CREDENTIAL DETAILS"} <ExternalLink size={12}/></span></a>}
               <div className="certificate-card-meta"><span>{certificate.category}</span><span>{certificate.issued}</span></div>
               <h3>{certificate.title}</h3>
               <p className="certificate-issuer">{certificate.issuer}</p>
-              {certificate.credentialId && <div className="certificate-id"><span>CREDENTIAL ID</span><code title={certificate.credentialId}>{certificate.credentialId}</code></div>}
+              {certificate.credentialId && <div className="certificate-id"><span>ID</span><code title={certificate.credentialId}>{certificate.credentialId}</code></div>}
               {(certificate.pdfUrl || certificate.credentialUrl) && <div className="certificate-actions">
-                {certificate.pdfUrl && <a className="certificate-pdf-action" href={certificate.pdfUrl} target="_blank" rel="noreferrer">Open full certificate PDF <ExternalLink size={13}/></a>}
-                {certificate.credentialUrl && <a className="certificate-link" href={certificate.credentialUrl} target="_blank" rel="noreferrer">{certificate.pdfUrl ? "Verify credential online" : certificate.linkLabel}<ExternalLink size={13}/></a>}
+                {certificate.pdfUrl && <a className="certificate-pdf-action" href={certificate.pdfUrl} target="_blank" rel="noreferrer">Open certificate <ExternalLink size={13}/></a>}
+                {certificate.credentialUrl && <a className="certificate-link" href={certificate.credentialUrl} target="_blank" rel="noreferrer">{certificate.pdfUrl ? "Verify online" : certificate.linkLabel}<ExternalLink size={13}/></a>}
               </div>}
             </article>;
           })}
-          {!visibleCertificates.length && <div className="certificate-empty"><Award size={23}/><p>No certificates match that search.</p><button type="button" onClick={() => { setCertificateQuery(""); setCertificateFilter("All"); }}>Clear filters</button></div>}
+          {!visibleCertificates.length && <div className="certificate-empty"><Award size={23}/><p>Nothing matches that search.</p><button type="button" onClick={() => { setCertificateQuery(""); setCertificateFilter("All"); }}>Clear filters</button></div>}
         </div>
-        <p className="certificate-source-note">Credential details are listed on my <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">public LinkedIn profile <ExternalLink size={12}/></a>.</p>
+        <p className="certificate-source-note">You can find all of these on my <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn profile <ExternalLink size={12}/></a> too.</p>
       </section>
 
       <section id="skills" className={`section-wrap ${page === "skills" ? "" : "hidden"}`}>
-        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Technology and delivery toolkit.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Tools and disciplines I use across interface development, application logic, cloud services, mobile products and visual communication.</p></SectionHeading>
+        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">The languages, frameworks and apps I use to build, design and ship things.</p></SectionHeading>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-white/10 p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">{s}</span>)}</div></div>})}</div>
       </section>
       <section id="experience" className={`section-wrap ${page === "experience" ? "" : "hidden"}`}>
-        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Applied industry experience.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Professional experience connecting web development and visual communication with digital commerce operations.</p></SectionHeading>
+        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
-          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>Completed a two-month industrial attachment spanning web development, e-commerce operations, digital marketing and creative content production.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
+          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>A two-month industrial attachment where I worked on web development, e-commerce operations, digital marketing and content creation.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
         </article>
       </section>
 
       <section id="leadership" className={`section-wrap ${page === "leadership" ? "" : "hidden"}`}>
         <SectionHeading number="06" title="LEADERSHIP">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <h2 className="section-title">Leadership grounded in service and delivery.</h2>
+            <h2 className="section-title">Clubs, teams and community work.</h2>
             <div className="max-w-md">
-              <p className="text-sm leading-6 text-zinc-400">A record of campus and community roles focused on team coordination, digital operations, communication and public service.</p>
-              <a className="leadership-profile-link mt-4" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">View LinkedIn experience <ExternalLink size={14}/></a>
+              <p className="text-sm leading-6 text-zinc-400">Roles I’ve taken on in campus clubs and community groups, mostly around organizing people, running the digital side and helping out where it matters.</p>
+              <a className="leadership-profile-link mt-4" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">See it on LinkedIn <ExternalLink size={14}/></a>
             </div>
           </div>
         </SectionHeading>
         <div className="leadership-overview">
-          <div className="leadership-overview-copy"><span className="home-kicker">COMMUNITY IMPACT · BAUET BDC</span><p>More than <strong>200 donations</strong> completed through coordinated donor and community service.</p><a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))}>Explore the donor platform <ArrowUpRight size={14}/></a></div>
+          <div className="leadership-overview-copy"><span className="home-kicker">COMMUNITY IMPACT · BAUET BDC</span><p>More than <strong>200 blood donations</strong> arranged through our club so far.</p><a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))}>See the donor platform <ArrowUpRight size={14}/></a></div>
           <div className="leadership-overview-art" aria-hidden="true"><svg viewBox="0 0 340 130" fill="none"><path d="M4 102h55l28-52 30 64 40-80 36 58 38-24 36 34h68"/><path d="M6 119h328M45 86v33M88 50v69M157 34v85M229 58v61M267 92v27"/><circle cx="87" cy="50" r="5"/><circle cx="157" cy="34" r="6"/><circle cx="231" cy="58" r="5"/><circle cx="267" cy="92" r="4"/><path d="M157 43c-11-10-25 6 0 25 25-19 11-35 0-25Z"/></svg></div>
           <div className="leadership-overview-stats"><span><strong>09</strong> organizations</span><span><strong>16</strong> roles</span><span><strong>200+</strong> donations</span></div>
         </div>
 
-        <div className="leadership-list-heading"><div><span className="home-kicker">EXPERIENCE · BY ORGANIZATION</span><h3>Positions & contributions</h3></div><span className="leadership-list-count">09 ORGANIZATIONS</span></div>
+        <div className="leadership-list-heading"><div><span className="home-kicker">WHERE I’VE BEEN INVOLVED</span><h3>Roles by organization</h3></div><span className="leadership-list-count">09 ORGANIZATIONS</span></div>
         <div className="linkedin-experience-list">
           {leadershipOrganizations.map((organization, organizationIndex) => <article className="linkedin-org" key={organization.name} style={{ "--org-accent": organization.accent }}>
             <header className="linkedin-org-header">
@@ -752,7 +661,7 @@ function App() {
                   <p className="linkedin-role-period">{role.period}</p>
                   {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
                   {role.description && <p className="linkedin-role-description">{role.description}</p>}
-                  {role.media?.length > 0 && <div className="linkedin-media-grid">{role.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={media.image} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}
+                  {role.media?.length > 0 && <div className="linkedin-media-grid">{role.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}
                   {role.skills?.length > 0 && <p className="linkedin-role-skills"><Sparkles size={14} aria-hidden="true"/><span>{role.skills.join(", ")}</span></p>}
                 </div>
                 {roleIndex < organization.roles.length - 1 && <span className="linkedin-role-rail" aria-hidden="true"/>}
@@ -761,16 +670,16 @@ function App() {
           </article>)}
         </div>
 
-        <div className="leadership-list-heading additional-service-heading"><div><span className="home-kicker">VOLUNTEERING · SERVICE</span><h3>Additional contributions</h3></div><span className="leadership-list-count">04 ENTRIES</span></div>
+        <div className="leadership-list-heading additional-service-heading"><div><span className="home-kicker">VOLUNTEERING · SERVICE</span><h3>Volunteering and more</h3></div><span className="leadership-list-count">04 ENTRIES</span></div>
         <div className="additional-service-list">
           {additionalService.map((entry, index) => <article className="additional-service-entry" key={entry.organization}>
-            <span className="additional-service-number">{String(index + 1).padStart(2, "0")}</span><div><p className="additional-service-period">{entry.period}</p><h4>{entry.role}</h4><p className="additional-service-org">{entry.organization}</p><p className="additional-service-description">{entry.description}</p>{entry.media?.length > 0 && <div className="linkedin-media-grid additional-service-media">{entry.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={media.image} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}</div>
+            <span className="additional-service-number">{String(index + 1).padStart(2, "0")}</span><div><p className="additional-service-period">{entry.period}</p><h4>{entry.role}</h4><p className="additional-service-org">{entry.organization}</p><p className="additional-service-description">{entry.description}</p>{entry.media?.length > 0 && <div className="linkedin-media-grid additional-service-media">{entry.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}</div>
           </article>)}
         </div>
       </section>
 
       <section id="education" className={`section-wrap ${page === "education" ? "" : "hidden"}`}>
-        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Academic background.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Computer science study supported by a consistent academic foundation in science and technology.</p></SectionHeading>
+        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Science all through school, then Computer Science and Engineering at university.</p></SectionHeading>
         <div className="education-timeline space-y-0 border-l border-white/10 pl-6">{[
           ["B.Sc. in Computer Science & Engineering","Bangladesh Army University of Engineering & Technology (BAUET)","CGPA: 3.30 / 4.00 · 8th Semester · Expected Graduation: 31 December 2026"],
           ["Higher Secondary Certificate","Kurigram Government College","Science · Dinajpur Board · GPA: 5.00 · 2020"],
@@ -780,8 +689,8 @@ function App() {
 
       <section className={`section-wrap pt-0 ${page === "skills" ? "" : "hidden"}`}><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>
 
-      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s discuss your next digital product.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">I’m available for frontend and software development opportunities, internships and collaborations where thoughtful execution can create a useful outcome.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><Mail size={17} aria-hidden="true"/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
-        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Work email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="Project or opportunity" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Share the context, goals and timeline" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Prepare email <Mail size={16}/></button><p className="text-xs text-zinc-600">Your email app will open with the message ready to send.</p></form>
+      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><Mail size={17} aria-hidden="true"/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
+        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Your email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="What’s it about?" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Tell me a bit about it" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Write email <Mail size={16}/></button><p className="text-xs text-zinc-500">This opens your email app with everything filled in.</p></form>
       </div></div></section>
     </main>
     {page === "home" && <PortfolioChatbot />}
@@ -790,19 +699,19 @@ function App() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-cta">
-          <div><span className="site-footer-eyebrow">START A CONVERSATION</span><h2>Let’s build something useful.</h2><p>Available for frontend work, software projects, internships and collaborations.</p></div>
-          <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="site-footer-email"><Mail size={18} aria-hidden="true"/> Discuss an opportunity</a>
+          <div><span className="site-footer-eyebrow">SAY HELLO</span><h2>Let’s build something useful.</h2><p>Open to frontend work, software projects, internships and collaborations.</p></div>
+          <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="site-footer-email"><Mail size={18} aria-hidden="true"/> Send me an email</a>
         </div>
         <div className="site-footer-main">
           <div className="site-footer-intro">
             <a href="/" onClick={(event) => handleNavigation(event, "/")} className="site-footer-brand"><span className="site-footer-mark"><Code2 size={19} aria-hidden="true"/></span><span>MD. Mueid Shahriar<small>Frontend Developer</small></span></a>
-            <p>I turn operational needs into responsive interfaces and practical digital products.</p>
+            <p>I build web and mobile apps that make everyday work a little easier.</p>
             <span className="site-footer-location"><MapPin size={15} aria-hidden="true"/> Kurigram, Bangladesh</span>
           </div>
           <nav className="site-footer-links" aria-label="Explore portfolio"><h3>Explore</h3>{["About", "Projects", "Skills", "Experience", "Creative", "Leadership", "Education", "Certificates"].map((item) => <a key={item} href={routeFor(item)} onClick={(event) => handleNavigation(event, routeFor(item))}>{item}</a>)}</nav>
           <nav className="site-footer-links site-footer-connect" aria-label="Connect with me"><h3>Connect</h3><a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))}>Contact page</a><a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd">Email</a><a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://wa.me/8801712460423" target="_blank" rel="noreferrer">WhatsApp</a></nav>
         </div>
-        <div className="site-footer-bottom"><span>© {new Date().getFullYear()} MD. Mueid Shahriar. All rights reserved.</span><span>Designed &amp; developed by Mueid</span></div>
+        <div className="site-footer-bottom"><span>© {new Date().getFullYear()} MD. Mueid Shahriar. All rights reserved.</span><span>Designed and built by Mueid</span></div>
       </div>
     </footer>
   </div>
