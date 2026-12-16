@@ -16,6 +16,7 @@ export const projects = [
     // A screenshot of the live site is shown instead.
     embed: false,
     previewImage: "/projects/bauet-bdc-preview.webp",
+    previewImageMobile: "/projects/bauet-bdc-preview-mobile.webp",
   },
   {
     number: "02",

@@ -120,7 +120,10 @@ function ProjectPreview({ project }) {
         <a href={project.live} target="_blank" rel="noreferrer">Open in new tab <ExternalLink size={13}/></a>
       </div>
       <a className="project-live-shot-link" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title} site`}>
-        <img src={project.previewImage} alt={`${project.title} live site`} loading="lazy" decoding="async"/>
+        <picture>
+          {project.previewImageMobile && <source media="(max-width: 767px)" srcSet={project.previewImageMobile}/>}
+          <img src={project.previewImage} alt={`${project.title} live site`} loading="lazy" decoding="async"/>
+        </picture>
         <span className="project-live-shot-cta">Open live site <ExternalLink size={14} aria-hidden="true"/></span>
       </a>
     </div>;
@@ -150,6 +153,40 @@ function RepositoryGrid({ items }) {
   </div>;
 }
 
+
+// Skill lists are cut to two lines on phones. Tapping a cut-off list shows the rest.
+function RoleSkills({ skills }) {
+  const [expanded, setExpanded] = useState(false);
+  const [clamped, setClamped] = useState(false);
+  const textRef = useRef(null);
+
+  useEffect(() => {
+    const text = textRef.current;
+    if (!text || expanded) return;
+    const check = () => setClamped(text.scrollHeight > text.clientHeight + 1);
+    check();
+    const observer = new ResizeObserver(check);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, [expanded]);
+
+  const interactive = clamped || expanded;
+  const toggle = () => setExpanded((value) => !value);
+
+  return <p className="linkedin-role-skills">
+    <Sparkles size={14} aria-hidden="true"/>
+    <span
+      ref={textRef}
+      className={`linkedin-role-skills-text ${expanded ? "is-expanded" : ""} ${interactive ? "is-toggle" : ""}`}
+      role={interactive ? "button" : undefined}
+      tabIndex={interactive ? 0 : undefined}
+      aria-expanded={interactive ? expanded : undefined}
+      title={interactive ? (expanded ? "Show less" : "Show all skills") : undefined}
+      onClick={interactive ? toggle : undefined}
+      onKeyDown={interactive ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); } } : undefined}
+    >{skills.join(", ")}</span>
+  </p>;
+}
 
 function createPageViewId() {
   return window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
@@ -675,7 +712,7 @@ function App() {
                   {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
                   {role.description && <p className="linkedin-role-description">{role.description}</p>}
                   {role.media?.length > 0 && <div className="linkedin-media-grid">{role.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}
-                  {role.skills?.length > 0 && <p className="linkedin-role-skills"><Sparkles size={14} aria-hidden="true"/><span>{role.skills.join(", ")}</span></p>}
+                  {role.skills?.length > 0 && <RoleSkills skills={role.skills}/>}
                 </div>
                 {roleIndex < organization.roles.length - 1 && <span className="linkedin-role-rail" aria-hidden="true"/>}
               </section>)}
