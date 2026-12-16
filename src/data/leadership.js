@@ -19,7 +19,7 @@ export const leadershipOrganizations = [
         title: "President",
         period: "Feb 2026 – Present · 9 mos",
         location: "Natore District, Rajshahi, Bangladesh",
-        description: "Leading the strategic direction and operations of BAUET BDC to advance voluntary blood donation and community service. Coordinating donor networks, organizing awareness campaigns, and ensuring timely blood support for patients in need through effective leadership and teamwork.",
+        description: "Leading the strategic direction and operations of BAUET BDC to advance voluntary blood donation and community service. Coordinating donor networks, organizing awareness campaigns and ensuring timely blood support for patients in need through effective leadership and teamwork.",
         media: [{ title: "200 donations completed · BAUET BDC", image: "/designs/200-donations.jpg", label: "COMMUNITY IMPACT" }],
       },
     ],
@@ -51,13 +51,13 @@ export const leadershipOrganizations = [
       {
         title: "Head of Design Team",
         period: "Jan 2026 – Present · 10 mos",
-        description: "Led and directed the design team for Hult Prize 2025–26, developing and executing branding strategies, digital campaigns, promotional materials, and event visuals.",
+        description: "Led and directed the design team for Hult Prize 2025–26, developing and executing branding strategies, digital campaigns, promotional materials and event visuals.",
         skills: ["Team Leadership", "Canva", "Branding", "Digital Campaigns", "Visual Communication"],
       },
       {
         title: "Officer of Logistics Management",
         period: "Nov 2024 – Jan 2026 · 1 yr 3 mos",
-        description: "Managed event logistics for Hult Prize 2024–25, including venue coordination, resource allocation, scheduling, and operational support.",
+        description: "Managed event logistics for Hult Prize 2024–25, including venue coordination, resource allocation, scheduling and operational support.",
         skills: ["Crisis Management", "Logistics Management", "Event Planning", "Resource Allocation", "Scheduling", "Venue Coordination", "Operations Support"],
       },
     ],
@@ -74,13 +74,13 @@ export const leadershipOrganizations = [
       {
         title: "Joint Secretary",
         period: "Feb 2026 – Present · 9 mos",
-        description: "Serving as Joint Secretary of the BAUET ICT Club, leading technical initiatives, workshops, and hands-on projects to promote innovation and skill development.",
+        description: "Serving as Joint Secretary of the BAUET ICT Club, leading technical initiatives, workshops and hands-on projects to promote innovation and skill development.",
         skills: ["Leadership", "Team Management", "Technical Leadership"],
       },
       {
         title: "IT Secretary – Webmaster",
         period: "Aug 2025 – Feb 2026 · 7 mos",
-        description: "Served as IT Secretary–Webmaster of BAUET ICT Club, responsible for website management, technical operations, and digital content handling.",
+        description: "Served as IT Secretary–Webmaster of BAUET ICT Club, responsible for website management, technical operations and digital content handling.",
         skills: ["Web Development", "Technical Support", "Website Management", "Digital Content Management", "Technical Operations"],
       },
     ],
@@ -102,7 +102,7 @@ export const leadershipOrganizations = [
         title: "Office Secretary-2",
         period: "Feb 2026 – Aug 2026 · 7 mos",
         location: "Natore, Rajshahi, Bangladesh",
-        description: "Support administrative tasks, maintain documentation, and assist in organizing welfare programs and awareness initiatives.",
+        description: "Support administrative tasks, maintain documentation and assist in organizing welfare programs and awareness initiatives.",
       },
       {
         title: "IT-Secretary-1",
@@ -180,7 +180,7 @@ export const leadershipOrganizations = [
       {
         title: "Intern",
         period: "Dec 2025 – Jan 2026 · 2 mos",
-        description: "Developing skills in Canva, Amazon EBS, FBA, creative content creation, digital marketing, and web development. Gaining practical experience in e-commerce.",
+        description: "Developing skills in Canva, Amazon EBS, FBA, creative content creation, digital marketing and web development. Gaining practical experience in e-commerce.",
         skills: ["Canva", "Amazon EBS", "Amazon FBA", "Creative Content Creation", "Digital Marketing", "Web Development"],
       },
     ],
@@ -194,7 +194,7 @@ export const additionalService = [
     period: "2026",
     role: "Graphics Designer & Volunteer",
     organization: "5th International Conference on Signal Processing, Information, Communication and Systems · BAUET",
-    description: "Designed conference banners and visual materials, and supported volunteer coordination and event operations.",
+    description: "Designed conference banners and visual materials and supported volunteer coordination and event operations.",
     media: [
       { title: "SPICSCON 2026 · Conference overview", image: "/designs/ieee-conference-1-all-ze9ova.webp", label: "CONFERENCE GRAPHIC" },
       { title: "SPICSCON 2026 · Closing ceremony", image: "/designs/closing-ceremony-ieee-conference-vbmpqh.webp", label: "EVENT GRAPHIC" },
@@ -211,7 +211,7 @@ export const additionalService = [
     period: "Apr 2022 – Apr 2025",
     role: "Cadet Lance Corporal",
     organization: "Bangladesh National Cadet Corps · BAUET Platoon",
-    description: "Built leadership, discipline, teamwork, and responsibility through cadet training and service activities.",
+    description: "Built leadership, discipline, teamwork and responsibility through cadet training and service activities.",
   },
   {
     period: "-",

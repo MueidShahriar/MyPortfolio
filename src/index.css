@@ -2,8 +2,7 @@
 
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; overflow-x: hidden; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0b0712; }
-.site-shell :is(main, .site-footer) p { text-align: justify; overflow-wrap: anywhere; }
-.site-shell .site-footer p { text-align: left; }
+.site-shell :is(main, .site-footer) p { text-align: justify; text-justify: inter-word; -webkit-hyphens: auto; hyphens: auto; overflow-wrap: break-word; }
 * { box-sizing: border-box; }
 :focus-visible { outline: 2px solid #a78bfa; outline-offset: 3px; }
 .site-shell { background: radial-gradient(ellipse at 12% 4%,rgba(91,33,182,.18),transparent 32%),radial-gradient(ellipse at 88% 20%,rgba(76,29,149,.12),transparent 28%),radial-gradient(ellipse at 50% 75%,rgba(46,16,101,.1),transparent 42%),#0b0712; }
@@ -1121,4 +1120,138 @@ img { max-width: 100%; }
   .certificate-actions { flex-direction: row; flex-wrap: wrap; align-items: center; gap: .35rem .9rem; margin-top: .45rem; border-top: 0; padding-top: 0; }
   .certificate-pdf-action { min-height: 2.25rem; gap: .4rem; padding: .4rem .65rem; font-size: .66rem; }
   .certificate-link { min-height: 2.25rem; padding: 0; }
+}
+
+@media (max-width: 639px) {
+  /* Heading art floats beside the title, so the intro text gets the full width */
+  .section-wrap > .page-heading { display: block; position: relative; }
+  .section-wrap > .page-heading .page-heading-art { position: absolute; top: 0; right: 0; width: 4.6rem; height: 4.6rem; margin: 0; }
+  .section-wrap > .page-heading .page-heading-copy > p:first-child,
+  .section-wrap > .page-heading .section-title { padding-right: 5.25rem; }
+
+  /* Home: smaller profile photo */
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .creative-grid { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: .75rem !important; }
+  .creative-card-body p { display: none; }
+}
+
+/* Brand icons */
+.brand-icon { display: block; flex: 0 0 auto; }
+.brand-github { color: #f5f3ff; }
+.brand-mail { color: #c4b5fd; }
+.hero-social-link svg.brand-github, .contact-social > svg.brand-github { color: #f5f3ff; }
+.hero-social-link svg.brand-mail, .contact-detail > svg.brand-mail { color: #c4b5fd; }
+.project-action .brand-github, .project-unavailable .brand-github { color: currentColor; }
+
+/* Compact profile photo card */
+.professional-profile-card { width: 100%; max-width: 25rem; margin-left: auto; margin-right: auto; padding: .7rem !important; }
+.profile-card-top { min-height: 0; flex-direction: row !important; align-items: center !important; gap: .75rem; padding: .25rem .35rem .65rem; }
+.professional-photo > img { aspect-ratio: 4 / 4.25 !important; }
+.profile-photo-caption { right: .8rem; bottom: .75rem; left: .8rem; }
+.profile-specialisms { gap: .35rem; padding: .55rem 0 0; }
+.profile-specialisms span { padding: .5rem .3rem; }
+@media (min-width: 1024px) { .professional-profile-card { margin-right: 0; } }
+@media (max-width: 639px) {
+  .professional-profile-card { max-width: 22rem; }
+  .professional-photo > img { aspect-ratio: 6 / 5 !important; }
+}
+
+/* Navbar brand: keep the longer role title from pushing the buttons off small screens */
+.site-brand, .site-brand-copy { min-width: 0; }
+.site-brand-copy small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (max-width: 420px) { .site-brand-copy small { font-size: .5rem; letter-spacing: .06em; } }
+@media (max-width: 359px) { .site-brand { gap: .4rem; } .site-brand-copy strong { font-size: .68rem; } .site-brand-copy small { font-size: .45rem; letter-spacing: 0; } .mobile-header-actions { gap: .3rem; } }
+
+/* Compact project cards */
+.project-live-frame { height: min(56vh, 27rem); min-height: 19rem; }
+.project-unavailable { min-height: 12rem; gap: .7rem; padding: 1.5rem; }
+.project-tag-more { color: #c4b5fd !important; cursor: help; }
+@media (max-width: 767px) {
+  .project-live-frame { height: 17.5rem; min-height: 0; }
+  .project-live-toolbar { min-height: 2.4rem; padding: .4rem .75rem; }
+  .project-unavailable { min-height: 0; padding: 1.25rem 1rem; }
+  .project-unavailable p { font-size: .78rem; }
+}
+@media (max-width: 639px) {
+  .project-details { padding: 1rem 1rem 1.1rem !important; }
+  .project-details h4 { margin-top: .6rem !important; font-size: 1.2rem !important; }
+  .project-details > p { margin-top: .5rem !important; font-size: .82rem; line-height: 1.55; }
+  /* Role / focus / status as three short lines instead of three boxes */
+  .project-case-grid { gap: .3rem; margin-top: .8rem; border-top: 1px solid rgba(255,255,255,.07); padding-top: .7rem; }
+  .project-case-grid > div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: baseline; gap: .5rem; border: 0; border-radius: 0; padding: 0; background: none; }
+  .project-case-grid dt { font-size: .56rem; }
+  .project-case-grid dd { margin: 0; font-size: .76rem; line-height: 1.4; }
+  .project-details .mt-4.rounded-xl { margin-top: .7rem !important; padding: .5rem .75rem !important; }
+  .project-details .mt-4.rounded-xl span { font-size: .78rem; }
+  .project-tags { margin-top: .7rem !important; gap: .3rem !important; }
+  .project-tags span { padding: .15rem .5rem !important; font-size: .62rem !important; }
+  .project-actions { margin-top: .85rem !important; display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem !important; width: 100%; }
+  .project-actions .project-action { width: 100%; min-height: 2.5rem; padding: .5rem .6rem; font-size: .74rem; }
+  .project-actions .project-action:only-child { grid-column: 1 / -1; }
+  /* "More projects" cards */
+  #projects .grid > .project-card { padding: .95rem !important; }
+  #projects .grid > .project-card p.text-sm { margin-bottom: .7rem; font-size: .8rem; line-height: 1.55; }
+  #projects .grid > .project-card .mb-4.flex span { padding: .15rem .5rem; font-size: .62rem; }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .project-layout { grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); }
+  .project-layout > .project-details { order: 1; padding: 1.25rem !important; }
+  .project-layout > .project-preview-cell { order: 2; border-top: 0; border-left: 1px solid rgba(255,255,255,.1); }
+  .project-live-frame { height: 100%; min-height: 22rem; }
+  .project-details h4 { margin-top: .7rem !important; font-size: 1.3rem !important; }
+  .project-case-grid { gap: .3rem; margin-top: .8rem; border-top: 1px solid rgba(255,255,255,.07); padding-top: .7rem; grid-template-columns: minmax(0, 1fr); }
+  .project-case-grid > div { display: grid; grid-template-columns: 4.6rem minmax(0, 1fr); align-items: baseline; gap: .5rem; border: 0; border-radius: 0; padding: 0; background: none; }
+  .project-case-grid dd { margin: 0; font-size: .76rem; line-height: 1.4; }
+  .project-actions { margin-top: .9rem !important; }
+}
+.project-live-shot { background: #fdf2f4; }
+.project-live-shot-link { position: relative; display: block; flex: 1; min-height: 0; overflow: hidden; }
+.project-live-shot-link img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left top; transition: transform .5s ease; }
+.project-live-shot-link:hover img { transform: scale(1.02); }
+.project-live-shot-cta { position: absolute; right: .9rem; bottom: .9rem; display: inline-flex; align-items: center; gap: .45rem; border: 1px solid rgba(221,214,254,.35); border-radius: 999px; padding: .5rem .85rem; color: #fff; background: rgba(46,16,101,.82); box-shadow: 0 .6rem 1.4rem rgba(20,8,40,.35); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); font-size: .74rem; font-weight: 600; opacity: .92; transition: opacity .2s ease, transform .2s ease; }
+.project-live-shot-link:hover .project-live-shot-cta { opacity: 1; transform: translateY(-2px); }
+
+/* Compact leadership cards */
+.leadership-overview { margin-bottom: 2.25rem; }
+.leadership-list-heading { margin-bottom: .85rem; }
+.linkedin-experience-list { gap: .65rem; }
+.linkedin-org { padding: .95rem 1.1rem; border-radius: 1.1rem; }
+.linkedin-org-header { grid-template-columns: 2.6rem minmax(0,1fr) auto auto; gap: .75rem; }
+.linkedin-org-logo { width: 2.6rem; height: 2.6rem; }
+.linkedin-org-summary p { margin-top: .12rem; }
+.linkedin-roles { margin: .6rem 0 0 1.25rem; padding-left: 1.15rem; }
+.linkedin-role { padding: .1rem 0 .8rem; }
+.linkedin-role-node { left: -1.48rem; top: .22rem; }
+.linkedin-role-rail { left: -1.19rem; }
+.linkedin-role-content { padding: .1rem .5rem .2rem; }
+.linkedin-role-period, .linkedin-role-location { margin-top: .08rem; }
+.linkedin-role-description { margin-top: .35rem; line-height: 1.6; }
+.linkedin-role-skills { margin-top: .4rem; color: #a49cb1; font-weight: 450; line-height: 1.5; }
+.linkedin-media-grid { grid-template-columns: repeat(auto-fill, minmax(9rem, 10.5rem)); gap: .5rem; margin-top: .5rem; }
+.linkedin-media-card > strong { padding: .4rem .5rem .45rem; }
+.additional-service-heading { margin-top: 2.25rem; }
+.additional-service-entry { gap: .65rem; padding: .75rem .15rem; }
+
+/* Two columns of organizations on wide screens */
+@media (min-width: 1024px) {
+  .linkedin-experience-list { display: block; columns: 2; column-gap: .75rem; }
+  .linkedin-org { break-inside: avoid; margin-bottom: .75rem; content-visibility: visible; }
+  .linkedin-org:hover { transform: none; }
+  .additional-service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
+}
+
+@media (max-width: 639px) {
+  .linkedin-org { padding: .85rem .8rem; }
+  .linkedin-org-header { grid-template-columns: 2.35rem minmax(0,1fr) auto; gap: .6rem; }
+  .linkedin-org-logo { width: 2.35rem; height: 2.35rem; }
+  .linkedin-org-index { display: none; }
+  .linkedin-roles { margin-left: .95rem; padding-left: 1rem; }
+  .linkedin-role-node { left: -1.31rem; }
+  .linkedin-role-rail { left: -1.03rem; }
+  .linkedin-role { padding-bottom: .65rem; }
+  .linkedin-role-content { padding: .05rem .2rem .15rem; }
+  .linkedin-role-skills span { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+  .linkedin-media-grid { grid-template-columns: repeat(2, minmax(0, 8.5rem)) !important; }
+  .leadership-overview { margin-bottom: 1.75rem; }
 }

@@ -492,7 +492,7 @@ export const creativeWorks = [
   {
     "title": "Arduino Uno Workshop Certificates",
     "category": "Event Graphics",
-    "description": "Participation certificates for BARC's Arduino Uno workshop. The PDF has all five pages.",
+    "description": "Participation certificates for BARC’s Arduino Uno workshop. The PDF has all five pages.",
     "image": "/designs/barc-arduino-workshop-certificate.png",
     "source": "/designs/barc-workshop.pdf",
     "format": "PDF · 5 pages"

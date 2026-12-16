@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ArrowUp, ArrowUpRight, Menu, X, Github, Mail, Phone, MapPin, Linkedin, MessageCircle, Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command, Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2, FileText, Download
+  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command, Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
@@ -8,6 +8,7 @@ import { creativeWorks } from "./data/creativeWorks";
 import { certificates } from "./data/certificates";
 import { additionalService, leadershipOrganizations } from "./data/leadership";
 import profileImage from "../img/mueid.jpeg";
+import { GitHubIcon, LinkedInIcon, MailIcon } from "./BrandIcons";
 
 const cvUrl = `${import.meta.env.BASE_URL}md-mueid-shahriar-cv.pdf`;
 const nav = ["Home","About","Projects","Creative","Skills","Experience","Leadership","Education","Certificates","Contact"];
@@ -62,7 +63,7 @@ function Navbar({ page, onNavigate }) {
   return (
     <header className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-all sm:px-4 sm:pt-4 lg:px-6 lg:pt-5 ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-nav mx-auto flex max-w-[88rem] items-center justify-between">
-        <a href="/" onClick={(event) => onNavigate(event, "/")} className="site-brand"><span className="site-brand-mark"><Code2 size={17}/></span><span className="site-brand-copy"><strong>MD. Mueid Shahriar</strong><small>Frontend Developer</small></span></a>
+        <a href="/" onClick={(event) => onNavigate(event, "/")} className="site-brand"><span className="site-brand-mark"><Code2 size={17}/></span><span className="site-brand-copy"><strong>MD. Mueid Shahriar</strong><small>Frontend Developer &amp; Designer</small></span></a>
         <nav aria-label="Main navigation" className="desktop-nav hidden items-center gap-0 xl:flex">
           {desktopNav.map((item) => <a key={item} href={routeFor(item)} onClick={(event) => onNavigate(event, routeFor(item))} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}</a>)}
         </nav>
@@ -107,8 +108,21 @@ function ProjectPreview({ project }) {
     return <div className="project-unavailable">
       <Smartphone size={22}/>
       <span className="project-preview-label">NO LIVE PREVIEW</span>
-      <p>{project.type === "phone" ? "This one is an Android app, so there is nothing to preview in the browser yet." : "No live preview for this one yet."}</p>
+      <p>{project.type === "phone" ? "This one is an Android app, so there is nothing to preview in the browser yet." : "There’s no live preview for this one yet."}</p>
       {project.github && <a href={project.github} target="_blank" rel="noreferrer">View the code <ExternalLink size={14}/></a>}
+    </div>;
+  }
+
+  if (project.embed === false) {
+    return <div className="project-live-frame project-live-shot">
+      <div className="project-live-toolbar">
+        <span><i/> LIVE PROJECT</span>
+        <a href={project.live} target="_blank" rel="noreferrer">Open in new tab <ExternalLink size={13}/></a>
+      </div>
+      <a className="project-live-shot-link" href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title} site`}>
+        <img src={project.previewImage} alt={`${project.title} live site`} loading="lazy" decoding="async"/>
+        <span className="project-live-shot-cta">Open live site <ExternalLink size={14} aria-hidden="true"/></span>
+      </a>
     </div>;
   }
 
@@ -130,7 +144,7 @@ function RepositoryGrid({ items }) {
       {project.technologies && <div className="mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>}
       <div className="mt-auto flex flex-wrap gap-2.5">
         {project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title}`} className="project-action project-action-primary">View live <ExternalLink size={13} aria-hidden="true"/></a>}
-        <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <Github size={14} aria-hidden="true"/></a>
+        <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <GitHubIcon size={14}/></a>
       </div>
     </article>)}
   </div>;
@@ -285,7 +299,7 @@ function PortfolioChatbot() {
   const replyTo = (question) => {
     const text = question.toLowerCase();
     if (text.includes("project")) return "Mueid builds web and mobile apps for real problems, like the platform his blood donation club runs on. The Projects page has all of them.";
-    if (text.includes("skill") || text.includes("technology")) return "He mostly works with JavaScript, React, Firebase and Node.js, builds Android apps too, and does UI and graphic design.";
+    if (text.includes("skill") || text.includes("technology")) return "He mostly works with JavaScript, React, Firebase and Node.js. He also builds Android apps and does UI and graphic design.";
     if (text.includes("leadership") || text.includes("club")) return "He’s involved with BAUET BDC, BARC, Hult Prize, ICT Club, Welfare Club, BPMC, BMIC and the IEEE BAUET Student Branch.";
     if (text.includes("contact") || text.includes("email") || text.includes("schedule") || text.includes("meeting")) {
       setScheduleOpen(true);
@@ -384,7 +398,7 @@ function App() {
   }, []);
   useEffect(() => {
     const title = page === "home" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
-    document.title = page === "home" ? "MD. Mueid Shahriar | Frontend-Focused Software Developer" : `${title} | MD. Mueid Shahriar`;
+    document.title = page === "home" ? "MD. Mueid Shahriar | Frontend Developer & Designer" : `${title} | MD. Mueid Shahriar`;
     const anchor = document.getElementById(window.location.hash.slice(1));
     if (anchor) anchor.scrollIntoView();
     else window.scrollTo({ top: 0, behavior: "auto" });
@@ -428,9 +442,9 @@ function App() {
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-16">
           <div className="order-1 min-w-0 animate-rise">
-            <p className="hero-eyebrow">FRONTEND DEVELOPER · CSE STUDENT</p>
-            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[4.6rem]">I build apps that make <span>everyday work easier.</span></h1>
-            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">Hi, I’m <strong>MD. Mueid Shahriar</strong>. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js, and I care a lot about how things look and feel.</p>
+            <p className="hero-eyebrow">FRONTEND DEVELOPER &amp; DESIGNER</p>
+            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[4.6rem]">I design and build apps that make <span>everyday work easier.</span></h1>
+            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">Hi, I’m <strong>MD. Mueid Shahriar</strong>, a frontend developer and designer. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js and I care a lot about how things look and feel.</p>
             <div className="hero-stack" aria-label="Core technology stack"><span>React</span><span>JavaScript</span><span>Firebase</span><span>Node.js</span><span>Tailwind CSS</span></div>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> See my work</a>
@@ -440,17 +454,16 @@ function App() {
               </a>
             </div>
             <div className="mt-9 flex gap-4">
-              <a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hero-social-link"><Github size={17}/><span>GitHub</span></a>
-              <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hero-social-link"><Linkedin size={17}/><span>LinkedIn</span></a>
-              <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" aria-label="Send email" className="hero-social-link"><Mail size={17}/><span>Email</span></a>
+              <a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hero-social-link"><GitHubIcon size={17}/><span>GitHub</span></a>
+              <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hero-social-link"><LinkedInIcon size={17}/><span>LinkedIn</span></a>
+              <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" aria-label="Send email" className="hero-social-link"><MailIcon size={17}/><span>Email</span></a>
             </div>
           </div>
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl">
-              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
+              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer &amp; designer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
               <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Systems</span><span><Palette size={15}/> UI/UX</span></div>
-              <div className="profile-card-note"><CheckCircle2 size={16}/><span>I code, I design, and I like it best when the two meet.</span></div>
             </div>
           </div>
         </div>
@@ -483,7 +496,7 @@ function App() {
           </a>
           <div className="home-side-cards">
             <a href={routeFor("Leadership")} onClick={(event) => handleNavigation(event, routeFor("Leadership"))} className="home-impact-card"><svg className="home-impact-wave" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M8 68h29l15-29 18 59 22-42 17 27h20l13-19 14 4 19-30"/><path d="M15 108h160"/><circle cx="52" cy="39" r="4"/><circle cx="92" cy="56" r="4"/><circle cx="143" cy="64" r="4"/></svg><div><span className="home-kicker">COMMUNITY IMPACT</span><strong>200<span>+</span></strong><p>Blood donations completed through BAUET Blood Donation Club.</p></div><Activity className="home-impact-icon" size={44}/><ArrowUpRight className="home-card-arrow" size={17}/></a>
-            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">WHAT I USE</span><h3>React · Firebase · Node.js</h3><p>Mostly frontend, with enough backend to ship the whole thing.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
+            <a href={routeFor("Skills")} onClick={(event) => handleNavigation(event, routeFor("Skills"))} className="home-skills-card"><span className="home-skills-icon"><Layers3 size={18}/></span><div><span className="home-kicker">WHAT I USE</span><h3>React · Firebase · Node.js</h3><p>I focus on the frontend, with enough backend skills to ship the whole thing.</p></div><ArrowUpRight className="home-card-arrow" size={17}/></a>
           </div>
         </div>
       </section>
@@ -491,12 +504,12 @@ function App() {
       <section className="home-expertise" aria-labelledby="home-expertise-title">
         <div className="home-expertise-heading">
           <div><p className="home-kicker">WHAT I DO</p><h2 id="home-expertise-title">Code, product sense and design.</h2></div>
-          <p>I like being part of the whole journey: figuring out what people need, building it, and then sweating the small details until it feels right.</p>
+          <p>I like being part of the whole journey: figuring out what people need, building it and then refining the small details until everything feels right.</p>
         </div>
         <div className="home-expertise-grid">
-          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Development</h3><p>Clean, responsive interfaces built from reusable components, where every button and state behaves the way you expect.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
-          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Complete Features</h3><p>Login, real-time data, APIs and admin panels. The parts that make an app actually work.</p><span className="expertise-stack">Firebase · Node.js · REST APIs</span></article>
-          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>UI &amp; Visual Design</h3><p>Layouts and visuals that are easy to read, consistent and nice to use.</p><span className="expertise-stack">UI/UX · Visual systems · Content design</span></article>
+          <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Development</h3><p>I build clean, responsive interfaces from reusable components, so every button and state behaves the way you expect.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
+          <article><span className="expertise-index">02</span><span className="expertise-icon"><Database size={19}/></span><h3>Complete Features</h3><p>I handle login, real-time data, APIs and admin panels, which are the parts that make an app actually work.</p><span className="expertise-stack">Firebase · Node.js · REST APIs</span></article>
+          <article><span className="expertise-index">03</span><span className="expertise-icon"><Palette size={19}/></span><h3>UI &amp; Visual Design</h3><p>I design layouts and visuals that are easy to read, consistent and pleasant to use.</p><span className="expertise-stack">UI/UX · Visual systems · Content design</span></article>
         </div>
       </section>
 
@@ -504,7 +517,7 @@ function App() {
         <div className="home-profile-copy">
           <p className="home-kicker">A BIT ABOUT ME</p>
           <h2 id="home-profile-title">I think about more than just the code.</h2>
-          <p>Design work and leading campus clubs taught me to look at the whole picture: who is using the product, what they are trying to get done, and what has to happen behind the scenes. That shapes everything I build.</p>
+          <p>Design work and leading campus clubs taught me to look at the whole picture: who is using the product, what they are trying to get done and what has to happen behind the scenes. That shapes everything I build.</p>
           <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-profile-link">Read my story</a>
         </div>
         <div className="home-process" aria-label="How I approach product work">
@@ -518,7 +531,7 @@ function App() {
       <section id="about" className={`section-wrap ${page === "about" ? "" : "hidden"}`}>
         <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Developer, designer and team player.</h2></SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I build something I’m usually thinking about how it should look and feel too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
+          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I’m building something, I’m usually thinking about how it should look and feel, too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
           <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-1 hover:bg-white/[0.04]"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
@@ -533,7 +546,7 @@ function App() {
       </section>
 
       <section id="projects" className={`section-wrap ${page === "projects" ? "" : "hidden"}`}>
-        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Web, mobile and desktop apps I’ve made. Several are live, so you can try them right here on the page.</p></SectionHeading>
+        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">These are the web, mobile and desktop apps I’ve made. Several of them are live, so you can try them right here on the page.</p></SectionHeading>
         <nav className="mb-8 flex flex-wrap gap-2" aria-label="Project sections">
           <a className="project-action" href="#case-studies">Case studies</a>
           <a className="project-action" href="#more-projects">More projects</a>
@@ -553,10 +566,10 @@ function App() {
                   <div><dt>STATUS</dt><dd>{p.delivery}</dd></div>
                 </dl>
                 {p.highlight && <div className="mt-4 rounded-xl border border-violet-300/15 bg-violet-300/5 px-4 py-3"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
-                <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>
+                <div className="project-tags mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 6).map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}{p.technologies.length > 6 && <span className="project-tag-more rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400" title={p.technologies.slice(6).join(", ")}>+{p.technologies.length - 6} more</span>}</div>
                 <div className="project-actions mt-5 flex flex-wrap gap-2.5">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">Open live site <ExternalLink size={13}/></a>}
-                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">View code <Github size={14}/></a>}
+                  {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">View code <GitHubIcon size={14}/></a>}
                 </div>
               </div>
             </div>
@@ -564,11 +577,11 @@ function App() {
         </div>
         <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More projects</h3>
         <RepositoryGrid items={additionalProjects}/>
-        <a className="project-action mt-6" href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">More on my GitHub <Github size={14} aria-hidden="true"/></a>
+        <a className="project-action mt-6" href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">More on my GitHub <GitHubIcon size={14}/></a>
       </section>
 
       <section id="creative" className={`section-wrap ${page === "creative" ? "" : "hidden"}`}>
-        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Design work for clubs, events and causes.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">{creativeWorks.length} pieces I’ve designed: logos, event posters, social posts, frames and more. Tap any of them to see the full version.</p></SectionHeading>
+        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Design work for clubs, events and causes.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Here are {creativeWorks.length} pieces I’ve designed, including logos, event posters, social media posts and frames. Click or tap any of them to see the full version.</p></SectionHeading>
         <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter creative work">{categories.map(category=><button key={category} onClick={()=>setFilter(category)} aria-pressed={filter===category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${filter===category?"is-active":""}`}>{category}</button>)}</div>
         <div className="creative-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((work,index)=><article key={work.driveId || work.title} className="creative-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]"><a className="creative-preview-link" href={work.source} target="_blank" rel="noreferrer" aria-label={work.driveId ? `Open ${work.title} in Google Drive` : `Open original artwork: ${work.title}`}><div className="creative-preview"><img src={thumbFor(work.image)} alt={`${work.title} preview`} loading="lazy" decoding="async"/><span className="creative-format">{work.format}</span></div></a><div className="creative-card-body"><div className="creative-card-meta"><span>{work.category}</span><span>{String(index+1).padStart(2,"0")}</span></div><h3>{work.title}</h3><p>{work.description}</p><a className="creative-original-link" href={work.source} target="_blank" rel="noreferrer">{work.driveId ? "View full" : work.format.startsWith("PDF") ? "Open PDF" : "View full"} <ExternalLink size={14}/></a></div></article>)}</div>
       </section>
@@ -576,7 +589,7 @@ function App() {
       <section id="certificates" className={`section-wrap ${page === "certificates" ? "" : "hidden"}`}>
         <SectionHeading number="08" title="CERTIFICATIONS">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">What I’ve been learning outside class, from web development and data to design and AI.</p></div>
+            <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Here’s what I’ve been learning outside class, from web development and data to design and AI.</p></div>
             <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> certificates</span></div>
           </div>
         </SectionHeading>
@@ -611,18 +624,18 @@ function App() {
           })}
           {!visibleCertificates.length && <div className="certificate-empty"><Award size={23}/><p>Nothing matches that search.</p><button type="button" onClick={() => { setCertificateQuery(""); setCertificateFilter("All"); }}>Clear filters</button></div>}
         </div>
-        <p className="certificate-source-note">You can find all of these on my <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn profile <ExternalLink size={12}/></a> too.</p>
+        <p className="certificate-source-note">You can also find all of these on my <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn profile <ExternalLink size={12}/></a>.</p>
       </section>
 
       <section id="skills" className={`section-wrap ${page === "skills" ? "" : "hidden"}`}>
-        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">The languages, frameworks and apps I use to build, design and ship things.</p></SectionHeading>
+        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">These are the languages, frameworks and apps I use to build, design and ship my work.</p></SectionHeading>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-white/10 p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">{s}</span>)}</div></div>})}</div>
       </section>
       <section id="experience" className={`section-wrap ${page === "experience" ? "" : "hidden"}`}>
-        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
+        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I’ve gained hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
-          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>A two-month industrial attachment where I worked on web development, e-commerce operations, digital marketing and content creation.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
+          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>During this two-month industrial attachment, I worked on web development, e-commerce operations, digital marketing and content creation.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
         </article>
       </section>
 
@@ -631,13 +644,13 @@ function App() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="section-title">Clubs, teams and community work.</h2>
             <div className="max-w-md">
-              <p className="text-sm leading-6 text-zinc-400">Roles I’ve taken on in campus clubs and community groups, mostly around organizing people, running the digital side and helping out where it matters.</p>
+              <p className="text-sm leading-6 text-zinc-400">I’ve taken on roles in campus clubs and community groups, mostly organizing people, running the digital side and helping wherever I’m needed.</p>
               <a className="leadership-profile-link mt-4" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">See it on LinkedIn <ExternalLink size={14}/></a>
             </div>
           </div>
         </SectionHeading>
         <div className="leadership-overview">
-          <div className="leadership-overview-copy"><span className="home-kicker">COMMUNITY IMPACT · BAUET BDC</span><p>More than <strong>200 blood donations</strong> arranged through our club so far.</p><a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))}>See the donor platform <ArrowUpRight size={14}/></a></div>
+          <div className="leadership-overview-copy"><span className="home-kicker">COMMUNITY IMPACT · BAUET BDC</span><p>Our club has arranged more than <strong>200 blood donations</strong> so far.</p><a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))}>See the donor platform <ArrowUpRight size={14}/></a></div>
           <div className="leadership-overview-art" aria-hidden="true"><svg viewBox="0 0 340 130" fill="none"><path d="M4 102h55l28-52 30 64 40-80 36 58 38-24 36 34h68"/><path d="M6 119h328M45 86v33M88 50v69M157 34v85M229 58v61M267 92v27"/><circle cx="87" cy="50" r="5"/><circle cx="157" cy="34" r="6"/><circle cx="231" cy="58" r="5"/><circle cx="267" cy="92" r="4"/><path d="M157 43c-11-10-25 6 0 25 25-19 11-35 0-25Z"/></svg></div>
           <div className="leadership-overview-stats"><span><strong>09</strong> organizations</span><span><strong>16</strong> roles</span><span><strong>200+</strong> donations</span></div>
         </div>
@@ -679,7 +692,7 @@ function App() {
       </section>
 
       <section id="education" className={`section-wrap ${page === "education" ? "" : "hidden"}`}>
-        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Science all through school, then Computer Science and Engineering at university.</p></SectionHeading>
+        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I studied science throughout school and now I’m studying Computer Science and Engineering at university.</p></SectionHeading>
         <div className="education-timeline space-y-0 border-l border-white/10 pl-6">{[
           ["B.Sc. in Computer Science & Engineering","Bangladesh Army University of Engineering & Technology (BAUET)","CGPA: 3.30 / 4.00 · 8th Semester · Expected Graduation: 31 December 2026"],
           ["Higher Secondary Certificate","Kurigram Government College","Science · Dinajpur Board · GPA: 5.00 · 2020"],
@@ -689,7 +702,7 @@ function App() {
 
       <section className={`section-wrap pt-0 ${page === "skills" ? "" : "hidden"}`}><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>
 
-      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><Mail size={17} aria-hidden="true"/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><Linkedin size={16} aria-hidden="true"/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
+      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><MailIcon size={17}/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
         <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Your email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="What’s it about?" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Tell me a bit about it" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Write email <Mail size={16}/></button><p className="text-xs text-zinc-500">This opens your email app with everything filled in.</p></form>
       </div></div></section>
     </main>
@@ -699,19 +712,19 @@ function App() {
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="site-footer-cta">
-          <div><span className="site-footer-eyebrow">SAY HELLO</span><h2>Let’s build something useful.</h2><p>Open to frontend work, software projects, internships and collaborations.</p></div>
+          <div><span className="site-footer-eyebrow">SAY HELLO</span><h2>Let’s build something useful.</h2><p>I’m open to frontend work, software projects, internships and collaborations.</p></div>
           <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" className="site-footer-email"><Mail size={18} aria-hidden="true"/> Send me an email</a>
         </div>
         <div className="site-footer-main">
           <div className="site-footer-intro">
-            <a href="/" onClick={(event) => handleNavigation(event, "/")} className="site-footer-brand"><span className="site-footer-mark"><Code2 size={19} aria-hidden="true"/></span><span>MD. Mueid Shahriar<small>Frontend Developer</small></span></a>
-            <p>I build web and mobile apps that make everyday work a little easier.</p>
+            <a href="/" onClick={(event) => handleNavigation(event, "/")} className="site-footer-brand"><span className="site-footer-mark"><Code2 size={19} aria-hidden="true"/></span><span>MD. Mueid Shahriar<small>Frontend Developer &amp; Designer</small></span></a>
+            <p>I design and build web and mobile apps that make everyday work a little easier.</p>
             <span className="site-footer-location"><MapPin size={15} aria-hidden="true"/> Kurigram, Bangladesh</span>
           </div>
           <nav className="site-footer-links" aria-label="Explore portfolio"><h3>Explore</h3>{["About", "Projects", "Skills", "Experience", "Creative", "Leadership", "Education", "Certificates"].map((item) => <a key={item} href={routeFor(item)} onClick={(event) => handleNavigation(event, routeFor(item))}>{item}</a>)}</nav>
           <nav className="site-footer-links site-footer-connect" aria-label="Connect with me"><h3>Connect</h3><a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))}>Contact page</a><a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd">Email</a><a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">GitHub</a><a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://wa.me/8801712460423" target="_blank" rel="noreferrer">WhatsApp</a></nav>
         </div>
-        <div className="site-footer-bottom"><span>© {new Date().getFullYear()} MD. Mueid Shahriar. All rights reserved.</span><span>Designed and built by Mueid</span></div>
+        <div className="site-footer-bottom"><span>© {new Date().getFullYear()} MD. Mueid Shahriar. All rights reserved.</span></div>
       </div>
     </footer>
   </div>

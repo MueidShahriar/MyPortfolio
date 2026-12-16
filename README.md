@@ -2,7 +2,7 @@
   <img src="img/mueid.jpeg" width="104" alt="Portrait of MD. Mueid Shahriar" />
 
   <h1>MyPortfolio</h1>
-  <p><strong>MD. Mueid Shahriar · Frontend Developer</strong></p>
+  <p><strong>MD. Mueid Shahriar · Frontend Developer &amp; Designer</strong></p>
   <p>Practical software for campus and community, alongside visual design and coursework.</p>
 
   <p>
