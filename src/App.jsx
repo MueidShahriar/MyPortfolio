@@ -4,7 +4,7 @@ import {
   Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command,
   Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, CheckCircle2, FileText, Download
 } from "lucide-react";
-import { projects } from "./data/projects";
+import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
 import { creativeWorks } from "./data/creativeWorks";
 import { certificates } from "./data/certificates";
@@ -18,6 +18,7 @@ const sections = nav;
 const certificateCategories = ["All", "AI & Technology", "Development", "Data & Analytics", "Design", "Leadership & Recognition"];
 const skillGroupIcons = [Code2, Layers3, Smartphone, Users, Activity, Palette, Command];
 const routeFor = (label) => label === "Home" ? "/" : `/pages/${label.toLowerCase()}.html`;
+const projectAnchor = (project) => `project-${project.number || project.github.split("/").pop().toLowerCase()}`;
 const currentPage = () => {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const pageName = path === "/" ? "home" : path.split("/").pop().replace(/\.html$/, "");
@@ -30,7 +31,7 @@ const focusModes = {
     title: "Turning complex ideas into useful software.",
     description: "I design and develop practical web and mobile products with clear interfaces, reliable data flows and a strong focus on real users.",
     code: "shipProduct()",
-    metric: "03 shipped product concepts",
+    metric: "Campus and community software",
     icon: Code2,
   },
   design: {
@@ -126,7 +127,7 @@ function PageArtwork({ number }) {
 
 function SectionHeading({number, title, children}) {
   return <div className="page-heading mb-12">
-    <div className="page-heading-copy"><p className="mb-4 text-xs font-medium tracking-[0.25em] text-violet-300">{number} — {title}</p>{children}</div>
+    <div className="page-heading-copy"><p className="mb-4 text-xs font-medium tracking-[0.25em] text-violet-300">{number} - {title}</p>{children}</div>
     <div className={`page-heading-art page-heading-art-${number}`} aria-hidden="true">
       <PageArtwork number={number}/>
     </div>
@@ -149,6 +150,21 @@ function ProjectPreview({ project }) {
       <a href={project.live} target="_blank" rel="noreferrer">Open full site <ExternalLink size={13}/></a>
     </div>
     <iframe src={project.live} title={`${project.title} live project`} loading="lazy" referrerPolicy="strict-origin-when-cross-origin" allow="fullscreen" />
+  </div>;
+}
+
+function RepositoryGrid({ items }) {
+  return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+    {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 scroll-mt-28 flex-col items-start rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
+      {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-violet-300">{project.category}</p>}
+      <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
+      <p className="mb-4 mt-1.5 text-sm leading-6 text-zinc-400">{project.description}</p>
+      {project.technologies && <div className="mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>}
+      <div className="mt-auto flex flex-wrap gap-2.5">
+        {project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title}`} className="project-action project-action-primary">View live <ExternalLink size={13} aria-hidden="true"/></a>}
+        <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <Github size={14} aria-hidden="true"/></a>
+      </div>
+    </article>)}
   </div>;
 }
 
@@ -252,7 +268,7 @@ function VisitorStats({ page }) {
     };
   }, [page]);
 
-  const count = (value) => Number.isFinite(Number(value)) ? new Intl.NumberFormat().format(Number(value)) : "—";
+  const count = (value) => Number.isFinite(Number(value)) ? new Intl.NumberFormat().format(Number(value)) : "-";
 
   return <section className="visitor-stats-wrap" aria-labelledby="visitor-stats-title">
     <div className="visitor-stats-panel">
@@ -398,7 +414,7 @@ function PortfolioChatbot() {
   const scheduleContact = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
-    const subject = encodeURIComponent(`Contact schedule request — ${data.get("topic")}`);
+    const subject = encodeURIComponent(`Contact schedule request - ${data.get("topic")}`);
     const body = encodeURIComponent(`Hi Mueid,\n\nI would like to schedule a contact.\n\nName: ${data.get("name")}\nEmail: ${data.get("email")}\nPreferred date: ${data.get("date")}\nPreferred time: ${data.get("time")}\nTopic: ${data.get("topic")}\n\nSent through AI Assistant.`);
     window.location.href = `mailto:mueidshahriar_cse1616@std.bauet.ac.bd?subject=${subject}&body=${body}`;
   };
@@ -460,10 +476,12 @@ function App() {
   useEffect(() => {
     const title = page === "home" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
     document.title = page === "home" ? "MD. Mueid Shahriar | Frontend-Focused Software Developer" : `${title} | MD. Mueid Shahriar`;
-    window.scrollTo({ top: 0, behavior: "auto" });
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    if (anchor) anchor.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: "auto" });
   }, [page]);
   const navigateTo = (path) => {
-    if (window.location.pathname !== path) window.history.pushState({}, "", path);
+    if (window.location.pathname + window.location.hash !== path) window.history.pushState({}, "", path);
     setPage(currentPage());
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -501,7 +519,6 @@ function App() {
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
         <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-20 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-24">
           <div className="order-1 min-w-0 animate-rise">
-            <div className="hero-availability mb-7"><span><i/> Open to frontend, software &amp; internship opportunities</span><span>Bangladesh · Remote collaboration</span></div>
             <p className="hero-eyebrow">FRONTEND-FOCUSED SOFTWARE DEVELOPER</p>
             <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[5.2rem]">I turn complex workflows into <span>clear digital products.</span></h1>
             <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">I’m <strong>MD. Mueid Shahriar</strong>, a CSE student and product-minded developer working across React, Firebase, Node.js and interface design to build responsive software grounded in real operational needs.</p>
@@ -531,7 +548,7 @@ function App() {
       </section>
 
       <section className="credibility-strip" aria-label="Professional highlights">
-        <div><strong>{String(projects.length).padStart(2, "0")}</strong><span>Selected projects</span></div>
+        <div><strong>{String(projects.length + additionalProjects.length).padStart(2, "0")}</strong><span>Software projects</span></div>
         <div><strong>200+</strong><span>Community donations</span></div>
         <div><strong>{certificates.length}+</strong><span>Verified credentials</span></div>
         <div><strong>03</strong><span>Core practices</span></div>
@@ -565,7 +582,7 @@ function App() {
       <section className="home-expertise" aria-labelledby="home-expertise-title">
         <div className="home-expertise-heading">
           <div><p className="home-kicker">CORE PRACTICE</p><h2 id="home-expertise-title">Engineering, product thinking and visual craft.</h2></div>
-          <p>I connect user needs with practical implementation—from interface architecture and real-time data to the details that make a product easier to use.</p>
+          <p>I connect user needs with practical implementation - from interface architecture and real-time data to the details that make a product easier to use.</p>
         </div>
         <div className="home-expertise-grid">
           <article><span className="expertise-index">01</span><span className="expertise-icon"><Code2 size={19}/></span><h3>Frontend Engineering</h3><p>Responsive interfaces built with semantic structure, reusable components and considered interaction states.</p><span className="expertise-stack">React · JavaScript · Tailwind CSS</span></article>
@@ -607,23 +624,28 @@ function App() {
       </section>
 
       <section id="projects" className={`section-wrap ${page === "projects" ? "" : "hidden"}`}>
-        <SectionHeading number="02" title="SELECTED WORK"><h2 className="section-title">Case studies in practical product delivery.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Selected web and mobile projects presented with the role, product focus, delivery context and technology behind each build.</p></SectionHeading>
-        <div className="space-y-8">
-          {projects.map((p) => <article id={`project-${p.number}`} key={p.number} className="project-card overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
+        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Software projects.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Explore web, mobile and desktop work, from campus tools with live demos to open-source work on GitHub.</p></SectionHeading>
+        <nav className="mb-8 flex flex-wrap gap-2" aria-label="Project sections">
+          <a className="project-action" href="#case-studies">Case studies</a>
+          <a className="project-action" href="#more-projects">More software</a>
+        </nav>
+        <h3 id="case-studies" className="mb-5 scroll-mt-28 text-2xl font-semibold tracking-tight">Case studies</h3>
+        <div className="space-y-6">
+          {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
-              <div className="project-details order-2 p-6 sm:p-8 lg:order-1 lg:p-10">
+              <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">CASE STUDY {p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
-                <h3 className="mt-7 text-2xl font-semibold tracking-tight sm:text-3xl">{p.title}</h3>
-                <p className="mt-4 text-sm leading-6 text-zinc-400">{p.description}</p>
+                <h4 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h4>
+                <p className="mt-3 text-sm leading-6 text-zinc-400">{p.description}</p>
                 <dl className="project-case-grid">
                   <div><dt>ROLE</dt><dd>{p.role}</dd></div>
                   <div><dt>PRODUCT FOCUS</dt><dd>{p.focus}</dd></div>
                   <div><dt>DELIVERY</dt><dd>{p.delivery}</dd></div>
                 </dl>
-                {p.highlight && <div className="mt-5 rounded-xl border border-violet-300/15 bg-violet-300/5 p-4"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
-                <div className="mt-5 flex flex-wrap gap-2">{p.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-3 py-1.5 text-[11px] text-zinc-400">{technology}</span>)}</div>
-                <div className="project-actions mt-7 flex flex-wrap gap-3">
+                {p.highlight && <div className="mt-4 rounded-xl border border-violet-300/15 bg-violet-300/5 px-4 py-3"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
+                <div className="mt-4 flex flex-wrap gap-1.5">{p.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>
+                <div className="project-actions mt-5 flex flex-wrap gap-2.5">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">View live product <ExternalLink size={13}/></a>}
                   {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">Review source code <Github size={14}/></a>}
                 </div>
@@ -631,6 +653,9 @@ function App() {
             </div>
           </article>)}
         </div>
+        <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More software projects</h3>
+        <RepositoryGrid items={additionalProjects}/>
+        <a className="project-action mt-6" href="https://github.com/MueidShahriar/MueidShahriar" target="_blank" rel="noreferrer">GitHub profile README <Github size={14} aria-hidden="true"/></a>
       </section>
 
       <section id="creative" className={`section-wrap ${page === "creative" ? "" : "hidden"}`}>
@@ -642,7 +667,7 @@ function App() {
       <section id="certificates" className={`section-wrap ${page === "certificates" ? "" : "hidden"}`}>
         <SectionHeading number="08" title="CERTIFICATIONS">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><h2 className="section-title">Continuous learning, documented.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Verified learning across software development, data, design and emerging technology—organized for quick review.</p></div>
+            <div><h2 className="section-title">Continuous learning, documented.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Verified learning across software development, data, design and emerging technology - organized for quick review.</p></div>
             <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> credentials</span></div>
           </div>
         </SectionHeading>
@@ -688,7 +713,7 @@ function App() {
         <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Applied industry experience.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Professional experience connecting web development and visual communication with digital commerce operations.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
-          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 — JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>Completed a two-month industrial attachment spanning web development, e-commerce operations, digital marketing and creative content production.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
+          <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>Completed a two-month industrial attachment spanning web development, e-commerce operations, digital marketing and creative content production.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
         </article>
       </section>
 

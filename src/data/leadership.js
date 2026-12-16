@@ -214,7 +214,7 @@ export const additionalService = [
     description: "Built leadership, discipline, teamwork, and responsibility through cadet training and service activities.",
   },
   {
-    period: "—",
+    period: "-",
     role: "Sports and Health Secretary",
     organization: "Prothom Alo Bondhusova · BAUET",
     description: "Contributed to student wellbeing and community activities.",

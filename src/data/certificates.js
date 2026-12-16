@@ -130,7 +130,7 @@ export const certificates = [
     pdfUrl: "/certificates/succeeding-web-development-full-stack-front-end.pdf",
   },
   {
-    title: "Research Ambassadorship — Youth Research Program 2026",
+    title: "Research Ambassadorship - Youth Research Program 2026",
     issuer: "Education Reform Bangladesh · Sunaru Research & Innovation Center",
     category: "Leadership & Recognition",
     issued: "October 8, 2026",

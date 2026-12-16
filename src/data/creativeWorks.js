@@ -450,7 +450,7 @@ export const creativeWorks = [
     "driveId": "1hwzP-CdWlmGaXAdiWjB7XxU81FY7XzeJ"
   },
   {
-    "title": "Graduation Dinner — CSE 16",
+    "title": "Graduation Dinner - CSE 16",
     "category": "Event Graphics",
     "description": "Graduation dinner campaign artwork for the BAUET CSE graduating class.",
     "image": "/designs/graduation-dinner.jpg",
@@ -458,7 +458,7 @@ export const creativeWorks = [
     "format": "JPG"
   },
   {
-    "title": "200 Donations — Community Impact",
+    "title": "200 Donations - Community Impact",
     "category": "Posters & Banners",
     "description": "A milestone poster celebrating 200 blood donations through BAUET Blood Donation Club.",
     "image": "/designs/200-donations.jpg",
@@ -466,7 +466,7 @@ export const creativeWorks = [
     "format": "JPG"
   },
   {
-    "title": "Somapon 16 — Farewell Invitation",
+    "title": "Somapon 16 - Farewell Invitation",
     "category": "Event Graphics",
     "description": "Invitation artwork for the Somapon-16 farewell ceremony at BAUET.",
     "image": "/designs/somapon-16-invitation-letter.jpg",
@@ -482,7 +482,7 @@ export const creativeWorks = [
     "format": "JPG"
   },
   {
-    "title": "Farewell Concert — Program Artwork",
+    "title": "Farewell Concert - Program Artwork",
     "category": "Event Graphics",
     "description": "Concert poster artwork for a BAUET farewell program.",
     "image": "/designs/farewell-program.jpg",
@@ -490,7 +490,7 @@ export const creativeWorks = [
     "format": "JPG"
   },
   {
-    "title": "Arduino Uno Workshop — Certificate Design",
+    "title": "Arduino Uno Workshop - Certificate Design",
     "category": "Event Graphics",
     "description": "Participation certificate layout for BAUET Automation & Robotics Club’s Arduino Uno Workshop. The five-page PDF contains the full set.",
     "image": "/designs/barc-arduino-workshop-certificate.png",

@@ -50,4 +50,35 @@ export const projects = [
     github: "https://github.com/MueidShahriar/Ontek-Horizon",
     live: "https://mueidshahriar.github.io/Ontek-Horizon/",
   },
+  {
+    number: "05",
+    category: "WEB APPLICATION · EDUCATION",
+    title: "CSE Resource Hub",
+    description: "Built a study library that reads from a shared Google Drive folder, so new notes, slides, books and recordings are available without redeploying the website.",
+    role: "Web development & Google Drive integration",
+    focus: "Search, file previews and organized study resources",
+    delivery: "Public library with an installable web app",
+    technologies: ["HTML", "CSS", "JavaScript", "Google Drive API", "PWA"],
+    type: "browser",
+    github: "https://github.com/MueidShahriar/Academic-Pdf-Drive",
+    live: "https://academic-pdf-drive.vercel.app/",
+  },
+];
+
+export const additionalProjects = [
+  {
+    category: "PROGRESSIVE WEB APP",
+    title: "Hall Attendance Tracker",
+    description: "A room-by-room university hall attendance app with real-time floor totals, student and admin views, and location-validated check-ins.",
+    technologies: ["JavaScript", "Firebase", "PWA"],
+    github: "https://github.com/MueidShahriar/Hall-Attendance-Tracker",
+    live: "https://hall-attendance-tracker.vercel.app",
+  },
+  {
+    category: "DESKTOP APPLICATION",
+    title: "Digital Image Processing Toolkit",
+    description: "A Python desktop tool for comparing original and processed images, applying filters and transformations, and exporting the result.",
+    technologies: ["Python", "OpenCV", "NumPy", "Pillow"],
+    github: "https://github.com/MueidShahriar/Digital-Image-Processing-Toolkit",
+  },
 ];
