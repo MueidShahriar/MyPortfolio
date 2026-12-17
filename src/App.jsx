@@ -309,12 +309,12 @@ function createPageViewId() {
 const visitorCount = new Intl.NumberFormat();
 const compactVisitorCount = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
 
-function VisitorCount({ value }) {
+function VisitorCount({ value, compactAfter = 8 }) {
   const number = Number(value);
   if (!Number.isFinite(number)) return <strong>-</strong>;
 
   const full = visitorCount.format(number);
-  if (full.length <= 8) return <strong>{full}</strong>;
+  if (full.length <= compactAfter) return <strong>{full}</strong>;
 
   return <strong title={full}>
     <span className="sr-only">{full}</span>
@@ -366,8 +366,8 @@ function VisitorStats({ page }) {
           <i aria-hidden="true"/>{writeIssue === "auth-setup" ? "AUTH SETUP" : writeIssue === "write-blocked" ? "WRITE BLOCKED" : connection === "connected" ? "LIVE" : connection === "connecting" ? "CONNECTING" : "UNAVAILABLE"}
         </span>
         <div className="visitor-stats-meta">
-          <span><VisitorCount value={stats?.onlineNow}/> online now</span>
-          <span><VisitorCount value={stats?.currentPageOnline}/> on this page</span>
+          <span><VisitorCount value={stats?.onlineNow} compactAfter={4}/> online now</span>
+          <span><VisitorCount value={stats?.currentPageOnline} compactAfter={4}/> on this page</span>
         </div>
       </div>
       <div className="visitor-stats-summary">
@@ -623,7 +623,11 @@ function App() {
           </div>
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-portfolio-line bg-portfolio-tint p-4 shadow-2xl">
-              <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer &amp; designer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
+              <div className="profile-card-top">
+                <span className="profile-card-name">MD. MUEID SHAHRIAR</span>
+                <span className="profile-card-role">Frontend developer &amp; designer</span>
+                <span className="profile-card-availability"><i aria-hidden="true"/>OPEN TO WORK</span>
+              </div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
               <div className="profile-specialisms" aria-label="Professional specialisms"><span><PanelsTopLeft size={15} aria-hidden="true"/> Frontend</span><span><Database size={15} aria-hidden="true"/> Systems</span><span><PenTool size={15} aria-hidden="true"/> UI/UX</span></div>
             </div>
