@@ -119,7 +119,7 @@ p, .project-story dd { text-align: justify; text-justify: inter-word; -webkit-hy
 .leadership-list-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin: 0 0 1.15rem; padding: 0 .25rem; }
 .leadership-list-heading h3 { margin: .4rem 0 0; color: var(--color-portfolio-ink); font-size: clamp(1.4rem,3vw,1.85rem); font-weight: 550; letter-spacing: -.04em; }
 .leadership-list-count { color: var(--color-portfolio-muted); font-size: var(--type-compact); font-weight: 650; letter-spacing: .13em; white-space: nowrap; }
-.linkedin-experience-list { display: grid; gap: .8rem; }
+.linkedin-experience-list, .linkedin-experience-column { display: grid; min-width: 0; align-content: start; gap: .75rem; }
 .linkedin-org { --org-accent: #a78bfa; position: relative; isolation: isolate; overflow: hidden; border: 1px solid var(--line); border-radius: 1.25rem; padding: clamp(1rem,2.3vw,1.55rem) clamp(1rem,3vw,2rem); background: linear-gradient(155deg,rgba(255,255,255,.04),rgba(255,255,255,.012)); box-shadow: 0 .8rem 2.5rem rgba(7,4,13,0.06); transition: border-color .25s ease, transform .25s ease, background .25s ease; }
 .linkedin-org:hover { border-color: color-mix(in srgb,var(--org-accent) 35%,var(--line)); background: linear-gradient(155deg,rgba(255,255,255,.055),rgba(255,255,255,.015)); transform: translateY(-2px); }
 .linkedin-org::before,.linkedin-org::after { position: absolute; z-index: 0; content: ""; pointer-events: none; }
@@ -139,7 +139,7 @@ p, .project-story dd { text-align: justify; text-justify: inter-word; -webkit-hy
 .linkedin-org-summary { min-width: 0; }
 .linkedin-org-summary h4 { margin: 0; color: var(--color-portfolio-ink); font-size: var(--type-card-title); font-weight: 650; line-height: 1.4; }
 .linkedin-org-summary p { margin: .24rem 0 0; color: var(--color-portfolio-copy); font-size: var(--type-detail); line-height: 1.5; }
-.linkedin-org-summary .linkedin-org-location { color: var(--color-portfolio-muted); font-size: var(--type-detail); }
+.linkedin-org-summary .linkedin-org-location { margin-top: .12rem; color: var(--color-portfolio-muted); font-size: var(--type-detail); line-height: 1.5; }
 .linkedin-org-role-count { align-self: start; border: 1px solid color-mix(in srgb,var(--org-accent) 22%,transparent); border-radius: 999px; padding: .3rem .55rem; color: color-mix(in srgb,var(--org-accent) 36%,var(--color-portfolio-ink)); background: color-mix(in srgb,var(--org-accent) 8%,transparent); font-size: var(--type-label); white-space: nowrap; }
 .linkedin-org-index { padding-top: .15rem; color: color-mix(in srgb,var(--org-accent) 36%,var(--color-portfolio-ink)); font-size: var(--type-compact); letter-spacing: .14em; }
 .linkedin-roles { position: relative; z-index: 1; margin: .8rem 0 0 1.5rem; border-left: 1px solid rgba(196,181,253,.22); padding-left: 1.35rem; }
@@ -152,19 +152,20 @@ p, .project-story dd { text-align: justify; text-justify: inter-word; -webkit-hy
 .linkedin-role-content h5 { margin: 0; color: var(--color-portfolio-ink); font-size: var(--type-card-title); font-weight: 620; line-height: 1.45; }
 .linkedin-role-period,.linkedin-role-location { margin: .18rem 0 0; color: var(--color-portfolio-copy); font-size: var(--type-detail); line-height: 1.5; }
 .linkedin-role-location { color: var(--color-portfolio-muted); }
-.linkedin-role-description { max-width: 58rem; margin: .55rem 0 0; overflow-wrap: anywhere; color: var(--color-portfolio-copy); font-size: var(--type-body); line-height: 1.75; }
-.linkedin-media-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),14rem)); gap: .6rem; margin-top: .7rem; }
-.linkedin-media-card { display: block; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: .72rem; color: var(--color-portfolio-copy); background: rgba(255,255,255,.025); transition: border-color .2s ease,transform .2s ease,background .2s ease; }
+.linkedin-role-description { max-width: 58rem; margin: .55rem 0 0; hyphens: none; overflow-wrap: anywhere; color: var(--color-portfolio-copy); font-size: var(--type-body); line-height: 1.75; }
+.linkedin-media-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(min(100%,11rem),1fr)); gap: .5rem; margin-top: .5rem; }
+.linkedin-media-card { display: block; min-width: 0; width: 100%; max-width: 13rem; overflow: hidden; border: 1px solid var(--line); border-radius: .72rem; color: var(--color-portfolio-copy); background: var(--surface); transition: border-color .2s ease,transform .2s ease,background .2s ease; }
 .linkedin-media-card:hover { transform: translateY(-2px); border-color: color-mix(in srgb,var(--org-accent,#a78bfa) 48%,transparent); background: rgba(255,255,255,.04); }
 .linkedin-media-card:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
-.linkedin-media-preview { position: relative; aspect-ratio: 1.75; overflow: hidden; background: radial-gradient(circle at 20% 20%,color-mix(in srgb,var(--org-accent,#a78bfa) 20%,transparent),transparent 55%),var(--surface-strong); }
-.linkedin-media-preview::after { position: absolute; inset: 45% 0 0; background: linear-gradient(transparent,rgba(8,5,14,.5)); content: ""; pointer-events: none; }
-.linkedin-media-preview img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+.linkedin-media-preview { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-strong); }
+.linkedin-media-preview img { display: block; width: 100%; height: 100%; object-fit: contain; transition: transform .35s ease; }
 .linkedin-media-card:hover .linkedin-media-preview img { transform: scale(1.035); }
-.linkedin-media-preview > span { position: absolute; z-index: 1; left: .45rem; bottom: .4rem; border: 1px solid var(--line); border-radius: 999px; padding: .22rem .4rem; color: white; background: rgba(15,10,22,.72); backdrop-filter: blur(8px); font-size: var(--type-compact); font-weight: 700; letter-spacing: .1em; }
-.linkedin-media-card > strong { display: block; overflow-wrap: anywhere; padding: .5rem .6rem .58rem; color: var(--color-portfolio-copy); font-size: var(--type-detail); font-weight: 550; line-height: 1.45; }
+.linkedin-media-caption { display: grid; gap: .2rem; padding: .5rem .6rem .58rem; }
+.linkedin-media-caption > span { color: var(--color-portfolio-purple); font-size: var(--type-compact); font-weight: 700; letter-spacing: .06em; }
+.linkedin-media-caption > strong { font-size: var(--type-detail); font-weight: 550; line-height: 1.45; }
 .linkedin-role-skills { display: flex; align-items: start; gap: .45rem; margin: .55rem 0 0; color: var(--color-portfolio-copy); font-size: var(--type-detail); font-weight: 550; line-height: 1.55; }
 .linkedin-role-skills svg { flex: 0 0 auto; margin-top: .04rem; color: var(--color-portfolio-purple); }
+.linkedin-role-skills-text { min-width: 0; text-align: start; hyphens: none; }
 .additional-service-heading { margin-top: 3.25rem; }
 .additional-service-list { border-top: 1px solid var(--line); }
 .additional-service-entry { display: grid; grid-template-columns: 2rem minmax(0,1fr); gap: .8rem; border-bottom: 1px solid var(--line); padding: 1rem .15rem; }
@@ -173,7 +174,6 @@ p, .project-story dd { text-align: justify; text-justify: inter-word; -webkit-hy
 .additional-service-entry h4 { margin: .25rem 0 0; color: var(--color-portfolio-ink); font-size: var(--type-card-title); font-weight: 600; }
 .additional-service-org { margin: .2rem 0 0; color: var(--color-portfolio-copy); font-size: var(--type-detail); line-height: 1.5; }
 .additional-service-description { max-width: 56rem; margin: .4rem 0 0; overflow-wrap: anywhere; color: var(--color-portfolio-muted); font-size: var(--type-body); line-height: 1.65; }
-.additional-service-media { --org-accent: #a78bfa; }
 .section-wrap { max-width: 80rem; margin: 0 auto; padding: 7.25rem 1rem 5rem; }
 .page-home .section-wrap { padding-top: 3.5rem; }
 .section-title { max-width: 48rem; font-size: clamp(2.3rem, 5vw, 4.3rem); line-height: .98; letter-spacing: -.04em; font-weight: 600; }
@@ -481,7 +481,7 @@ a.contact-detail:hover { color: var(--color-portfolio-purple); }
   .experience-feature-art svg { width: min(72%,17rem); }
   .experience-feature-content h3 { margin-top: 1.3rem; }
 }
-@media (max-width: 520px) { .certificate-grid { grid-template-columns: minmax(0,1fr); } .certificate-card { min-height: 18rem; } .certificate-filters { flex-wrap: nowrap; overflow-x: auto; padding: .1rem .1rem .35rem; scrollbar-width: thin; } .certificate-filters .creative-filter { flex: 0 0 auto; } .certificate-total { padding: .7rem .85rem; } .linkedin-media-grid { grid-template-columns: minmax(0,1fr); } }
+@media (max-width: 520px) { .certificate-grid { grid-template-columns: minmax(0,1fr); } .certificate-card { min-height: 18rem; } .certificate-filters { flex-wrap: nowrap; overflow-x: auto; padding: .1rem .1rem .35rem; scrollbar-width: thin; } .certificate-filters .creative-filter { flex: 0 0 auto; } .certificate-total { padding: .7rem .85rem; } }
 @media (max-width: 380px) { .project-live-toolbar { padding-right: .6rem; padding-left: .6rem; font-size: var(--type-label); } .project-live-toolbar a { font-size: var(--type-detail); } .section-wrap { padding-right: .9rem; padding-left: .9rem; } .site-nav { min-height: 4.1rem; padding-left: .65rem; } .site-brand { gap: .45rem; font-size: .58rem; letter-spacing: .055em; } .site-brand-mark { width: 1.9rem; height: 1.9rem; } .menu-toggle { min-width: 2.55rem; height: 2.55rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) { .cursor-light { display: none; } }
@@ -656,8 +656,6 @@ kbd { border: 1px solid var(--line); border-radius: .35rem; padding: .15rem .35r
   .linkedin-org-summary .linkedin-org-location { font-size: var(--type-detail); }
   .linkedin-role-content h5 { font-size: var(--type-card-title); }
   .linkedin-role-description { font-size: var(--type-body); }
-  .linkedin-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .linkedin-media-card > strong { font-size: var(--type-detail); }
   .linkedin-role-skills { font-size: var(--type-detail); }
   .additional-service-heading { margin-top: 2.5rem; }
 }
@@ -670,12 +668,7 @@ kbd { border: 1px solid var(--line); border-radius: .35rem; padding: .15rem .35r
   .additional-service-entry { grid-template-columns: 1.5rem minmax(0,1fr); }
   .linkedin-media-card { height: 100%; }
 }
-@media (min-width: 380px) and (max-width: 520px) {
-  .linkedin-media-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  .linkedin-media-preview { aspect-ratio: 1.38; }
-}
 @media (max-width: 379px) {
-  .linkedin-media-grid { grid-template-columns: minmax(0,1fr); }
   .site-nav { min-height: 4.1rem; padding-left: .65rem; }
   .site-brand { gap: .45rem; font-size: .58rem; letter-spacing: .055em; }
   .site-brand-mark { width: 1.9rem; height: 1.9rem; }
@@ -1001,7 +994,6 @@ kbd { border: 1px solid var(--line); border-radius: .35rem; padding: .15rem .35r
   .visitor-stats-wrap { contain-intrinsic-block-size: auto 120px; }
   .creative-card { content-visibility: auto; contain-intrinsic-block-size: auto 300px; }
   .certificate-card { content-visibility: auto; contain-intrinsic-block-size: auto 380px; }
-  .linkedin-org { content-visibility: auto; contain-intrinsic-block-size: auto 420px; }
 }
 
 @media (max-width: 767px) {
@@ -1200,7 +1192,6 @@ img { max-width: 100%; }
 /* Compact leadership cards */
 .leadership-overview { margin-bottom: 2.25rem; }
 .leadership-list-heading { margin-bottom: .85rem; }
-.linkedin-experience-list { gap: .65rem; }
 .linkedin-org { padding: .95rem 1.1rem; border-radius: 1.1rem; }
 .linkedin-org-header { grid-template-columns: 2.6rem minmax(0,1fr) auto auto; gap: .75rem; }
 .linkedin-org-logo { width: 2.6rem; height: 2.6rem; }
@@ -1213,23 +1204,29 @@ img { max-width: 100%; }
 .linkedin-role-period, .linkedin-role-location { margin-top: .08rem; }
 .linkedin-role-description { margin-top: .35rem; line-height: 1.6; }
 .linkedin-role-skills { margin-top: .4rem; color: var(--color-portfolio-purple); font-weight: 450; line-height: 1.5; }
-.linkedin-media-grid { grid-template-columns: repeat(auto-fill, minmax(9rem, 10.5rem)); gap: .5rem; margin-top: .5rem; }
-.linkedin-media-card > strong { padding: .4rem .5rem .45rem; }
 .additional-service-heading { margin-top: 2.25rem; }
 .additional-service-entry { gap: .65rem; padding: .75rem .15rem; }
 
-/* Two columns of organizations on wide screens */
+/* Independent grid tracks keep whole cards visible while scrolling. */
 @media (min-width: 1024px) {
-  .linkedin-experience-list { display: block; columns: 2; column-gap: .75rem; }
-  .linkedin-org { break-inside: avoid; margin-bottom: .75rem; content-visibility: visible; }
-  .linkedin-org:hover { transform: none; }
+  .linkedin-experience-list { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: start; }
   .additional-service-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.5rem; }
 }
 
 @media (max-width: 639px) {
   .linkedin-org { padding: .85rem .8rem; }
-  .linkedin-org-header { grid-template-columns: 2.35rem minmax(0,1fr) auto; gap: .6rem; }
-  .linkedin-org-logo { width: 2.35rem; height: 2.35rem; }
+  .linkedin-org-header {
+    grid-template-columns: 2.35rem minmax(0,1fr) auto;
+    grid-template-areas: "logo title roles" "logo engagement engagement" "logo location location";
+    align-items: start;
+    gap: .15rem .6rem;
+  }
+  .linkedin-org-logo { grid-area: logo; width: 2.35rem; height: 2.35rem; }
+  .linkedin-org-summary { display: contents; }
+  .linkedin-org-summary h4 { grid-area: title; }
+  .linkedin-org-summary p { grid-area: engagement; margin: 0; }
+  .linkedin-org-summary .linkedin-org-location { grid-area: location; margin: 0; }
+  .linkedin-org-role-count { grid-area: roles; }
   .linkedin-org-index { display: none; }
   .linkedin-roles { margin-left: .95rem; padding-left: 1rem; }
   .linkedin-role-node { left: -1.31rem; }
@@ -1237,7 +1234,6 @@ img { max-width: 100%; }
   .linkedin-role { padding-bottom: .65rem; }
   .linkedin-role-content { padding: .05rem .2rem .15rem; }
   .linkedin-role-skills-text:not(.is-expanded) { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
-  .linkedin-media-grid { grid-template-columns: repeat(2, minmax(0, 8.5rem)) !important; }
   .leadership-overview { margin-bottom: 1.75rem; }
 }
 .project-live-shot-link picture { display: block; width: 100%; height: 100%; }
@@ -1356,7 +1352,7 @@ img { max-width: 100%; }
     :is(
       .home-featured-card, .home-side-cards > a, .home-expertise-grid > article, .home-process > article,
       .about-capability-card, .project-card, .creative-card, .certificate-card, .certificate-overview-item,
-      .skill-group-card, .experience-feature, .linkedin-org, .education-entry, .contact-panel,
+      .skill-group-card, .experience-feature, .education-entry, .contact-panel,
       .visitor-stats-panel, .site-footer-cta
     ):not(:focus-within) {
       animation: portfolio-reveal auto linear both;

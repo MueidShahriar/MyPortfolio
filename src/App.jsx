@@ -281,7 +281,7 @@ function LeadershipOrganizationCard({ organization, number }) {
       <div className={`linkedin-org-logo ${organization.logo ? "has-logo" : organization.logoSheet ? "has-sheet-logo" : "has-monogram"} ${organization.logoClass || ""}`} aria-hidden="true">
         {organization.logo ? <img src={organization.logo} alt="" loading="lazy" decoding="async"/> : organization.logoSheet ? <img src={organization.logoSheet} alt="" loading="lazy" decoding="async" style={{ "--sheet-width": organization.logoCrop.width, "--sheet-left": organization.logoCrop.left, "--sheet-top": organization.logoCrop.top }}/> : <span>{organization.initials}</span>}
       </div>
-      <div className="linkedin-org-summary"><h4>{organization.name}</h4><p>{organization.engagement}</p><p className="linkedin-org-location">{organization.location}</p></div>
+      <div className="linkedin-org-summary"><h4>{organization.name}</h4><p>{organization.engagement}</p><div className="linkedin-org-location">{organization.location}</div></div>
       <span className="linkedin-org-role-count">{organization.roles.length} {organization.roles.length === 1 ? "role" : "roles"}</span>
       <span className="linkedin-org-index">{String(number).padStart(2, "0")}</span>
     </header>
@@ -291,7 +291,7 @@ function LeadershipOrganizationCard({ organization, number }) {
         <div className="linkedin-role-content">
           <h5>{role.title}</h5>
           <p className="linkedin-role-period">{role.period}</p>
-          {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
+          {role.location && role.location !== organization.location && <div className="linkedin-role-location">{role.location}</div>}
           {role.description && <p className="linkedin-role-description">{role.description}</p>}
           {role.media?.length > 0 && <LeadershipMedia items={role.media}/>}
           {role.skills?.length > 0 && <RoleSkills skills={role.skills}/>}
