@@ -308,18 +308,20 @@ function createPageViewId() {
 
 const visitorCount = new Intl.NumberFormat();
 const compactVisitorCount = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+const compactPresenceCount = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 0 });
 
-function VisitorCount({ value, compactAfter = 8 }) {
+function VisitorCount({ value, presence = false }) {
   const number = Number(value);
   if (!Number.isFinite(number)) return <strong>-</strong>;
 
   const full = visitorCount.format(number);
-  if (full.length <= compactAfter) return <strong>{full}</strong>;
+  if (full.length <= (presence ? 3 : 8)) return <strong>{full}</strong>;
+  const compact = presence ? compactPresenceCount : compactVisitorCount;
 
   return <strong title={full}>
     <span className="sr-only">{full}</span>
     <span className="visitor-count-full" aria-hidden="true">{full}</span>
-    <span className="visitor-count-compact" aria-hidden="true">{compactVisitorCount.format(number)}</span>
+    <span className="visitor-count-compact" aria-hidden="true">{compact.format(number)}</span>
   </strong>;
 }
 
@@ -366,8 +368,8 @@ function VisitorStats({ page }) {
           <i aria-hidden="true"/>{writeIssue === "auth-setup" ? "AUTH SETUP" : writeIssue === "write-blocked" ? "WRITE BLOCKED" : connection === "connected" ? "LIVE" : connection === "connecting" ? "CONNECTING" : "UNAVAILABLE"}
         </span>
         <div className="visitor-stats-meta">
-          <span><VisitorCount value={stats?.onlineNow} compactAfter={4}/> online now</span>
-          <span><VisitorCount value={stats?.currentPageOnline} compactAfter={4}/> on this page</span>
+          <span><VisitorCount value={stats?.onlineNow} presence/> online now</span>
+          <span><VisitorCount value={stats?.currentPageOnline} presence/> on this page</span>
         </div>
       </div>
       <div className="visitor-stats-summary">

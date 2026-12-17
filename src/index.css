@@ -733,6 +733,19 @@ kbd { border: 1px solid var(--line); border-radius: .35rem; padding: .15rem .35r
   .visitor-stat-icon { width: clamp(1.15rem,5vw,1.5rem); height: auto; aspect-ratio: 1; }
   .visitor-stat-icon svg { width: .8rem; height: .8rem; }
 }
+@media (max-width: 420px) {
+  .visitor-stats-panel { padding-inline: .4rem; }
+  .visitor-stats-heading { font-size: clamp(.58rem,3vw,var(--visits-label-size)); }
+  .visitor-stats-status { font-size: inherit; }
+  .visitor-stats-heading:has(.visitor-stats-status:not(.is-connected)) { grid-template-columns: 1fr auto; }
+  .visitor-stats-status:not(.is-connected) { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 359px) {
+  .visitor-stats-heading { column-gap: .18rem; }
+  .visitor-stats-heading h2 > i { display: none; }
+  .visitor-stats-meta { gap: .25rem; }
+  .visitor-stats-status i { width: .35rem; height: .35rem; }
+}
 
 /* Give every page illustration its own shape language and a stronger glow. */
 .page-heading-art { width: clamp(13rem,23vw,18rem); opacity: .96; filter: drop-shadow(0 18px 34px color-mix(in srgb,currentColor 23%,transparent)); }
