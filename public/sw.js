@@ -1,6 +1,6 @@
 const cachePrefix = "mueid-portfolio-offline-";
 // Bump the version when the offline page changes.
-const cacheName = `${cachePrefix}v3`;
+const cacheName = `${cachePrefix}v4`;
 const offlinePage = new URL("offline.html", self.registration.scope).href;
 
 self.addEventListener("install", (event) => {
