@@ -32,6 +32,11 @@ const navIcons = {
 };
 const nav = Object.keys(navIcons);
 const desktopNav = nav.filter((item) => item !== "Contact");
+const leadershipColumnSize = Math.floor(leadershipOrganizations.length / 2);
+const leadershipColumns = [
+  leadershipOrganizations.slice(0, leadershipColumnSize),
+  leadershipOrganizations.slice(leadershipColumnSize),
+];
 const skillGroupIcons = {
   Frontend: PanelsTopLeft,
   "Backend & Cloud": Cloud,
@@ -259,6 +264,42 @@ function RoleSkills({ skills }) {
       onKeyDown={interactive ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); toggle(); } } : undefined}
     >{skills.join(", ")}</span>
   </p>;
+}
+
+function LeadershipMedia({ items }) {
+  return <div className="linkedin-media-grid">
+    {items.map((item) => <a className="linkedin-media-card" key={item.image} href={item.image} target="_blank" rel="noreferrer">
+      <div className="linkedin-media-preview"><img src={thumbFor(item.image)} alt="" loading="lazy" decoding="async"/></div>
+      <div className="linkedin-media-caption"><span>{item.label}</span><strong>{item.title}</strong></div>
+    </a>)}
+  </div>;
+}
+
+function LeadershipOrganizationCard({ organization, number }) {
+  return <article className="linkedin-org" style={{ "--org-accent": organization.accent }}>
+    <header className="linkedin-org-header">
+      <div className={`linkedin-org-logo ${organization.logo ? "has-logo" : organization.logoSheet ? "has-sheet-logo" : "has-monogram"} ${organization.logoClass || ""}`} aria-hidden="true">
+        {organization.logo ? <img src={organization.logo} alt="" loading="lazy" decoding="async"/> : organization.logoSheet ? <img src={organization.logoSheet} alt="" loading="lazy" decoding="async" style={{ "--sheet-width": organization.logoCrop.width, "--sheet-left": organization.logoCrop.left, "--sheet-top": organization.logoCrop.top }}/> : <span>{organization.initials}</span>}
+      </div>
+      <div className="linkedin-org-summary"><h4>{organization.name}</h4><p>{organization.engagement}</p><p className="linkedin-org-location">{organization.location}</p></div>
+      <span className="linkedin-org-role-count">{organization.roles.length} {organization.roles.length === 1 ? "role" : "roles"}</span>
+      <span className="linkedin-org-index">{String(number).padStart(2, "0")}</span>
+    </header>
+    <div className="linkedin-roles">
+      {organization.roles.map((role, roleIndex) => <section className="linkedin-role" key={`${role.title}-${role.period}`}>
+        <span className="linkedin-role-node" aria-hidden="true"/>
+        <div className="linkedin-role-content">
+          <h5>{role.title}</h5>
+          <p className="linkedin-role-period">{role.period}</p>
+          {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
+          {role.description && <p className="linkedin-role-description">{role.description}</p>}
+          {role.media?.length > 0 && <LeadershipMedia items={role.media}/>}
+          {role.skills?.length > 0 && <RoleSkills skills={role.skills}/>}
+        </div>
+        {roleIndex < organization.roles.length - 1 && <span className="linkedin-role-rail" aria-hidden="true"/>}
+      </section>)}
+    </div>
+  </article>;
 }
 
 function createPageViewId() {
@@ -757,36 +798,17 @@ function App() {
 
         <div className="leadership-list-heading"><div><span className="home-kicker">WHERE I’VE BEEN INVOLVED</span><h3>Roles by organization</h3></div><span className="leadership-list-count">09 ORGANIZATIONS</span></div>
         <div className="linkedin-experience-list">
-          {leadershipOrganizations.map((organization, organizationIndex) => <article className="linkedin-org" key={organization.name} style={{ "--org-accent": organization.accent }}>
-            <header className="linkedin-org-header">
-              <div className={`linkedin-org-logo ${organization.logo ? "has-logo" : organization.logoSheet ? "has-sheet-logo" : "has-monogram"} ${organization.logoClass || ""}`} aria-hidden="true">
-                {organization.logo ? <img src={organization.logo} alt="" loading="lazy" decoding="async"/> : organization.logoSheet ? <img src={organization.logoSheet} alt="" loading="lazy" decoding="async" style={{ "--sheet-width": organization.logoCrop.width, "--sheet-left": organization.logoCrop.left, "--sheet-top": organization.logoCrop.top }}/> : <span>{organization.initials}</span>}
-              </div>
-              <div className="linkedin-org-summary"><h4>{organization.name}</h4><p>{organization.engagement}</p><p className="linkedin-org-location">{organization.location}</p></div>
-              <span className="linkedin-org-role-count">{organization.roles.length} {organization.roles.length === 1 ? "role" : "roles"}</span>
-              <span className="linkedin-org-index">{String(organizationIndex + 1).padStart(2, "0")}</span>
-            </header>
-            <div className="linkedin-roles">
-              {organization.roles.map((role, roleIndex) => <section className="linkedin-role" key={`${role.title}-${role.period}`}>
-                <span className="linkedin-role-node" aria-hidden="true"/>
-                <div className="linkedin-role-content">
-                  <h5>{role.title}</h5>
-                  <p className="linkedin-role-period">{role.period}</p>
-                  {role.location && role.location !== organization.location && <p className="linkedin-role-location">{role.location}</p>}
-                  {role.description && <p className="linkedin-role-description">{role.description}</p>}
-                  {role.media?.length > 0 && <div className="linkedin-media-grid">{role.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}
-                  {role.skills?.length > 0 && <RoleSkills skills={role.skills}/>}
-                </div>
-                {roleIndex < organization.roles.length - 1 && <span className="linkedin-role-rail" aria-hidden="true"/>}
-              </section>)}
-            </div>
-          </article>)}
+          {leadershipColumns.map((organizations, columnIndex) => <div className="linkedin-experience-column" key={columnIndex}>
+            {organizations.map((organization, index) => (
+              <LeadershipOrganizationCard key={organization.name} organization={organization} number={columnIndex * leadershipColumnSize + index + 1}/>
+            ))}
+          </div>)}
         </div>
 
         <div className="leadership-list-heading additional-service-heading"><div><span className="home-kicker">VOLUNTEERING · SERVICE</span><h3>Volunteering and more</h3></div><span className="leadership-list-count">04 ENTRIES</span></div>
         <div className="additional-service-list">
           {additionalService.map((entry, index) => <article className="additional-service-entry" key={entry.organization}>
-            <span className="additional-service-number">{String(index + 1).padStart(2, "0")}</span><div><p className="additional-service-period">{entry.period}</p><h4>{entry.role}</h4><p className="additional-service-org">{entry.organization}</p><p className="additional-service-description">{entry.description}</p>{entry.media?.length > 0 && <div className="linkedin-media-grid additional-service-media">{entry.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}</div>
+            <span className="additional-service-number">{String(index + 1).padStart(2, "0")}</span><div><p className="additional-service-period">{entry.period}</p><h4>{entry.role}</h4><p className="additional-service-org">{entry.organization}</p><p className="additional-service-description">{entry.description}</p>{entry.media?.length > 0 && <LeadershipMedia items={entry.media}/>}</div>
           </article>)}
         </div>
       </section>}
