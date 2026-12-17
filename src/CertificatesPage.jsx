@@ -1,14 +1,14 @@
-import { Award, Bot, Code2, Database, ExternalLink, Search, Sparkles } from "lucide-react";
+import { Award, BadgeCheck, ChartColumnIncreasing, Code2, Cpu, ExternalLink, PenTool, Search } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { certificates } from "./data/certificates";
 import { thumbFor } from "./thumbnail";
 
 const categoryIcons = {
-  "AI & Technology": Bot,
+  "AI & Technology": Cpu,
   "Development": Code2,
-  "Data & Analytics": Database,
-  "Design": Sparkles,
-  "Leadership & Recognition": Award,
+  "Data & Analytics": ChartColumnIncreasing,
+  "Design": PenTool,
+  "Leadership & Recognition": BadgeCheck,
 };
 const certificateCategories = ["All", ...Object.keys(categoryIcons)];
 
@@ -32,7 +32,7 @@ export default function CertificatesPage({ certificateFilter, setCertificateFilt
         {Object.keys(categoryIcons).map((category) => {
           const CategoryIcon = categoryIcons[category];
           const count = certificates.filter((certificate) => certificate.category === category).length;
-          return <div className="certificate-overview-item" key={category}><span className="certificate-overview-icon"><CategoryIcon size={16}/></span><span className="certificate-overview-count">{String(count).padStart(2, "0")}</span><span className="certificate-overview-label">{category}</span></div>;
+          return <div className="certificate-overview-item" key={category}><span className="certificate-overview-icon"><CategoryIcon size={19} aria-hidden="true"/></span><span className="certificate-overview-count">{String(count).padStart(2, "0")}</span><span className="certificate-overview-label">{category}</span></div>;
         })}
       </div>
       <div className="certificate-controls">
@@ -42,12 +42,11 @@ export default function CertificatesPage({ certificateFilter, setCertificateFilt
         <label className="certificate-search"><Search size={15} aria-hidden="true"/><span className="sr-only">Search certificates</span><input value={certificateQuery} onChange={(event) => setCertificateQuery(event.target.value)} placeholder="Search certificates"/></label>
       </div>
       <div className="certificate-grid">
-        {visibleCertificates.map((certificate, index) => {
-          const CategoryIcon = categoryIcons[certificate.category];
+        {visibleCertificates.map((certificate) => {
+          const CategoryIcon = categoryIcons[certificate.category] ?? Award;
           return <article className="certificate-card" key={certificate.credentialId || certificate.title}>
-            <div className="certificate-card-top"><span className="certificate-card-icon"><CategoryIcon size={19}/></span><span className="certificate-card-number">{String(index + 1).padStart(2, "0")} / {String(visibleCertificates.length).padStart(2, "0")}</span></div>
             {certificate.preview ? <a className="certificate-preview" href={certificate.pdfUrl || certificate.preview} target="_blank" rel="noreferrer" aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : `Open the ${certificate.title} image`}><img src={thumbFor(certificate.preview)} alt={`${certificate.title} certificate`} loading="lazy" decoding="async"/><span className="certificate-preview-label">{certificate.pdfUrl ? "PDF" : "IMAGE"} <ExternalLink size={12}/></span></a> : <a className="certificate-preview certificate-preview-fallback" href={certificate.pdfUrl || certificate.credentialUrl || "#"} target={certificate.pdfUrl || certificate.credentialUrl ? "_blank" : undefined} rel={certificate.pdfUrl || certificate.credentialUrl ? "noreferrer" : undefined} aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : certificate.credentialUrl ? `Open the ${certificate.title} credential` : `${certificate.title} credential details`}><CategoryIcon size={34}/><span>{certificate.pdfUrl ? "CERTIFICATE PDF" : certificate.credentialUrl ? "ONLINE CREDENTIAL" : "CREDENTIAL DETAILS"} <ExternalLink size={12}/></span></a>}
-            <div className="certificate-card-meta"><span>{certificate.category}</span><span>{certificate.issued}</span></div>
+            <div className="certificate-card-meta"><span className="certificate-card-category"><CategoryIcon size={15} aria-hidden="true"/>{certificate.category}</span><span>{certificate.issued}</span></div>
             <h3>{certificate.title}</h3>
             <p className="certificate-issuer">{certificate.issuer}</p>
             {certificate.credentialId && <div className="certificate-id"><span>ID</span><code title={certificate.credentialId}>{certificate.credentialId}</code></div>}

@@ -1,12 +1,16 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
-  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Copy, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Command, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download, Monitor, Search, GitBranch
+  Activity, ArrowUp, ArrowUpRight, BadgeCheck, BriefcaseBusiness, ChartNoAxesCombined,
+  ChevronRight, Cloud, Code2, Copy, Database, Download, ExternalLink, Eye, FileText,
+  FolderOpen, GitBranch, Globe, GraduationCap, House, Layers3, Mail, MapPin, Menu,
+  MessageCircle, Monitor, Palette, PanelsTopLeft, PenTool, Phone, Search, Send,
+  Smartphone, Sparkles, Terminal, TrendingUp, UserRound, Users, Workflow, X,
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
 import { additionalService, leadershipOrganizations } from "./data/leadership";
 import profileImage from "../img/mueid.jpeg";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "./BrandIcons";
+import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import SectionHeading from "./SectionHeading";
 import { thumbFor } from "./thumbnail";
 
@@ -14,9 +18,29 @@ const CreativePage = lazy(() => import("./CreativePage"));
 const CertificatesPage = lazy(() => import("./CertificatesPage"));
 const contactEmail = "mueidshahriar_cse1616@std.bauet.ac.bd";
 const cvUrl = `${import.meta.env.BASE_URL}md-mueid-shahriar-cv.pdf`;
-const nav = ["Home","About","Projects","Creative","Skills","Experience","Leadership","Education","Certificates","Contact"];
+const navIcons = {
+  Home: House,
+  About: UserRound,
+  Projects: FolderOpen,
+  Creative: Palette,
+  Skills: Code2,
+  Experience: BriefcaseBusiness,
+  Leadership: Users,
+  Education: GraduationCap,
+  Certificates: BadgeCheck,
+  Contact: Mail,
+};
+const nav = Object.keys(navIcons);
 const desktopNav = nav.filter((item) => item !== "Contact");
-const skillGroupIcons = [Code2, Layers3, Smartphone, Users, Activity, Palette, Command];
+const skillGroupIcons = {
+  Frontend: PanelsTopLeft,
+  "Backend & Cloud": Cloud,
+  Programming: Terminal,
+  Android: Smartphone,
+  "Data & Integrations": ChartNoAxesCombined,
+  Design: PenTool,
+  "Workflow & E-commerce": Workflow,
+};
 const routeFor = (label) => label === "Home" ? "/" : `/pages/${label.toLowerCase()}.html`;
 const projectAnchor = (project) => project.anchor || `project-${project.number || project.github.split("/").pop().toLowerCase()}`;
 const flagshipProjects = projects.filter((project) => project.caseStudy);
@@ -77,7 +101,15 @@ function Navbar({ page, onNavigate }) {
         <div className="mobile-header-actions flex items-center gap-2 lg:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile" aria-label="Contact"><Mail size={16} aria-hidden="true"/><span className="nav-connect-label">Contact</span></a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </div>
       {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav grid grid-cols-1 gap-2 sm:grid-cols-2 lg:hidden">
-        {nav.map((item) => <a key={item} onClick={(event) => { setOpen(false); onNavigate(event, routeFor(item)); }} href={routeFor(item)} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`mobile-nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}<ArrowUpRight size={13}/></a>)}
+        {nav.map((item) => {
+          const Icon = navIcons[item];
+          const isActive = page === item.toLowerCase();
+          return <a key={item} onClick={(event) => { setOpen(false); onNavigate(event, routeFor(item)); }} href={routeFor(item)} aria-current={isActive ? "page" : undefined} className={`mobile-nav-link ${isActive ? "is-active" : ""}`}>
+            <Icon size={19} aria-hidden="true"/>
+            <span>{item}</span>
+            <ChevronRight size={15} aria-hidden="true"/>
+          </a>;
+        })}
       </nav>}
     </header>
   );
@@ -121,7 +153,7 @@ function ProjectPreview({ project }) {
 function RepositoryGrid({ items }) {
   return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
     {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-portfolio-line bg-portfolio-tint p-4 sm:p-5">
-      <span className="project-card-icon mb-3" aria-hidden="true">{project.live ? <Globe size={19}/> : <Monitor size={19}/>}</span>
+      <span className="project-card-icon mb-3" aria-hidden="true">{project.live ? <PanelsTopLeft size={21}/> : <Monitor size={21}/>}</span>
       {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-portfolio-purple">{project.category}</p>}
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
       <p className="mb-4 mt-1.5 text-sm leading-6 text-portfolio-copy">{project.description}</p>
@@ -188,7 +220,7 @@ function ContactEmail() {
   };
 
   return <div className="contact-email">
-    <a className="contact-detail" href={`mailto:${contactEmail}`}><MailIcon size={17}/><span ref={address}>{contactEmail}</span></a>
+    <a className="contact-detail" href={`mailto:${contactEmail}`}><Mail size={19} aria-hidden="true"/><span ref={address}>{contactEmail}</span></a>
     <button type="button" className="project-action" onClick={copyEmail}><Copy size={13} aria-hidden="true"/> Copy email</button>
     <span className="contact-copy-status" role="status">{status}</span>
   </div>;
@@ -530,14 +562,14 @@ function App() {
             <div className="mt-9 flex gap-4">
               <a href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer" aria-label="GitHub profile" className="hero-social-link"><GitHubIcon size={17}/><span>GitHub</span></a>
               <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" className="hero-social-link"><LinkedInIcon size={17}/><span>LinkedIn</span></a>
-              <a href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd" aria-label="Send email" className="hero-social-link"><MailIcon size={17}/><span>Email</span></a>
+              <a href={`mailto:${contactEmail}`} aria-label="Send email" className="hero-social-link"><Mail size={19} aria-hidden="true"/><span>Email</span></a>
             </div>
           </div>
           <div className="order-2 min-w-0 animate-float">
             <div className="hero-panel professional-profile-card rounded-3xl border border-portfolio-line bg-portfolio-tint p-4 shadow-2xl">
               <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer &amp; designer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
-              <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Systems</span><span><Palette size={15}/> UI/UX</span></div>
+              <div className="profile-specialisms" aria-label="Professional specialisms"><span><PanelsTopLeft size={15} aria-hidden="true"/> Frontend</span><span><Database size={15} aria-hidden="true"/> Systems</span><span><PenTool size={15} aria-hidden="true"/> UI/UX</span></div>
             </div>
           </div>
         </div>
@@ -673,7 +705,16 @@ function App() {
 
       {page === "skills" && <section id="skills" className="section-wrap">
         <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">These are the languages, frameworks and apps I use to build, design and ship my work.</p></SectionHeading>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-portfolio-line p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-portfolio-tint px-3 py-2 text-xs text-portfolio-copy">{s}</span>)}</div></div>})}</div>
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+          {skillGroups.map(({ title, items }, index) => {
+            const GroupIcon = skillGroupIcons[title] ?? Layers3;
+            return <div key={title} className="skill-group-card rounded-2xl border border-portfolio-line p-6">
+              <div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={23} aria-hidden="true"/></span><span className="skill-group-index">0{index + 1}</span></div>
+              <h3 className="mt-5 text-sm font-medium">{title}</h3>
+              <div className="mt-5 flex flex-wrap gap-2">{items.map((skill) => <span key={skill} className="rounded-lg bg-portfolio-tint px-3 py-2 text-xs text-portfolio-copy">{skill}</span>)}</div>
+            </div>;
+          })}
+        </div>
       </section>}
       {page === "experience" && <section id="experience" className="section-wrap">
         <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">I’ve gained hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
