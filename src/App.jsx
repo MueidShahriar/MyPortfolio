@@ -4,7 +4,6 @@ import {
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
-import { certificates } from "./data/certificates";
 import { additionalService, leadershipOrganizations } from "./data/leadership";
 import profileImage from "../img/mueid.jpeg";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./BrandIcons";
@@ -121,7 +120,7 @@ function ProjectPreview({ project }) {
 
 function RepositoryGrid({ items }) {
   return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-    {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 scroll-mt-28 flex-col items-start rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
+    {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
       {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-violet-300">{project.category}</p>}
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
       <p className="mb-4 mt-1.5 text-sm leading-6 text-zinc-400">{project.description}</p>
@@ -547,7 +546,7 @@ function App() {
       <section className="credibility-strip" aria-label="Professional highlights">
         <div><strong>{String(projects.length + additionalProjects.length).padStart(2, "0")}</strong><span>Software projects</span></div>
         <div><strong>200+</strong><span>Blood donations</span></div>
-        <div><strong>{certificates.length}+</strong><span>Certificates</span></div>
+        <div><strong>{__CERTIFICATE_COUNT__}+</strong><span>Certificates</span></div>
         <div><strong>09</strong><span>Clubs &amp; teams</span></div>
       </section>
 
@@ -621,14 +620,14 @@ function App() {
           <a className="project-action" href="#case-studies">Case studies</a>
           <a className="project-action" href="#more-projects">More projects</a>
         </nav>
-        <h3 id="case-studies" className="mb-5 scroll-mt-28 text-2xl font-semibold tracking-tight">Case studies</h3>
+        <h3 id="case-studies" className="mb-5 text-2xl font-semibold tracking-tight">Case studies</h3>
         <nav className="project-study-links mb-5 flex flex-wrap gap-2" aria-label="Featured case studies">
           {flagshipProjects.map((project) => <a key={projectAnchor(project)} className="project-action" href={`#${projectAnchor(project)}`}>
             {project.shortTitle || project.title}<ArrowUpRight size={13} aria-hidden="true"/>
           </a>)}
         </nav>
         <div className="space-y-6">
-          {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
+          {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
@@ -651,7 +650,7 @@ function App() {
             {p.caseStudy && <CaseStudyDetails study={p.caseStudy}/>}
           </article>)}
         </div>
-        <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More projects</h3>
+        <h3 id="more-projects" className="mb-5 mt-14 text-2xl font-semibold tracking-tight">More projects</h3>
         <RepositoryGrid items={additionalProjects}/>
         <a className="project-action mt-6" href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">More on my GitHub <GitHubIcon size={14}/></a>
       </section>}
