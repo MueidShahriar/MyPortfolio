@@ -1,23 +1,28 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Component, Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
-  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Search, Command, Award, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download
+  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Copy, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Command, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
-import { creativeWorks } from "./data/creativeWorks";
 import { certificates } from "./data/certificates";
 import { additionalService, leadershipOrganizations } from "./data/leadership";
 import profileImage from "../img/mueid.jpeg";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "./BrandIcons";
+import SectionHeading from "./SectionHeading";
+import { thumbFor } from "./thumbnail";
 
+const CreativePage = lazy(() => import("./CreativePage"));
+const CertificatesPage = lazy(() => import("./CertificatesPage"));
+const contactEmail = "mueidshahriar_cse1616@std.bauet.ac.bd";
 const cvUrl = `${import.meta.env.BASE_URL}md-mueid-shahriar-cv.pdf`;
 const nav = ["Home","About","Projects","Creative","Skills","Experience","Leadership","Education","Certificates","Contact"];
 const desktopNav = nav.filter((item) => item !== "Contact");
-const certificateCategories = ["All", "AI & Technology", "Development", "Data & Analytics", "Design", "Leadership & Recognition"];
 const skillGroupIcons = [Code2, Layers3, Smartphone, Users, Activity, Palette, Command];
 const routeFor = (label) => label === "Home" ? "/" : `/pages/${label.toLowerCase()}.html`;
-const thumbFor = (path) => /^\/(designs|certificates)\/[^/]+\.(png|jpe?g|webp)$/i.test(path || "") ? path.replace(/^\/(designs|certificates)\/([^/]+)\.\w+$/, "/$1/thumbs/$2.webp") : path;
-const projectAnchor = (project) => `project-${project.number || project.github.split("/").pop().toLowerCase()}`;
+const projectAnchor = (project) => project.anchor || `project-${project.number || project.github.split("/").pop().toLowerCase()}`;
+const flagshipProjects = projects.filter((project) => project.caseStudy);
+const [featuredProject] = flagshipProjects;
+const featuredProjectPath = `${routeFor("Projects")}#${projectAnchor(featuredProject)}`;
 const currentPage = () => {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
   const pageName = path === "/" ? "home" : path.split("/").pop().replace(/\.html$/, "");
@@ -79,30 +84,6 @@ function Navbar({ page, onNavigate }) {
   );
 }
 
-function PageArtwork({ number }) {
-  const artwork = {
-    "01": <><rect className="art-panel" x="34" y="22" width="112" height="136" rx="15"/><path d="M49 43h30M49 52h22M49 137h25"/><circle className="art-soft-fill" cx="108" cy="70" r="20"/><path className="art-soft-fill" d="M72 130c3-22 16-34 36-34s33 12 36 34"/><path d="M100 68c4-5 11-5 16 0M104 77h8"/><path d="m30 35-8 8 8 8M150 125l8 8-8 8"/></>,
-    "02": <><path className="art-soft-fill" d="m31 53 63-31 54 23-63 32z"/><path d="m31 53 54 24v62l-54-25zM85 77l63-32v61l-63 33z"/><path d="m43 59 42 19 49-25M49 76l26 12M49 87l26 12M98 88l38-19M98 101l38-19M98 114l25-13"/><path d="m124 128 18 9-20 8"/></>,
-    "03": <><path className="art-soft-fill" d="M91 26c-35 0-63 25-63 57 0 30 22 53 48 53h10c7 0 11-8 7-14-5-7-2-14 7-14h14c21 0 37-15 37-36 0-25-27-46-60-46Z"/><circle className="art-cutout" cx="63" cy="64" r="7"/><circle className="art-cutout" cx="89" cy="51" r="7"/><circle className="art-cutout" cx="114" cy="62" r="7"/><circle className="art-cutout" cx="68" cy="91" r="7"/><path d="m111 126 30-48 10 7-30 48-16 8z"/><path d="m111 126 10 7"/></>,
-    "04": <><path d="M28 145h126M35 145V93h17v52M63 145V69h17v76M91 145V84h17v61M119 145V46h17v99"/><path className="art-soft-fill" d="m34 76 33-27 30 12 35-35 16 9-46 43-32-12-29 24z"/><path d="m34 76 33-27 30 12 35-35 16 9-46 43-32-12-29 24z"/><circle className="art-node" cx="132" cy="26" r="4"/></>,
-    "05": <><path d="M28 136h124M43 137V48M89 137V76M137 137V35"/><path className="art-route" d="M43 101c19 0 20-34 42-34s18 39 39 39 20-47 36-47"/><circle className="art-node" cx="43" cy="101" r="5"/><circle className="art-node" cx="85" cy="67" r="5"/><circle className="art-node" cx="124" cy="106" r="5"/><circle className="art-node" cx="160" cy="59" r="5"/><path d="M34 35h24v20H34zM80 62h18v18H80zM128 21h18v18h-18z"/></>,
-    "06": <><path d="m90 80-45-36M90 80l48-41M90 80l-54 40M90 80l54 43M90 80V25"/><path className="art-soft-fill" d="M68 78c0-13 10-23 22-23s22 10 22 23-10 23-22 23-22-10-22-23Z"/><circle className="art-node" cx="45" cy="42" r="8"/><circle className="art-node" cx="140" cy="38" r="8"/><circle className="art-node" cx="33" cy="123" r="8"/><circle className="art-node" cx="151" cy="128" r="8"/><circle className="art-node" cx="90" cy="22" r="8"/><path d="M70 133h40M77 143h26"/></>,
-    "07": <><path className="art-soft-fill" d="m22 56 66-26 69 26-67 28z"/><path d="m22 56 68 28v12L22 68zM157 56 90 84v12l67-28z"/><path d="m45 70 1 31c25 18 53 18 88 0V70M90 84v13"/><path d="M48 111c26 15 51 15 86 0M77 119l13 7 13-7"/><path d="M155 57v39M151 96h8"/></>,
-    "08": <><path className="art-soft-fill" d="M54 24h55l28 28v98H54z"/><path d="M109 24v30h28M68 73h53M68 86h45M68 99h40"/><path className="art-panel" d="m117 119 9 9 17-20 9 8-25 29-18-18z"/><circle cx="76" cy="126" r="5"/><path d="m36 39-9 9 9 9M153 45l9 9-9 9"/></>
-  }[number];
-
-  return <svg viewBox="0 0 180 180" fill="none" aria-hidden="true">{artwork}</svg>;
-}
-
-function SectionHeading({number, title, children}) {
-  return <div className="page-heading mb-12">
-    <div className="page-heading-copy"><p className="mb-4 text-xs font-medium tracking-[0.25em] text-violet-300">{number} - {title}</p>{children}</div>
-    <div className={`page-heading-art page-heading-art-${number}`} aria-hidden="true">
-      <PageArtwork number={number}/>
-    </div>
-  </div>
-}
-
 function ProjectPreview({ project }) {
   if (!project.live) {
     return <div className="project-unavailable">
@@ -150,6 +131,66 @@ function RepositoryGrid({ items }) {
         <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <GitHubIcon size={14}/></a>
       </div>
     </article>)}
+  </div>;
+}
+
+function CaseStudyDetails({ study }) {
+  return <dl className="project-story">
+    <div><dt>Problem</dt><dd>{study.problem}</dd></div>
+    <div><dt>My contribution</dt><dd>{study.contribution}</dd></div>
+    <div><dt>Technical decision</dt><dd>{study.decision}</dd></div>
+    <div><dt>Result</dt><dd>{study.result}</dd></div>
+  </dl>;
+}
+
+class LazyPage extends Component {
+  state = { failed: false };
+
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+
+  render() {
+    const { label, children } = this.props;
+    if (this.state.failed) {
+      return <section className="section-wrap">
+        <p role="status">Couldn’t load {label}.</p>
+        <button type="button" className="project-action mt-3" onClick={() => window.location.reload()}>Reload page</button>
+      </section>;
+    }
+
+    return <Suspense fallback={<section className="section-wrap"><p role="status">Loading {label}…</p></section>}>
+      {children}
+    </Suspense>;
+  }
+}
+
+function ContactEmail() {
+  const address = useRef(null);
+  const [status, setStatus] = useState("");
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setStatus("Email copied.");
+    } catch {
+      const selection = window.getSelection();
+      if (selection && address.current) {
+        const range = document.createRange();
+        range.selectNodeContents(address.current);
+        selection.removeAllRanges();
+        selection.addRange(range);
+        setStatus("Copy the selected address.");
+      } else {
+        setStatus("Couldn’t copy automatically. You can copy the address manually.");
+      }
+    }
+  };
+
+  return <div className="contact-email">
+    <a className="contact-detail" href={`mailto:${contactEmail}`}><MailIcon size={17}/><span ref={address}>{contactEmail}</span></a>
+    <button type="button" className="project-action" onClick={copyEmail}><Copy size={13} aria-hidden="true"/> Copy email</button>
+    <span className="contact-copy-status" role="status">{status}</span>
   </div>;
 }
 
@@ -437,35 +478,32 @@ function App() {
     const title = page === "home" ? "Home" : page.charAt(0).toUpperCase() + page.slice(1);
     document.title = page === "home" ? "MD. Mueid Shahriar | Frontend Developer & Designer" : `${title} | MD. Mueid Shahriar`;
     const anchor = document.getElementById(window.location.hash.slice(1));
-    if (anchor) anchor.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: "auto" });
+    if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }, [page]);
   const navigateTo = (path) => {
     if (window.location.pathname + window.location.hash !== path) window.history.pushState({}, "", path);
-    setPage(currentPage());
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    const nextPage = currentPage();
+    if (nextPage !== page) {
+      setPage(nextPage);
+      return;
+    }
+    const anchor = document.getElementById(window.location.hash.slice(1));
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    if (anchor) anchor.scrollIntoView({ behavior });
+    else window.scrollTo({ top: 0, behavior });
   };
   const handleNavigation = (event, path) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     navigateTo(path);
   };
-  const categories = useMemo(() => ["All", ...new Set(creativeWorks.map(work => work.category))], []);
-  const filtered = useMemo(() => filter === "All" ? creativeWorks : creativeWorks.filter(w => w.category === filter), [filter]);
-  const visibleCertificates = useMemo(() => {
-    const query = certificateQuery.trim().toLowerCase();
-    return certificates.filter((certificate) => {
-      const matchesCategory = certificateFilter === "All" || certificate.category === certificateFilter;
-      const searchText = `${certificate.title} ${certificate.issuer} ${certificate.category} ${certificate.credentialId || ""}`.toLowerCase();
-      return matchesCategory && searchText.includes(query);
-    });
-  }, [certificateFilter, certificateQuery]);
   const handleContactSubmit = (event) => {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const subject = encodeURIComponent(data.get("subject"));
     const body = encodeURIComponent(`Hi Mueid,\n\n${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`);
-    window.location.href = `mailto:mueidshahriar_cse1616@std.bauet.ac.bd?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
   };
 
   return <div className={`site-shell page-${page} min-h-screen bg-[#0b0712] text-zinc-100`}>
@@ -519,17 +557,12 @@ function App() {
           <a href={routeFor("About")} onClick={(event) => handleNavigation(event, routeFor("About"))} className="home-about-link">More about me <ArrowUpRight size={15}/></a>
         </div>
         <div className="home-overview-grid">
-          <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="home-featured-card">
+          <a href={featuredProjectPath} onClick={(event) => handleNavigation(event, featuredProjectPath)} className="home-featured-card">
             <div className="home-featured-preview" aria-hidden="true">
-              <div className="featured-preview-bar"><span><i/><i/><i/></span><small>blood-donation-community.vercel.app</small></div>
-              <div className="featured-preview-body">
-                <div className="featured-preview-nav"><img src="/logos/bauet-bdc-compact.webp" alt="" loading="lazy" decoding="async"/><span>BAUET BDC</span><i/></div>
-                <div className="featured-preview-heading"><div><small>COMMUNITY DASHBOARD</small><strong>Donor activity</strong></div><span>LIVE</span></div>
-                <div className="featured-preview-stats"><span><strong>200+</strong><small>Donations</small></span><span><strong>24/7</strong><small>Access</small></span><span><strong>Live</strong><small>Firebase data</small></span></div>
-                <div className="featured-preview-chart"><i/><i/><i/><i/><i/><i/><i/></div>
-              </div>
+              <div className="featured-preview-bar"><span><i/><i/><i/></span><small>{new URL(featuredProject.live).hostname}</small></div>
+              <img src={featuredProject.previewImage} width="1280" height="648" alt="" loading="lazy" decoding="async"/>
             </div>
-            <div className="home-featured-content"><span className="home-kicker">FEATURED PROJECT · LIVE</span><h3>{projects[0].title}</h3><p>{projects[0].description}</p><div className="home-featured-footer"><span>See how I built it</span><ArrowUpRight size={16}/></div></div>
+            <div className="home-featured-content"><span className="home-kicker">FEATURED PROJECT · LIVE</span><h3>{featuredProject.title}</h3><p>{featuredProject.description}</p><div className="home-featured-footer"><span>Read the case study</span><ArrowUpRight size={16}/></div></div>
           </a>
           <div className="home-side-cards">
             <a href={routeFor("Leadership")} onClick={(event) => handleNavigation(event, routeFor("Leadership"))} className="home-impact-card"><svg className="home-impact-wave" viewBox="0 0 190 130" fill="none" aria-hidden="true"><path d="M8 68h29l15-29 18 59 22-42 17 27h20l13-19 14 4 19-30"/><path d="M15 108h160"/><circle cx="52" cy="39" r="4"/><circle cx="92" cy="56" r="4"/><circle cx="143" cy="64" r="4"/></svg><div><span className="home-kicker">COMMUNITY IMPACT</span><strong>200<span>+</span></strong><p>Blood donations completed through BAUET Blood Donation Club.</p></div><Activity className="home-impact-icon" size={44}/><ArrowUpRight className="home-card-arrow" size={17}/></a>
@@ -565,7 +598,7 @@ function App() {
       </section>
       </>}
 
-      <section id="about" className={`section-wrap ${page === "about" ? "" : "hidden"}`}>
+      {page === "about" && <section id="about" className="section-wrap">
         <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Developer, designer and team player.</h2></SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
           <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I’m building something, I’m usually thinking about how it should look and feel, too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
@@ -580,15 +613,20 @@ function App() {
           </a>
         </div>
         <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","CGPA"],["8th","Semester"],["2026","Graduating"],["200+","Blood donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
-      </section>
+      </section>}
 
-      <section id="projects" className={`section-wrap ${page === "projects" ? "" : "hidden"}`}>
-        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">These are the web, mobile and desktop apps I’ve made. Several of them are live, so you can try them right here on the page.</p></SectionHeading>
+      {page === "projects" && <section id="projects" className="section-wrap">
+        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Explore my web, mobile and desktop projects, including what I built, the decisions behind the work, and links to live sites and source code.</p></SectionHeading>
         <nav className="mb-8 flex flex-wrap gap-2" aria-label="Project sections">
           <a className="project-action" href="#case-studies">Case studies</a>
           <a className="project-action" href="#more-projects">More projects</a>
         </nav>
         <h3 id="case-studies" className="mb-5 scroll-mt-28 text-2xl font-semibold tracking-tight">Case studies</h3>
+        <nav className="project-study-links mb-5 flex flex-wrap gap-2" aria-label="Featured case studies">
+          {flagshipProjects.map((project) => <a key={projectAnchor(project)} className="project-action" href={`#${projectAnchor(project)}`}>
+            {project.shortTitle || project.title}<ArrowUpRight size={13} aria-hidden="true"/>
+          </a>)}
+        </nav>
         <div className="space-y-6">
           {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card scroll-mt-28 overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
@@ -610,73 +648,43 @@ function App() {
                 </div>
               </div>
             </div>
+            {p.caseStudy && <CaseStudyDetails study={p.caseStudy}/>}
           </article>)}
         </div>
         <h3 id="more-projects" className="mb-5 mt-14 scroll-mt-28 text-2xl font-semibold tracking-tight">More projects</h3>
         <RepositoryGrid items={additionalProjects}/>
         <a className="project-action mt-6" href="https://github.com/MueidShahriar" target="_blank" rel="noreferrer">More on my GitHub <GitHubIcon size={14}/></a>
-      </section>
+      </section>}
 
-      <section id="creative" className={`section-wrap ${page === "creative" ? "" : "hidden"}`}>
-        <SectionHeading number="03" title="CREATIVE WORKS"><h2 className="section-title">Design work for clubs, events and causes.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Here are {creativeWorks.length} pieces I’ve designed, including logos, event posters, social media posts and frames. Click or tap any of them to see the full version.</p></SectionHeading>
-        <div className="mb-7 flex flex-wrap gap-2" aria-label="Filter creative work">{categories.map(category=><button key={category} onClick={()=>setFilter(category)} aria-pressed={filter===category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${filter===category?"is-active":""}`}>{category}</button>)}</div>
-        <div className="creative-grid grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">{filtered.map((work,index)=><article key={work.driveId || work.title} className="creative-card group overflow-hidden rounded-2xl border border-white/10 bg-white/[0.025]"><a className="creative-preview-link" href={work.source} target="_blank" rel="noreferrer" aria-label={work.driveId ? `Open ${work.title} in Google Drive` : `Open original artwork: ${work.title}`}><div className="creative-preview"><img src={thumbFor(work.image)} alt={`${work.title} preview`} loading="lazy" decoding="async"/><span className="creative-format">{work.format}</span></div></a><div className="creative-card-body"><div className="creative-card-meta"><span>{work.category}</span><span>{String(index+1).padStart(2,"0")}</span></div><h3>{work.title}</h3><p>{work.description}</p><a className="creative-original-link" href={work.source} target="_blank" rel="noreferrer">{work.driveId ? "View full" : work.format.startsWith("PDF") ? "Open PDF" : "View full"} <ExternalLink size={14}/></a></div></article>)}</div>
-      </section>
+      {page === "creative" && (
+        <LazyPage key="creative" label="creative works">
+          <CreativePage filter={filter} setFilter={setFilter}/>
+        </LazyPage>
+      )}
+      {page === "certificates" && (
+        <LazyPage key="certificates" label="certificates">
+          <CertificatesPage
+            certificateFilter={certificateFilter}
+            setCertificateFilter={setCertificateFilter}
+            certificateQuery={certificateQuery}
+            setCertificateQuery={setCertificateQuery}
+          />
+        </LazyPage>
+      )}
 
-      <section id="certificates" className={`section-wrap ${page === "certificates" ? "" : "hidden"}`}>
-        <SectionHeading number="08" title="CERTIFICATIONS">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-            <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Here’s what I’ve been learning outside class, from web development and data to design and AI.</p></div>
-            <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> certificates</span></div>
-          </div>
-        </SectionHeading>
-        <div className="certificate-overview" aria-label="Certificate category totals">
-          {certificateCategories.slice(1).map((category) => {
-            const CategoryIcon = category === "AI & Technology" ? Bot : category === "Development" ? Code2 : category === "Design" ? Sparkles : category === "Leadership & Recognition" ? Award : Database;
-            const count = certificates.filter((certificate) => certificate.category === category).length;
-            return <div className="certificate-overview-item" key={category}><span className="certificate-overview-icon"><CategoryIcon size={16}/></span><span className="certificate-overview-count">{String(count).padStart(2, "0")}</span><span className="certificate-overview-label">{category}</span></div>;
-          })}
-        </div>
-        <div className="certificate-controls">
-          <div className="certificate-filters" aria-label="Filter certificates by category">
-            {certificateCategories.map((category) => <button key={category} type="button" onClick={() => setCertificateFilter(category)} aria-pressed={certificateFilter === category} className={`creative-filter rounded-full border px-4 py-2 text-xs transition ${certificateFilter === category ? "is-active" : ""}`}>{category}</button>)}
-          </div>
-          <label className="certificate-search"><Search size={15} aria-hidden="true"/><span className="sr-only">Search certificates</span><input value={certificateQuery} onChange={(event) => setCertificateQuery(event.target.value)} placeholder="Search certificates"/></label>
-        </div>
-        <div className="certificate-grid">
-          {visibleCertificates.map((certificate, index) => {
-            const CategoryIcon = certificate.category === "AI & Technology" ? Bot : certificate.category === "Development" ? Code2 : certificate.category === "Design" ? Sparkles : certificate.category === "Leadership & Recognition" ? Award : Database;
-            return <article className="certificate-card" key={certificate.credentialId || certificate.title}>
-              <div className="certificate-card-top"><span className="certificate-card-icon"><CategoryIcon size={19}/></span><span className="certificate-card-number">{String(index + 1).padStart(2, "0")} / {String(visibleCertificates.length).padStart(2, "0")}</span></div>
-              {certificate.preview ? <a className="certificate-preview" href={certificate.pdfUrl || certificate.preview} target="_blank" rel="noreferrer" aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : `Open the ${certificate.title} image`}><img src={thumbFor(certificate.preview)} alt={`${certificate.title} certificate`} loading="lazy" decoding="async"/><span className="certificate-preview-label">{certificate.pdfUrl ? "PDF" : "IMAGE"} <ExternalLink size={12}/></span></a> : <a className="certificate-preview certificate-preview-fallback" href={certificate.pdfUrl || certificate.credentialUrl || "#"} target={certificate.pdfUrl || certificate.credentialUrl ? "_blank" : undefined} rel={certificate.pdfUrl || certificate.credentialUrl ? "noreferrer" : undefined} aria-label={certificate.pdfUrl ? `Open the full ${certificate.title} PDF` : certificate.credentialUrl ? `Open the ${certificate.title} credential` : `${certificate.title} credential details`}><CategoryIcon size={34}/><span>{certificate.pdfUrl ? "CERTIFICATE PDF" : certificate.credentialUrl ? "ONLINE CREDENTIAL" : "CREDENTIAL DETAILS"} <ExternalLink size={12}/></span></a>}
-              <div className="certificate-card-meta"><span>{certificate.category}</span><span>{certificate.issued}</span></div>
-              <h3>{certificate.title}</h3>
-              <p className="certificate-issuer">{certificate.issuer}</p>
-              {certificate.credentialId && <div className="certificate-id"><span>ID</span><code title={certificate.credentialId}>{certificate.credentialId}</code></div>}
-              {(certificate.pdfUrl || certificate.credentialUrl) && <div className="certificate-actions">
-                {certificate.pdfUrl && <a className="certificate-pdf-action" href={certificate.pdfUrl} target="_blank" rel="noreferrer">Open certificate <ExternalLink size={13}/></a>}
-                {certificate.credentialUrl && <a className="certificate-link" href={certificate.credentialUrl} target="_blank" rel="noreferrer">{certificate.pdfUrl ? "Verify online" : certificate.linkLabel}<ExternalLink size={13}/></a>}
-              </div>}
-            </article>;
-          })}
-          {!visibleCertificates.length && <div className="certificate-empty"><Award size={23}/><p>Nothing matches that search.</p><button type="button" onClick={() => { setCertificateQuery(""); setCertificateFilter("All"); }}>Clear filters</button></div>}
-        </div>
-        <p className="certificate-source-note">You can also find all of these on my <a href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">LinkedIn profile <ExternalLink size={12}/></a>.</p>
-      </section>
-
-      <section id="skills" className={`section-wrap ${page === "skills" ? "" : "hidden"}`}>
+      {page === "skills" && <section id="skills" className="section-wrap">
         <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">These are the languages, frameworks and apps I use to build, design and ship my work.</p></SectionHeading>
         <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-white/10 p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">{s}</span>)}</div></div>})}</div>
-      </section>
-      <section id="experience" className={`section-wrap ${page === "experience" ? "" : "hidden"}`}>
+      </section>}
+      {page === "experience" && <section id="experience" className="section-wrap">
         <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I’ve gained hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
           <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>During this two-month industrial attachment, I worked on web development, e-commerce operations, digital marketing and content creation.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
         </article>
-      </section>
+      </section>}
 
-      <section id="leadership" className={`section-wrap ${page === "leadership" ? "" : "hidden"}`}>
+      {page === "leadership" && <section id="leadership" className="section-wrap">
         <SectionHeading number="06" title="LEADERSHIP">
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="section-title">Clubs, teams and community work.</h2>
@@ -726,22 +734,22 @@ function App() {
             <span className="additional-service-number">{String(index + 1).padStart(2, "0")}</span><div><p className="additional-service-period">{entry.period}</p><h4>{entry.role}</h4><p className="additional-service-org">{entry.organization}</p><p className="additional-service-description">{entry.description}</p>{entry.media?.length > 0 && <div className="linkedin-media-grid additional-service-media">{entry.media.map((media) => <a className="linkedin-media-card" key={media.image} href={media.image} target="_blank" rel="noreferrer"><div className="linkedin-media-preview"><img src={thumbFor(media.image)} alt={media.title} loading="lazy" decoding="async"/><span>{media.label}</span></div><strong>{media.title}</strong></a>)}</div>}</div>
           </article>)}
         </div>
-      </section>
+      </section>}
 
-      <section id="education" className={`section-wrap ${page === "education" ? "" : "hidden"}`}>
+      {page === "education" && <section id="education" className="section-wrap">
         <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I studied science throughout school and now I’m studying Computer Science and Engineering at university.</p></SectionHeading>
         <div className="education-timeline space-y-0 border-l border-white/10 pl-6">{[
           ["B.Sc. in Computer Science & Engineering","Bangladesh Army University of Engineering & Technology (BAUET)","CGPA: 3.30 / 4.00 · 8th Semester · Expected Graduation: 31 December 2026"],
           ["Higher Secondary Certificate","Kurigram Government College","Science · Dinajpur Board · GPA: 5.00 · 2020"],
           ["Secondary School Certificate","Kurigram Government High School","Science · Dinajpur Board · GPA: 5.00 · 2018"]
         ].map(([d,i,m],index)=><div key={d} className="education-entry relative pb-10"><span className="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-[#0b0712] bg-violet-300"/><span className="education-index">0{index+1}</span><h3 className="text-xl font-semibold">{d}</h3><p className="mt-2 text-sm text-zinc-300">{i}</p><p className="mt-1 text-sm text-zinc-500">{m}</p></div>)}</div>
-      </section>
+      </section>}
 
-      <section className={`section-wrap pt-0 ${page === "skills" ? "" : "hidden"}`}><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>
+      {page === "skills" && <section className="section-wrap pt-0"><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>}
 
-      <section id="contact" className={`section-wrap pb-20 ${page === "contact" || page === "home" ? "" : "hidden"}`}><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><a className="contact-detail" href="mailto:mueidshahriar_cse1616@std.bauet.ac.bd"><MailIcon size={17}/><span>mueidshahriar_cse1616@std.bauet.ac.bd</span></a><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
+      {(page === "contact" || page === "home") && <section id="contact" className="section-wrap pb-20"><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><ContactEmail/><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
         <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Your email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="What’s it about?" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Tell me a bit about it" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Write email <Mail size={16}/></button><p className="text-xs text-zinc-500">This opens your email app with everything filled in.</p></form>
-      </div></div></section>
+      </div></div></section>}
     </main>
     {page === "home" && <PortfolioChatbot />}
     <BackToTop page={page}/>
