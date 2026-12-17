@@ -1130,7 +1130,8 @@ img { max-width: 100%; }
 /* Navbar brand: keep the longer role title from pushing the buttons off small screens */
 .site-brand, .site-brand-copy { min-width: 0; }
 .site-brand-copy small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-@media (max-width: 420px) { .site-brand-copy small { letter-spacing: .04em; } }
+@media (1024px <= width < 1080px) { .site-brand-copy small { max-width: 10rem; overflow: visible; white-space: normal; line-height: 1.25; } }
+@media (max-width: 420px) { .site-brand-copy small { overflow: visible; white-space: normal; letter-spacing: .04em; line-height: 1.25; } }
 @media (max-width: 359px) { .site-brand { gap: .4rem; } .site-brand-copy strong { font-size: .8rem; } .site-brand-copy small { letter-spacing: 0; } .mobile-header-actions { gap: .3rem; } }
 
 /* Compact project cards */
@@ -1321,7 +1322,7 @@ img { max-width: 100%; }
   .home-featured-card:hover .home-featured-preview { transform: none; }
 }
 
-/* Move the illustrations, not the text or its layout. */
+/* Animate entrances and interactions without changing layout measurements. */
 @media (prefers-reduced-motion: no-preference) {
   .site-header { animation: portfolio-header-in .48s cubic-bezier(.21,.74,.26,1) both; }
   .animate-rise > *, .page-heading-copy > *, .mobile-nav-link {
@@ -1343,7 +1344,7 @@ img { max-width: 100%; }
       .about-capability-card, .project-card, .creative-card, .certificate-card, .certificate-overview-item,
       .skill-group-card, .experience-feature, .linkedin-org, .education-entry, .contact-panel,
       .visitor-stats-panel, .site-footer-cta
-    ) {
+    ):not(:focus-within) {
       animation: portfolio-reveal auto linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 58%;
