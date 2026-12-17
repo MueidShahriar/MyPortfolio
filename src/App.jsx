@@ -358,14 +358,14 @@ function VisitorStats({ page }) {
     <div className="visitor-stats-panel">
       <div className="visitor-stats-heading">
         <h2 id="visitor-stats-title"><i aria-hidden="true"/>PAGE VISITS</h2>
+        <span
+          className={`visitor-stats-status is-${writeIssue || connection}`}
+          aria-live="polite"
+          title={writeIssue === "auth-setup" ? "Enable Anonymous sign-in and authorize this website domain in Firebase Authentication." : writeIssue ? "Firebase Realtime Database rejected the visitor counter write." : undefined}
+        >
+          <i aria-hidden="true"/>{writeIssue === "auth-setup" ? "AUTH SETUP" : writeIssue === "write-blocked" ? "WRITE BLOCKED" : connection === "connected" ? "LIVE" : connection === "connecting" ? "CONNECTING" : "UNAVAILABLE"}
+        </span>
         <div className="visitor-stats-meta">
-          <span
-            className={`visitor-stats-status is-${writeIssue || connection}`}
-            aria-live="polite"
-            title={writeIssue === "auth-setup" ? "Enable Anonymous sign-in and authorize this website domain in Firebase Authentication." : writeIssue ? "Firebase Realtime Database rejected the visitor counter write." : undefined}
-          >
-            <i aria-hidden="true"/>{writeIssue === "auth-setup" ? "AUTH SETUP" : writeIssue === "write-blocked" ? "WRITE BLOCKED" : connection === "connected" ? "LIVE" : connection === "connecting" ? "CONNECTING" : "UNAVAILABLE"}
-          </span>
           <span><VisitorCount value={stats?.onlineNow}/> online now</span>
           <span><VisitorCount value={stats?.currentPageOnline}/> on this page</span>
         </div>
