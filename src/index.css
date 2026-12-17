@@ -1297,3 +1297,17 @@ img { max-width: 100%; }
 @media (min-width: 1280px) {
   .certificate-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .75rem; }
 }
+
+/* Phone certificate cards: details beside the thumbnail, both actions in one full-width row below */
+@media (max-width: 639px) {
+  .certificate-card { grid-template-columns: 6.25rem minmax(0, 1fr); column-gap: .75rem; padding: .7rem; border-radius: .95rem; }
+  .certificate-card > .certificate-preview { grid-row: 1 / span 3; border-radius: .5rem; }
+  .certificate-card-meta { gap: .35rem; letter-spacing: .08em; }
+  .certificate-card h3 { margin-top: .25rem; font-size: .86rem; line-height: 1.28; }
+  .certificate-issuer { margin-top: .15rem; font-size: .68rem; }
+  .certificate-card > .certificate-actions { grid-column: 1 / -1; flex-wrap: nowrap; gap: .45rem; margin-top: .65rem; }
+  .certificate-actions > a { flex: 1 1 0; min-width: 0; justify-content: center; }
+  .certificate-pdf-action { min-height: 2.2rem; padding: .35rem .6rem; border-radius: .6rem; }
+  .certificate-link { min-height: 2.2rem; padding: .35rem .6rem; border: 1px solid rgba(196,181,253,.17); border-radius: .6rem; background: rgba(255,255,255,.025); }
+  .certificate-link:hover { border-color: rgba(221,214,254,.42); }
+}
