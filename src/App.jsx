@@ -1,6 +1,6 @@
 import { Component, Suspense, lazy, useEffect, useRef, useState } from "react";
 import {
-  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Copy, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Command, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download
+  ArrowUp, ArrowUpRight, Menu, X, Mail, Phone, MapPin, MessageCircle, Code2, Copy, Smartphone, Palette, Users, ExternalLink, Activity, Layers3, Command, Bot, Database, Sparkles, Eye, Globe, TrendingUp, Send, FileText, Download, Monitor, Search, GitBranch
 } from "lucide-react";
 import { additionalProjects, projects } from "./data/projects";
 import { skillGroups } from "./data/skills";
@@ -121,6 +121,7 @@ function ProjectPreview({ project }) {
 function RepositoryGrid({ items }) {
   return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
     {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-portfolio-line bg-portfolio-tint p-4 sm:p-5">
+      <span className="project-card-icon mb-3" aria-hidden="true">{project.live ? <Globe size={19}/> : <Monitor size={19}/>}</span>
       {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-portfolio-purple">{project.category}</p>}
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
       <p className="mb-4 mt-1.5 text-sm leading-6 text-portfolio-copy">{project.description}</p>
@@ -135,10 +136,10 @@ function RepositoryGrid({ items }) {
 
 function CaseStudyDetails({ study }) {
   return <dl className="project-story">
-    <div><dt>Problem</dt><dd>{study.problem}</dd></div>
-    <div><dt>My contribution</dt><dd>{study.contribution}</dd></div>
-    <div><dt>Technical decision</dt><dd>{study.decision}</dd></div>
-    <div><dt>Result</dt><dd>{study.result}</dd></div>
+    <div><dt><Search size={15} aria-hidden="true"/>Problem</dt><dd>{study.problem}</dd></div>
+    <div><dt><Code2 size={15} aria-hidden="true"/>My contribution</dt><dd>{study.contribution}</dd></div>
+    <div><dt><GitBranch size={15} aria-hidden="true"/>Technical decision</dt><dd>{study.decision}</dd></div>
+    <div><dt><TrendingUp size={15} aria-hidden="true"/>Result</dt><dd>{study.result}</dd></div>
   </dl>;
 }
 
@@ -511,7 +512,6 @@ function App() {
     <main>
       {page === "home" && <>
       <section id="home" className="relative overflow-hidden">
-        <div className="hero-grid absolute inset-0 -z-10"/>
         <div className="hero-glow absolute inset-0 -z-10"/>
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" pathLength="1" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
         <div className="hero-layout relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 lg:pb-16">
