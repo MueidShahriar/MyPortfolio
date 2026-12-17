@@ -72,7 +72,7 @@ function Navbar({ page, onNavigate }) {
           {desktopNav.map((item) => <a key={item} href={routeFor(item)} onClick={(event) => onNavigate(event, routeFor(item))} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}</a>)}
         </nav>
         <div className="nav-actions hidden items-center gap-2 xl:flex">
-          <a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect rounded-full border border-white/15 px-4 py-2 text-xs font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={14}/> Let's talk</a>
+          <a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect rounded-full border border-portfolio-line px-4 py-2 text-xs font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint"><Mail size={14}/> Let's talk</a>
         </div>
         <div className="mobile-header-actions flex items-center gap-2 xl:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile" aria-label="Contact"><Mail size={16} aria-hidden="true"/><span className="nav-connect-label">Contact</span></a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </div>
@@ -120,11 +120,11 @@ function ProjectPreview({ project }) {
 
 function RepositoryGrid({ items }) {
   return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-    {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-white/10 bg-white/[0.025] p-4 sm:p-5">
-      {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-violet-300">{project.category}</p>}
+    {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-portfolio-line bg-portfolio-tint p-4 sm:p-5">
+      {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-portfolio-purple">{project.category}</p>}
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
-      <p className="mb-4 mt-1.5 text-sm leading-6 text-zinc-400">{project.description}</p>
-      {project.technologies && <div className="mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}</div>}
+      <p className="mb-4 mt-1.5 text-sm leading-6 text-portfolio-copy">{project.description}</p>
+      {project.technologies && <div className="mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy">{technology}</span>)}</div>}
       <div className="mt-auto flex flex-wrap gap-2.5">
         {project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title}`} className="project-action project-action-primary">View live <ExternalLink size={13} aria-hidden="true"/></a>}
         <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <GitHubIcon size={14}/></a>
@@ -505,7 +505,7 @@ function App() {
     window.location.href = `mailto:${contactEmail}?subject=${subject}&body=${body}`;
   };
 
-  return <div className={`site-shell page-${page} min-h-screen bg-[#0b0712] text-zinc-100`}>
+  return <div className={`site-shell page-${page} min-h-screen bg-white text-portfolio-ink`}>
     <div ref={cursorLight} className="cursor-light" aria-hidden="true"/>
     <Navbar page={page} onNavigate={handleNavigation}/>
     <main>
@@ -518,12 +518,12 @@ function App() {
           <div className="order-1 min-w-0 animate-rise">
             <p className="hero-eyebrow">FRONTEND DEVELOPER &amp; DESIGNER</p>
             <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[4.6rem]">I design and build apps that make <span>everyday work easier.</span></h1>
-            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-zinc-400">Hi, I’m <strong>MD. Mueid Shahriar</strong>, a frontend developer and designer. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js and I care a lot about how things look and feel.</p>
+            <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-portfolio-copy">Hi, I’m <strong>MD. Mueid Shahriar</strong>, a frontend developer and designer. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js and I care a lot about how things look and feel.</p>
             <div className="hero-stack" aria-label="Core technology stack"><span>React</span><span>JavaScript</span><span>Firebase</span><span>Node.js</span><span>Tailwind CSS</span></div>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> See my work</a>
-              <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5"><Mail size={16}/> Say hello</a>
-              <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+              <a href={routeFor("Projects")} onClick={(event) => handleNavigation(event, routeFor("Projects"))} className="hero-primary-action inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/15 transition hover:scale-[1.02] hover:bg-violet-700"><Code2 size={16}/> See my work</a>
+              <a href={routeFor("Contact")} onClick={(event) => handleNavigation(event, routeFor("Contact"))} className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-portfolio-line px-5 py-3 text-sm font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint"><Mail size={16}/> Say hello</a>
+              <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-portfolio-line px-5 py-3 text-sm font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint">
                 <FileText size={16} aria-hidden="true"/> View CV
               </a>
             </div>
@@ -534,7 +534,7 @@ function App() {
             </div>
           </div>
           <div className="order-2 min-w-0 animate-float">
-            <div className="hero-panel professional-profile-card rounded-3xl border border-white/10 bg-white/[0.025] p-4 shadow-2xl">
+            <div className="hero-panel professional-profile-card rounded-3xl border border-portfolio-line bg-portfolio-tint p-4 shadow-2xl">
               <div className="profile-card-top"><div><span>MD. MUEID SHAHRIAR</span><p>Frontend developer &amp; designer</p></div><span className="profile-card-availability"><i/> OPEN TO WORK</span></div>
               <div className="hero-photo professional-photo"><img src={profileImage} alt="MD. Mueid Shahriar" decoding="async" fetchPriority="high" className="aspect-[4/5] w-full object-cover object-top"/><div className="profile-photo-caption"><span>BASED IN</span><strong>Bangladesh</strong></div></div>
               <div className="profile-specialisms" aria-label="Professional specialisms"><span><Code2 size={15}/> Frontend</span><span><Database size={15}/> Systems</span><span><Palette size={15}/> UI/UX</span></div>
@@ -600,22 +600,22 @@ function App() {
       {page === "about" && <section id="about" className="section-wrap">
         <SectionHeading number="01" title="ABOUT"><h2 className="section-title">Developer, designer and team player.</h2></SectionHeading>
         <div className="grid gap-12 lg:grid-cols-[1.1fr_.9fr]">
-          <div className="space-y-5 text-base leading-7 text-zinc-400"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I’m building something, I’m usually thinking about how it should look and feel, too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
-          <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-white/10 bg-white/[0.025] p-5 transition hover:-translate-y-1 hover:bg-white/[0.04]"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
+          <div className="space-y-5 text-base leading-7 text-portfolio-copy"><p>I’m a Computer Science and Engineering student at Bangladesh Army University of Engineering &amp; Technology (BAUET), now in my 8th semester.</p><p>Most of what I do is frontend development. I’ve built web and mobile apps with login systems, real-time databases, admin dashboards, charts, PDF generation and AI features.</p><p>I also do graphic and UI design, so while I’m building something, I’m usually thinking about how it should look and feel, too.</p><p>Outside of code, I’ve held roles in several university clubs and community groups. That’s where I learned to communicate clearly, work well with a team and get things done on time.</p></div>
+          <div className="grid grid-cols-2 gap-3">{[[Code2,"Software Development"],[Smartphone,"Web & Mobile Development"],[Palette,"Graphics Design"],[Users,"Leadership"]].map(([I,t])=><div key={t} className="about-capability-card rounded-2xl border border-portfolio-line bg-portfolio-tint p-5 transition hover:-translate-y-1 hover:bg-portfolio-tint"><span className="about-capability-icon"><I size={18}/></span><h3 className="mt-8 text-sm font-medium">{t}</h3><span className="about-capability-line" aria-hidden="true"/></div>)}</div>
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+          <a href={cvUrl} target="_blank" rel="noreferrer" className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-portfolio-line px-5 py-3 text-sm font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint">
             <FileText size={16} aria-hidden="true"/> View CV (PDF)
           </a>
-          <a href={cvUrl} download className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium transition hover:border-white/30 hover:bg-white/5">
+          <a href={cvUrl} download className="hero-secondary-action inline-flex items-center gap-2 rounded-full border border-portfolio-line px-5 py-3 text-sm font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint">
             <Download size={16} aria-hidden="true"/> Download CV
           </a>
         </div>
-        <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","CGPA"],["8th","Semester"],["2026","Graduating"],["200+","Blood donations"]].map(([v,l])=><div key={l} className="border-t border-white/10 pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-zinc-500">{l}</div></div>)}</div>
+        <div className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-4">{[["3.30 / 4.00","CGPA"],["8th","Semester"],["2026","Graduating"],["200+","Blood donations"]].map(([v,l])=><div key={l} className="border-t border-portfolio-line pt-5"><div className="text-2xl font-semibold">{v}</div><div className="mt-1 text-xs text-portfolio-muted">{l}</div></div>)}</div>
       </section>}
 
       {page === "projects" && <section id="projects" className="section-wrap">
-        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Explore my web, mobile and desktop projects, including what I built, the decisions behind the work, and links to live sites and source code.</p></SectionHeading>
+        <SectionHeading number="02" title="PROJECTS"><h2 className="section-title">Things I’ve built.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">Explore my web, mobile and desktop projects, including what I built, the decisions behind the work, and links to live sites and source code.</p></SectionHeading>
         <nav className="mb-8 flex flex-wrap gap-2" aria-label="Project sections">
           <a className="project-action" href="#case-studies">Case studies</a>
           <a className="project-action" href="#more-projects">More projects</a>
@@ -627,20 +627,20 @@ function App() {
           </a>)}
         </nav>
         <div className="space-y-6">
-          {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02]">
+          {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card overflow-hidden rounded-3xl border border-portfolio-line bg-portfolio-tint">
             <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="text-[10px] tracking-[.15em] text-violet-300">{p.category}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="text-[10px] tracking-[.15em] text-portfolio-purple">{p.category}</span></div>
                 <h4 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h4>
-                <p className="mt-3 text-sm leading-6 text-zinc-400">{p.description}</p>
+                <p className="mt-3 text-sm leading-6 text-portfolio-copy">{p.description}</p>
                 <dl className="project-case-grid">
                   <div><dt>MY ROLE</dt><dd>{p.role}</dd></div>
                   <div><dt>FOCUS</dt><dd>{p.focus}</dd></div>
                   <div><dt>STATUS</dt><dd>{p.delivery}</dd></div>
                 </dl>
-                {p.highlight && <div className="mt-4 rounded-xl border border-violet-300/15 bg-violet-300/5 px-4 py-3"><span className="text-sm font-semibold text-violet-200">{p.highlight}</span></div>}
-                <div className="project-tags mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 6).map((technology) => <span key={technology} className="rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400">{technology}</span>)}{p.technologies.length > 6 && <span className="project-tag-more rounded-full border border-white/10 px-2.5 py-1 text-[11px] text-zinc-400" title={p.technologies.slice(6).join(", ")}>+{p.technologies.length - 6} more</span>}</div>
+                {p.highlight && <div className="mt-4 rounded-xl border border-portfolio-purple/20 bg-portfolio-tint px-4 py-3"><span className="text-sm font-semibold text-portfolio-purple">{p.highlight}</span></div>}
+                <div className="project-tags mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 6).map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy">{technology}</span>)}{p.technologies.length > 6 && <span className="project-tag-more rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy" title={p.technologies.slice(6).join(", ")}>+{p.technologies.length - 6} more</span>}</div>
                 <div className="project-actions mt-5 flex flex-wrap gap-2.5">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">Open live site <ExternalLink size={13}/></a>}
                   {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">View code <GitHubIcon size={14}/></a>}
@@ -672,11 +672,11 @@ function App() {
       )}
 
       {page === "skills" && <section id="skills" className="section-wrap">
-        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">These are the languages, frameworks and apps I use to build, design and ship my work.</p></SectionHeading>
-        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-white/10 p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-white/[0.04] px-3 py-2 text-xs text-zinc-400">{s}</span>)}</div></div>})}</div>
+        <SectionHeading number="04" title="TECHNOLOGY"><h2 className="section-title">Tools I work with.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">These are the languages, frameworks and apps I use to build, design and ship my work.</p></SectionHeading>
+        <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">{skillGroups.map((g,index)=>{const GroupIcon=skillGroupIcons[index%skillGroupIcons.length];return <div key={g.title} className="skill-group-card rounded-2xl border border-portfolio-line p-6"><div className="skill-group-heading"><span className="skill-group-icon"><GroupIcon size={18}/></span><span className="skill-group-index">0{index+1}</span></div><h3 className="mt-5 text-sm font-medium">{g.title}</h3><div className="mt-5 flex flex-wrap gap-2">{g.items.map(s=><span key={s} className="rounded-lg bg-portfolio-tint px-3 py-2 text-xs text-portfolio-copy">{s}</span>)}</div></div>})}</div>
       </section>}
       {page === "experience" && <section id="experience" className="section-wrap">
-        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I’ve gained hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
+        <SectionHeading number="05" title="EXPERIENCE"><h2 className="section-title">Where I’ve worked.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">I’ve gained hands-on industry experience in web development, e-commerce and digital content.</p></SectionHeading>
         <article className="experience-feature">
           <div className="experience-feature-art" aria-hidden="true"><svg viewBox="0 0 300 220" fill="none"><path d="M24 175h252M51 175V99h50v76M126 175V55h50v120M201 175V83h50v92"/><path className="experience-route" d="m38 76 68-38 56 29 93-44"/><circle cx="38" cy="76" r="6"/><circle cx="106" cy="38" r="6"/><circle cx="162" cy="67" r="6"/><circle cx="255" cy="23" r="7"/><path d="M64 118h23M64 132h23M139 81h24M139 96h24M214 106h24M214 121h24"/></svg></div>
           <div className="experience-feature-content"><div className="experience-feature-meta"><span><i aria-hidden="true"/> DEC 2025 - JAN 2026</span><span>INDUSTRIAL ATTACHMENT</span></div><h3>Intern <span>at</span> Ontek Horizon</h3><p>During this two-month industrial attachment, I worked on web development, e-commerce operations, digital marketing and content creation.</p><a href="https://ontek-horizon.vercel.app/" target="_blank" rel="noreferrer">Visit Ontek Horizon <ExternalLink size={14}/></a><div className="experience-toolset">{["Amazon EBS","Amazon FBA","Canva","Creative Content Creation","Digital Marketing","Web Development","E-commerce"].map((s)=><span key={s}>{s}</span>)}</div></div>
@@ -688,7 +688,7 @@ function App() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
             <h2 className="section-title">Clubs, teams and community work.</h2>
             <div className="max-w-md">
-              <p className="text-sm leading-6 text-zinc-400">I’ve taken on roles in campus clubs and community groups, mostly organizing people, running the digital side and helping wherever I’m needed.</p>
+              <p className="text-sm leading-6 text-portfolio-copy">I’ve taken on roles in campus clubs and community groups, mostly organizing people, running the digital side and helping wherever I’m needed.</p>
               <a className="leadership-profile-link mt-4" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer">See it on LinkedIn <ExternalLink size={14}/></a>
             </div>
           </div>
@@ -736,18 +736,18 @@ function App() {
       </section>}
 
       {page === "education" && <section id="education" className="section-wrap">
-        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">I studied science throughout school and now I’m studying Computer Science and Engineering at university.</p></SectionHeading>
-        <div className="education-timeline space-y-0 border-l border-white/10 pl-6">{[
+        <SectionHeading number="07" title="EDUCATION"><h2 className="section-title">Education.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">I studied science throughout school and now I’m studying Computer Science and Engineering at university.</p></SectionHeading>
+        <div className="education-timeline space-y-0 border-l border-portfolio-line pl-6">{[
           ["B.Sc. in Computer Science & Engineering","Bangladesh Army University of Engineering & Technology (BAUET)","CGPA: 3.30 / 4.00 · 8th Semester · Expected Graduation: 31 December 2026"],
           ["Higher Secondary Certificate","Kurigram Government College","Science · Dinajpur Board · GPA: 5.00 · 2020"],
           ["Secondary School Certificate","Kurigram Government High School","Science · Dinajpur Board · GPA: 5.00 · 2018"]
-        ].map(([d,i,m],index)=><div key={d} className="education-entry relative pb-10"><span className="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-[#0b0712] bg-violet-300"/><span className="education-index">0{index+1}</span><h3 className="text-xl font-semibold">{d}</h3><p className="mt-2 text-sm text-zinc-300">{i}</p><p className="mt-1 text-sm text-zinc-500">{m}</p></div>)}</div>
+        ].map(([d,i,m],index)=><div key={d} className="education-entry relative pb-10"><span className="absolute -left-[29px] top-1 h-3 w-3 rounded-full border-2 border-white bg-violet-300"/><span className="education-index">0{index+1}</span><h3 className="text-xl font-semibold">{d}</h3><p className="mt-2 text-sm text-portfolio-ink">{i}</p><p className="mt-1 text-sm text-portfolio-muted">{m}</p></div>)}</div>
       </section>}
 
-      {page === "skills" && <section className="section-wrap pt-0"><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-white/10 py-8 text-sm text-zinc-400">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>}
+      {page === "skills" && <section className="section-wrap pt-0"><div className="flex flex-wrap gap-x-8 gap-y-4 border-y border-portfolio-line py-8 text-sm text-portfolio-copy">{["Software Engineering","Web Development","Mobile Development","Artificial Intelligence","UI/UX","Graphics Design","Digital Products","Creative Technology"].map(x=><span key={x}>{x}</span>)}</div></section>}
 
-      {(page === "contact" || page === "home") && <section id="contact" className="section-wrap pb-20"><div className="contact-panel rounded-3xl border border-white/10 bg-white/[0.025] p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-violet-300">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-zinc-400">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><ContactEmail/><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
-        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Your email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="What’s it about?" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Tell me a bit about it" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/40 transition hover:scale-[1.01] hover:bg-violet-700">Write email <Mail size={16}/></button><p className="text-xs text-zinc-500">This opens your email app with everything filled in.</p></form>
+      {(page === "contact" || page === "home") && <section id="contact" className="section-wrap pb-20"><div className="contact-panel rounded-3xl border border-portfolio-line bg-portfolio-tint p-7 sm:p-12"><div className="contact-graphic-wrap" aria-hidden="true"><svg className="contact-graphic" viewBox="0 0 220 160" fill="none"><path className="contact-flight" d="m8 122 61-12M65 106l38-57 80-31-34 83-57 38 11-34-38-2Z"/><path className="contact-fold" d="m65 106 70 23 14-46M103 49l31 80"/><path className="contact-flight" d="M26 38h34M14 56h28M33 74h21"/></svg></div><div className="contact-content grid gap-12 lg:grid-cols-[.9fr_1.1fr]"><div><p className="text-xs tracking-[.2em] text-portfolio-purple">CONTACT</p><h2 className="mt-5 text-4xl font-semibold tracking-tight sm:text-5xl">Let’s build something together.</h2><p className="mt-5 max-w-md text-sm leading-6 text-portfolio-copy">Have a project, an internship or just an idea? I’d love to hear about it. Drop me a message, or reach me on WhatsApp or LinkedIn.</p><div className="contact-details mt-8 grid gap-4 text-sm"><ContactEmail/><a className="contact-detail" href="tel:+8801712460423"><Phone size={17} aria-hidden="true"/><span>+8801712-460423</span></a><p className="contact-detail"><MapPin size={17} aria-hidden="true"/><span>Kurigram, Bangladesh</span></p></div><div className="contact-socials mt-6 flex flex-wrap gap-3"><a className="contact-social" href="https://wa.me/8801712460423" target="_blank" rel="noreferrer"><MessageCircle size={16} aria-hidden="true"/><span>WhatsApp</span><ArrowUpRight size={14} aria-hidden="true"/></a><a className="contact-social" href="https://www.linkedin.com/in/mueid16" target="_blank" rel="noreferrer"><LinkedInIcon size={16}/><span>LinkedIn</span><ArrowUpRight size={14} aria-hidden="true"/></a></div></div>
+        <form onSubmit={handleContactSubmit} className="space-y-4"><label className="sr-only" htmlFor="contact-name">Name</label><input id="contact-name" name="name" autoComplete="name" required placeholder="Your name" className="field"/><label className="sr-only" htmlFor="contact-email">Email</label><input id="contact-email" name="email" autoComplete="email" required type="email" placeholder="Your email" className="field"/><label className="sr-only" htmlFor="contact-subject">Subject</label><input id="contact-subject" name="subject" required placeholder="What’s it about?" className="field"/><label className="sr-only" htmlFor="contact-message">Message</label><textarea id="contact-message" name="message" required placeholder="Tell me a bit about it" rows="6" className="field resize-none"/><button type="submit" className="inline-flex items-center gap-2 rounded-full bg-violet-800 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-violet-950/15 transition hover:scale-[1.01] hover:bg-violet-700">Write email <Mail size={16}/></button><p className="text-xs text-portfolio-muted">This opens your email app with everything filled in.</p></form>
       </div></div></section>}
     </main>
     {page === "home" && <PortfolioChatbot />}

@@ -15,7 +15,7 @@ function PageArtwork({ number }) {
 
 export default function SectionHeading({number, title, children}) {
   return <div className="page-heading mb-12">
-    <div className="page-heading-copy"><p className="mb-4 text-xs font-medium tracking-[0.25em] text-violet-300">{number} - {title}</p>{children}</div>
+    <div className="page-heading-copy"><p className="mb-4 text-xs font-medium tracking-[0.25em] text-portfolio-purple">{number} - {title}</p>{children}</div>
     <div className={`page-heading-art page-heading-art-${number}`} aria-hidden="true">
       <PageArtwork number={number}/>
     </div>

@@ -24,7 +24,7 @@ export default function CertificatesPage({ certificateFilter, setCertificateFilt
     <section id="certificates" className="section-wrap">
       <SectionHeading number="08" title="CERTIFICATIONS">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-zinc-400">Here’s what I’ve been learning outside class, from web development and data to design and AI.</p></div>
+          <div><h2 className="section-title">Courses and certificates.</h2><p className="mt-5 max-w-2xl text-sm leading-6 text-portfolio-copy">Here’s what I’ve been learning outside class, from web development and data to design and AI.</p></div>
           <div className="certificate-total"><Award size={18}/><span><strong>{certificates.length}</strong> certificates</span></div>
         </div>
       </SectionHeading>
