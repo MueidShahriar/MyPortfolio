@@ -265,6 +265,23 @@ function createPageViewId() {
   return window.crypto?.randomUUID?.() || `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}-${Math.random().toString(36).slice(2)}`;
 }
 
+const visitorCount = new Intl.NumberFormat();
+const compactVisitorCount = new Intl.NumberFormat(undefined, { notation: "compact", maximumFractionDigits: 1 });
+
+function VisitorCount({ value }) {
+  const number = Number(value);
+  if (!Number.isFinite(number)) return <strong>-</strong>;
+
+  const full = visitorCount.format(number);
+  if (full.length <= 8) return <strong>{full}</strong>;
+
+  return <strong title={full}>
+    <span className="sr-only">{full}</span>
+    <span className="visitor-count-full" aria-hidden="true">{full}</span>
+    <span className="visitor-count-compact" aria-hidden="true">{compactVisitorCount.format(number)}</span>
+  </strong>;
+}
+
 function VisitorStats({ page }) {
   const [stats, setStats] = useState(null);
   const [connection, setConnection] = useState("connecting");
@@ -296,8 +313,6 @@ function VisitorStats({ page }) {
     };
   }, [page]);
 
-  const count = (value) => Number.isFinite(Number(value)) ? new Intl.NumberFormat().format(Number(value)) : "-";
-
   return <section className="visitor-stats-wrap" aria-labelledby="visitor-stats-title">
     <div className="visitor-stats-panel">
       <div className="visitor-stats-heading">
@@ -310,14 +325,14 @@ function VisitorStats({ page }) {
           >
             <i aria-hidden="true"/>{writeIssue === "auth-setup" ? "AUTH SETUP" : writeIssue === "write-blocked" ? "WRITE BLOCKED" : connection === "connected" ? "LIVE" : connection === "connecting" ? "CONNECTING" : "UNAVAILABLE"}
           </span>
-          <span><strong>{count(stats?.onlineNow)}</strong> online now</span>
-          <span><strong>{count(stats?.currentPageOnline)}</strong> on this page</span>
+          <span><VisitorCount value={stats?.onlineNow}/> online now</span>
+          <span><VisitorCount value={stats?.currentPageOnline}/> on this page</span>
         </div>
       </div>
       <div className="visitor-stats-summary">
-        <article className="visitor-stat-card"><span className="visitor-stat-icon"><Eye size={17}/></span><div><span className="visitor-stat-label">THIS PAGE</span><strong>{count(stats?.pageViews)}</strong></div></article>
-        <article className="visitor-stat-card"><span className="visitor-stat-icon"><Globe size={17}/></span><div><span className="visitor-stat-label">WEBSITE</span><strong>{count(stats?.totalViews)}</strong></div></article>
-        <article className="visitor-stat-card"><span className="visitor-stat-icon"><TrendingUp size={17}/></span><div><span className="visitor-stat-label">TODAY</span><strong>{count(stats?.todayViews)}</strong></div></article>
+        <article className="visitor-stat-card"><span className="visitor-stat-icon"><Eye size={17}/></span><div><span className="visitor-stat-label">THIS PAGE</span><VisitorCount value={stats?.pageViews}/></div></article>
+        <article className="visitor-stat-card"><span className="visitor-stat-icon"><Globe size={17}/></span><div><span className="visitor-stat-label">WEBSITE</span><VisitorCount value={stats?.totalViews}/></div></article>
+        <article className="visitor-stat-card"><span className="visitor-stat-icon"><TrendingUp size={17}/></span><div><span className="visitor-stat-label">TODAY</span><VisitorCount value={stats?.todayViews}/></div></article>
       </div>
     </div>
   </section>;
