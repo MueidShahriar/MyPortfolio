@@ -154,10 +154,10 @@ function RepositoryGrid({ items }) {
   return <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
     {items.map((project) => <article id={projectAnchor(project)} key={project.github} className="project-card flex min-w-0 flex-col items-start rounded-2xl border border-portfolio-line bg-portfolio-tint p-4 sm:p-5">
       <span className="project-card-icon mb-3" aria-hidden="true">{project.live ? <PanelsTopLeft size={21}/> : <Monitor size={21}/>}</span>
-      {project.category && <p className="mb-2 text-[10px] tracking-[.15em] text-portfolio-purple">{project.category}</p>}
+      {project.category && <p className="project-category mb-2">{project.category}</p>}
       <h4 className="text-lg font-semibold tracking-tight">{project.title}</h4>
       <p className="mb-4 mt-1.5 text-sm leading-6 text-portfolio-copy">{project.description}</p>
-      {project.technologies && <div className="mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy">{technology}</span>)}</div>}
+      {project.technologies && <div className="project-tags mb-4 flex flex-wrap gap-1.5">{project.technologies.map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-portfolio-copy">{technology}</span>)}</div>}
       <div className="mt-auto flex flex-wrap gap-2.5">
         {project.live && <a href={project.live} target="_blank" rel="noreferrer" aria-label={`Open the live ${project.title}`} className="project-action project-action-primary">View live <ExternalLink size={13} aria-hidden="true"/></a>}
         <a href={project.github} target="_blank" rel="noreferrer" aria-label={`View ${project.title} on GitHub`} className="project-action">View on GitHub <GitHubIcon size={14}/></a>
@@ -663,7 +663,7 @@ function App() {
             <div className="project-layout grid">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
-                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="text-[10px] tracking-[.15em] text-portfolio-purple">{p.category}</span></div>
+                <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="project-category">{p.category}</span></div>
                 <h4 className="mt-4 text-xl font-semibold tracking-tight sm:text-2xl">{p.title}</h4>
                 <p className="mt-3 text-sm leading-6 text-portfolio-copy">{p.description}</p>
                 <dl className="project-case-grid">
@@ -672,7 +672,7 @@ function App() {
                   <div><dt>STATUS</dt><dd>{p.delivery}</dd></div>
                 </dl>
                 {p.highlight && <div className="mt-4 rounded-xl border border-portfolio-purple/20 bg-portfolio-tint px-4 py-3"><span className="text-sm font-semibold text-portfolio-purple">{p.highlight}</span></div>}
-                <div className="project-tags mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 6).map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy">{technology}</span>)}{p.technologies.length > 6 && <span className="project-tag-more rounded-full border border-portfolio-line px-2.5 py-1 text-[11px] text-portfolio-copy" title={p.technologies.slice(6).join(", ")}>+{p.technologies.length - 6} more</span>}</div>
+                <div className="project-tags mt-4 flex flex-wrap gap-1.5">{p.technologies.slice(0, 6).map((technology) => <span key={technology} className="rounded-full border border-portfolio-line px-2.5 py-1 text-portfolio-copy">{technology}</span>)}{p.technologies.length > 6 && <span className="project-tag-more rounded-full border border-portfolio-line px-2.5 py-1 text-portfolio-copy" title={p.technologies.slice(6).join(", ")}>+{p.technologies.length - 6} more</span>}</div>
                 <div className="project-actions mt-5 flex flex-wrap gap-2.5">
                   {p.live && <a href={p.live} target="_blank" rel="noreferrer" className="project-action project-action-primary">Open live site <ExternalLink size={13}/></a>}
                   {p.github && <a href={p.github} target="_blank" rel="noreferrer" className="project-action">View code <GitHubIcon size={14}/></a>}
