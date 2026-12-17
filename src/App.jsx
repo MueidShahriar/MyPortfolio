@@ -68,15 +68,15 @@ function Navbar({ page, onNavigate }) {
     <header className={`site-header fixed inset-x-0 top-0 z-50 px-3 pt-3 transition-all sm:px-4 sm:pt-4 lg:px-6 lg:pt-5 ${scrolled ? "is-scrolled" : ""}`}>
       <div className="site-nav mx-auto flex max-w-[88rem] items-center justify-between">
         <a href="/" onClick={(event) => onNavigate(event, "/")} className="site-brand"><span className="site-brand-mark"><Code2 size={17}/></span><span className="site-brand-copy"><strong>MD. Mueid Shahriar</strong><small>Frontend Developer &amp; Designer</small></span></a>
-        <nav aria-label="Main navigation" className="desktop-nav hidden items-center gap-0 xl:flex">
+        <nav aria-label="Main navigation" className="desktop-nav hidden items-center gap-0 lg:flex">
           {desktopNav.map((item) => <a key={item} href={routeFor(item)} onClick={(event) => onNavigate(event, routeFor(item))} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}</a>)}
         </nav>
-        <div className="nav-actions hidden items-center gap-2 xl:flex">
+        <div className="nav-actions hidden items-center gap-2 lg:flex">
           <a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect rounded-full border border-portfolio-line px-4 py-2 text-xs font-medium transition hover:border-portfolio-purple/40 hover:bg-portfolio-tint"><Mail size={14}/> Let's talk</a>
         </div>
-        <div className="mobile-header-actions flex items-center gap-2 xl:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile" aria-label="Contact"><Mail size={16} aria-hidden="true"/><span className="nav-connect-label">Contact</span></a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
+        <div className="mobile-header-actions flex items-center gap-2 lg:hidden"><a href={routeFor("Contact")} onClick={(event) => onNavigate(event, routeFor("Contact"))} className="nav-connect-mobile" aria-label="Contact"><Mail size={16} aria-hidden="true"/><span className="nav-connect-label">Contact</span></a><button aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mobile-navigation" className="menu-toggle" onClick={() => setOpen(!open)}>{open ? <X size={17}/> : <Menu size={17}/>}</button></div>
       </div>
-      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav grid grid-cols-1 gap-2 sm:grid-cols-2 xl:hidden">
+      {open && <nav id="mobile-navigation" aria-label="Mobile navigation" className="mobile-nav grid grid-cols-1 gap-2 sm:grid-cols-2 lg:hidden">
         {nav.map((item) => <a key={item} onClick={(event) => { setOpen(false); onNavigate(event, routeFor(item)); }} href={routeFor(item)} aria-current={page === item.toLowerCase() ? "page" : undefined} className={`mobile-nav-link ${page === item.toLowerCase() ? "is-active" : ""}`}>{item}<ArrowUpRight size={13}/></a>)}
       </nav>}
     </header>
@@ -514,10 +514,10 @@ function App() {
         <div className="hero-grid absolute inset-0 -z-10"/>
         <div className="hero-glow absolute inset-0 -z-10"/>
         <div className="hero-graphic" aria-hidden="true"><svg viewBox="0 0 600 600" fill="none"><path className="hero-chart-grid" d="M70 120h470M70 220h470M70 320h470M70 420h470M170 70v400M270 70v400M370 70v400M470 70v400"/><path className="hero-chart-area" d="M76 407 158 360l72 22 83-115 77 54 87-142 77 34v257H76Z"/><path className="hero-chart-line" d="m76 407 82-47 72 22 83-115 77 54 87-142 77 34"/><path className="hero-chart-bars" d="M117 470V430M207 470v-58M297 470v-78M387 470v-99M477 470V235"/><circle className="hero-chart-point" cx="477" cy="213" r="9"/><circle className="hero-chart-point" cx="313" cy="267" r="6"/><circle className="hero-chart-point" cx="230" cy="382" r="5"/></svg></div>
-        <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 lg:grid-cols-[1.08fr_.92fr] lg:gap-16 lg:px-8 lg:pb-16">
+        <div className="hero-layout relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 pb-12 lg:pb-16">
           <div className="order-1 min-w-0 animate-rise">
             <p className="hero-eyebrow">FRONTEND DEVELOPER &amp; DESIGNER</p>
-            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl lg:text-[4.6rem]">I design and build apps that make <span>everyday work easier.</span></h1>
+            <h1 className="hero-title max-w-4xl text-5xl font-semibold leading-[.96] tracking-[-.05em] sm:text-6xl">I design and build apps that make <span>everyday work easier.</span></h1>
             <p className="hero-intro mt-7 max-w-2xl text-base leading-7 text-portfolio-copy">Hi, I’m <strong>MD. Mueid Shahriar</strong>, a frontend developer and designer. I study CSE at BAUET and I love turning messy, real-life problems into simple web and mobile apps. I mostly work with React, Firebase and Node.js and I care a lot about how things look and feel.</p>
             <div className="hero-stack" aria-label="Core technology stack"><span>React</span><span>JavaScript</span><span>Firebase</span><span>Node.js</span><span>Tailwind CSS</span></div>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -628,7 +628,7 @@ function App() {
         </nav>
         <div className="space-y-6">
           {projects.map((p) => <article id={projectAnchor(p)} key={p.number} className="project-card overflow-hidden rounded-3xl border border-portfolio-line bg-portfolio-tint">
-            <div className="project-layout grid lg:grid-cols-[.82fr_1.18fr]">
+            <div className="project-layout grid">
               <div className="project-preview-cell order-1 lg:order-2"><ProjectPreview project={p}/></div>
               <div className="project-details order-2 p-5 sm:p-6 lg:order-1 lg:p-7">
                 <div className="flex flex-wrap items-center justify-between gap-3"><span className="project-case-number">PROJECT {p.number}</span><span className="text-[10px] tracking-[.15em] text-portfolio-purple">{p.category}</span></div>

@@ -20,6 +20,6 @@ export function LinkedInIcon({ size = 18, className = "", ...props }) {
 export function MailIcon({ size = 18, className = "", ...props }) {
   return <svg className={`brand-icon brand-mail ${className}`} width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...props}>
     <rect x="1.5" y="4" width="21" height="16" rx="3" fill="currentColor"/>
-    <path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="#120b1f" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/>
+    <path d="m3.5 7 8.5 6 8.5-6" fill="none" stroke="#fff" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>;
 }
